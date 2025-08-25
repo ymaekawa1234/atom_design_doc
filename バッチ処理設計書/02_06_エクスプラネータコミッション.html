@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>02_06_エクスプラネータコミッション.html</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%97%E3%83%A9%E3%83%8D%E3%83%BC%E3%82%BF%E3%82%B3%E3%83%9F%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3">エクスプラネータコミッション</h1>
+<hr>
+<h2 id="a-id%22explanetacommission%22%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%97%E3%83%A9%E3%83%8D%E3%83%BC%E3%82%BF%E3%82%B3%E3%83%9F%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3a"><a id="explanetaCommission">エクスプラネータコミッション</a></h2>
+<ol>
+<li>登録会員の抽出
+対象期間に登録された会員を抽出する。
+<ul>
+<li>
+<p>ER図</p>
+<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_MEMBER ||--|| COMMISSION_ONCE : ""
+    COMMISSION_BATCH_MEMBER ||--|o V_CHANGE_MEMBER_TYPE : ""
+    COMMISSION_BATCH_MEMBER {
+        varchar MEMBER_ID PK
+    }
+    COMMISSION_ONCE {
+        varchar MEMBER_ID PK
+    }
+    V_CHANGE_MEMBER_TYPE {
+        varchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>
+<p>抽出カラム</p>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>ACTUAL_END_DATE</td>
+<td>★実績終了日</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>ACTUAL_START_MONTH</td>
+<td>★実績開始</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+<td></td>
+<td>★登録日</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>EP_ID1</td>
+<td>★エクスプラネーター1ID</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>EP_ID2</td>
+<td>★エクスプラネーター2ID</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>COMMISSION_ONCE</td>
+<td>支払額</td>
+<td>★支払済額</td>
+<td>支払額 = EP1_AMOUNT + EP2_AMOUNT + CHANGE_EP1_AMOUNT + CHANGE_EP2_AMOUNT</td>
+</tr>
+<tr>
+<td>8</td>
+<td>COMMISSION_ONCE</td>
+<td>2000 - 支払額</td>
+<td>★未払額</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>※★登録日 <code>実績開始年月日(1:今月) ≦ コミッション会員情報.登録日 ≦ 実績終了年月日(1:今月)</code> なら コミッション会員情報.登録日、
+<code>会員状態変更情報のビューテーブル.入力日 &lt;&gt; Null</code> なら 会員状態変更情報のビューテーブル.入力日、
+それ以外なら コミッション会員情報.変更日 を抽出する。</p>
+</li>
+<li>
+<p>抽出条件</p>
+<ul>
+<li>主契約者
+<code>コミッション会員情報.トレーナーID = コミッション会員情報.会員番号</code></li>
+<li>正常
+<code>コミッション会員情報.登録状態区分 = 0:正常</code></li>
+<li>コミッション計算月管理.管理ID = 1</li>
+<li>P会員
+<code>コミッション会員情報.会員種別 = 1:P会員</code></li>
+<li>以下のいずれかを満たす
+<ul>
+<li>登録日が実績期間内<pre class="hljs"><code><div>実績開始年月日(1:今月) ≦ コミッション会員情報.登録日 ≦ 実績終了年月日(1:今月)
+※登録日は時刻を切り捨て
+</div></code></pre>
+</li>
+<li>種別変更していない
+<code>会員状態変更情報のビューテーブル.会員ID &lt;&gt; Null</code></li>
+</ul>
+</li>
+<li>2,000円からEPコミッション支払額の合計を差し引いて1円以上ある
+<code>2000 - EP1コミッション支払額 + EP2コミッション支払額 + EP1コミッション支払額_種別変更等 + EP2コミッション支払額_種別変更等 &gt; 0</code></li>
+<li>未来の責任開始日を除外
+<code>コミッション会員情報.責任開始日 &lt; 実績開始年月(1:今月) + 2か月</code></li>
+</ul>
+</li>
+<li>
+<p>ソート条件</p>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column Name</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MEMBER_ID</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>抽出した登録会員をループ処理する
+<ol>
+<li>
+<p>エクスプラネータの登録確認
+★エクスプラネーター1ID、★エクスプラネーター2IDともに未登録なら次の登録会員の処理へ。</p>
+</li>
+<li>
+<p>未払額の確認
+★未払額が0円なら次の登録会員の処理へ。</p>
+</li>
+<li>
+<p>対象者は初回登録or種別変更？
+☆種別変更フラグ = ★支払済額 = 0 なら 1: 初回、それ以外なら 2: 種別変更 を設定する。</p>
+</li>
+<li>
+<p>EP資格の判定
+★エクスプラネーター1ID、★エクスプラネーター2ID それぞれのEP資格を判定する。</p>
+<ol>
+<li>エクスプラネータ情報の抽出
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_MEMBER ||--|| COMMISSION_ONCE : ""
+    COMMISSION_BATCH_MEMBER ||--|| MEMBER : ""
+    MEMBER ||--|o V_CHANGE_MEMBER_DATE : ""
+    COMMISSION_BATCH_MEMBER }|--|{ COMMISSION_BATCH_TARGET : ""
+    COMMISSION_BATCH_MEMBER {
+        varchar MEMBER_ID PK
+    }
+    COMMISSION_ONCE {
+        varchar MEMBER_ID PK
+    }
+    MEMBER {
+        varchar MEMBER_ID PK
+    }
+    V_CHANGE_MEMBER_DATE {
+        varchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_TARGET {
+        integer ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MEMBER_ID</td>
+<td>☆会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>EP_ID[N]</td>
+<td>☆エクスプラネータID</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>MEMBER</td>
+<td>MEMBER_STATUS</td>
+<td>☆登録状態区分</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>MEMBER</td>
+<td>WITHDRAWAL_DATE</td>
+<td>☆退会日</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>V_CHANGE_MEMBER_DATE or MEMBER</td>
+<td>EP_FLG</td>
+<td>☆エクスプラネーター登録フラグ</td>
+<td>EP認定日の期間内変更情報にレコードがあれば 1、なければ会員情報のエクスプラネーター登録フラグ</td>
+</tr>
+<tr>
+<td>6</td>
+<td>V_CHANGE_MEMBER_DATE or MEMBER</td>
+<td>EP_CERTIFY_DATE</td>
+<td>☆EP認定日</td>
+<td>EP認定日の期間内変更情報にレコードがあればEP認定日、なければ会員情報のEP認定日</td>
+</tr>
+<tr>
+<td>7</td>
+<td>MEMBER</td>
+<td>MEMBER_TYPE</td>
+<td>☆会員種別区分</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>MEMBER</td>
+<td>REGIST_DATE</td>
+<td>☆登録日</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>COMMISSION_ONCE</td>
+<td>EP[N]_MONTH</td>
+<td>☆EPコミッション支払月</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>COMMISSION_ONCE</td>
+<td>CHANGE_EP[N]_MONTH</td>
+<td>☆EPコミッション支払月_種別変更等</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td><s>COMMISSION_BATCH_TARGET</s></td>
+<td><s>ACTUAL_START_MONTH</s></td>
+<td><s>☆実績開始</s></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>コミッション計算月管理.管理ID = 1</li>
+<li>登録状態区分
+<code>コミッション会員情報.登録状態区分 = 0:正常</code></li>
+<li>会員種別
+<code>コミッション会員情報.会員種別 = 1:P会員 or 2:K会員</code></li>
+<li>会員番号
+<code>コミッション会員情報.MEMBER_ID = ★会員番号</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>エクスプラネータの存在確認
+エクスプラネータ情報が抽出できない(レコードが存在しない)場合は次の登録会員の処理へ。</li>
+<li>コミッション支払月が実績開始（月単位）と異なれば対象外
+☆EPコミッション支払月が登録されていて、且つ☆EPコミッション支払月と<s>☆実績開始</s> 実績開始年月(1:今月)が異なれば次の登録会員の処理へ。
+<code>☆EPコミッション支払月 &amp; ☆EPコミッション支払月 &lt;&gt; 実績開始年月(1:今月)</code></li>
+<li>コミッション支払月 種別変更等が実績開始（月単位）と異なれば対象外
+☆EPコミッション支払月_種別変更等が登録されていて、且つ☆EPコミッション支払月_種別変更等と<s>☆実績開始</s>実績開始年月(1:今月)が異なれば次の登録会員の処理へ。
+<code> ☆EPコミッション支払月_種別変更等 &amp; ☆EPコミッション支払月_種別変更等 &lt;&gt; 実績開始年月(1:今月)</code></li>
+<li>EPの登録状態判定
+※解約は組込済み,取消・クーリングオフは遡って会員資格を失うので計算時点で判断でOK
+☆登録状態判定 = ☆登録状態区分
+<ul>
+<li>☆登録状態判定が 1:書類不備 なら 0:正常 に更新する。</li>
+<li>☆登録状態判定が 5:失効、且つ☆退会日 &gt; ★実績終了日 なら 0:正常 に更新する。</li>
+</ul>
+</li>
+<li>EP資格の判定
+☆EP資格は以下条件をすべて満たした場合に TRUE、満たさない場合は FALSE
+<ul>
+<li>★エクスプラネーター[N]IDが登録済</li>
+<li>☆エクスプラネーター登録フラグ = 1:あり</li>
+<li>☆登録状態判定 = 0:正常</li>
+<li>☆EP認定日 ≦ ★登録日</li>
+<li><a href="./02_10_%E5%85%B1%E9%80%9A%E5%87%A6%E7%90%86.html#ATOM_Validate_Commission_CommissionPayableExplanator">PB資格の判定</a> = TRUE</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>係数(EPは何人登録か？)</p>
+<table>
+<thead>
+<tr>
+<th>EP1資格</th>
+<th>EP2資格</th>
+<th style="text-align:center">☆EP人数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TRUE</td>
+<td>TRUE</td>
+<td style="text-align:center">2</td>
+</tr>
+<tr>
+<td>TRUE</td>
+<td>FALSE</td>
+<td style="text-align:center">1</td>
+</tr>
+<tr>
+<td>FALSE</td>
+<td>TRUE</td>
+<td style="text-align:center">1</td>
+</tr>
+<tr>
+<td>FALSE</td>
+<td>FALSE</td>
+<td style="text-align:center">1</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>すべてのEPにEP資格がないときは消滅金を登録してスキップ
+※1人なら全額、2人なら折半
+※ラウンド原資はまわさないとだめかも
+※P会員でなければ消滅金・一時コミッションの登録をしていないロジックも継承</p>
+<ol>
+<li>消滅金額の算出
+エクスプラネーターが2人なら折半する。
+<code>☆消滅金額 = ★未払額 ÷ ☆EP人数</code></li>
+<li>消滅金登録
+<ul>
+<li>挿入テーブル: ボーナス消滅者明細(COMMISSION_EXTINCT)</li>
+<li>登録カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TARGET_MONTH</td>
+<td>実績開始年月(1:今月)</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER_ID</td>
+<td>★エクスプラネーター[N]ID</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>TARGET_MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>TARGET_TYPE</td>
+<td>1:EP情報不正</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>EXTINCT_CUSTOMER_MONEY</td>
+<td>☆消滅金額</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>一時コミッション登録
+<ul>
+<li>更新テーブル: 一時コミッション(COMMISSION_ONCE)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>[CHANGE_]EP[N]_MONTH</td>
+<td>実績開始年月(1:今月)</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>[CHANGE_]EP[N]_AMOUNT</td>
+<td>☆消滅金額</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>[CHANGE_]EP[N]_RECRUITER_ID</td>
+<td>000000000001</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号 = ★会員番号</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>エクスプラネータ
+★エクスプラネーター1ID、★エクスプラネーター2ID それぞれ処理する。</p>
+<ul>
+<li>☆権利の判定
+<ul>
+<li>以下条件を満たす場合は権利あり
+<ul>
+<li>☆会員種別区分 = 1:P会員</li>
+<li>☆登録日 ≦ ★実績終了日</li>
+<li>☆登録状態区分 = 0:正常</li>
+<li>入金状況の販売価格合計 &gt; 0</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>支払判定
+<table>
+<thead>
+<tr>
+<th>☆権利</th>
+<th>EP[N]資格</th>
+<th>支払</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>あり</td>
+<td>あり</td>
+<td>支払</td>
+<td></td>
+</tr>
+<tr>
+<td>なし</td>
+<td>あり</td>
+<td>保留金</td>
+<td>P会員のみ</td>
+</tr>
+<tr>
+<td>あり</td>
+<td>なし</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td>なし</td>
+<td>なし</td>
+<td>-</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>利率の計算
+☆利率 = ★未払額 ÷ EP人数</li>
+<li>金額の計算
+☆金額 = ★未払額 ÷ EP人数 ÷ 2
+※半額はラウンド原資</li>
+<li>支払処理
+<ul>
+<li>コミッション明細の登録
+<ul>
+<li>挿入テーブル: コミッション明細(COMMISSION_DETAIL)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER_ID</td>
+<td>★エクスプラネーター[N]ID</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>TARGET_MONTH</td>
+<td>★実績開始</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_TYPE</td>
+<td>400:エクスプラネータコミッション</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>RESOURCE_POINT</td>
+<td>8000</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>RATE</td>
+<td>☆利率</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>COMMISSION_AMOUNT</td>
+<td>☆金額</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>BASE_MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>ラウンド原資の登録
+<ul>
+<li>挿入テーブル: ラウンド原資ワーク(WK_COMMISSION_ROUNDADD)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER_ID</td>
+<td>★エクスプラネーター[N]ID</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>TARGET_MONTH</td>
+<td>★実績開始</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_TYPE</td>
+<td>400:エクスプラネータコミッション</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>RESOURCE_POINT</td>
+<td>8000</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>RATE</td>
+<td>☆利率</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>COMMISSION_AMOUNT</td>
+<td>☆金額</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>BASE_MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>一時コミッションの登録
+<ul>
+<li>更新テーブル: 一時コミッション(COMMISSION_ONCE)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>[CHANGE_]EP[N]_MONTH</td>
+<td>★実績開始</td>
+<td>☆種別変更フラグ = 2 なら接頭辞 'CHANGE_' を付加</td>
+</tr>
+<tr>
+<td>2</td>
+<td>[CHANGE_]EP[N]_AMOUNT</td>
+<td>★実績開始</td>
+<td>☆種別変更フラグ = 2 なら接頭辞 'CHANGE_' を付加</td>
+</tr>
+<tr>
+<td>3</td>
+<td>[CHANGE_]EP[N]_RECRUITER_ID</td>
+<td>★エクスプラネーター[N]ID</td>
+<td>☆種別変更フラグ = 2 なら接頭辞 'CHANGE_' を付加</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号 = ★会員番号</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>保留金処理
+<ol>
+<li>使用済みフラグの計算
+☆使用済みフラグ = エクスプラネータの登録状態区分が正常なら 1、それ以外は 0</li>
+<li>保留金の登録
+<ul>
+<li>挿入テーブル: AD・EPコミッション保留金(COMMISSION_PENDING)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER_ID</td>
+<td>★エクスプラネーター[N]ID</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>TARGET_MONTH</td>
+<td>★実績開始</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_TYPE</td>
+<td>400:エクスプラネータコミッション</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>RESOURCE_POINT</td>
+<td>8000</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>RATE</td>
+<td>☆利率</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>COMMISSION_AMOUNT</td>
+<td>☆金額</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>BASE_MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>PENDING_STATUS</td>
+<td>☆使用済みフラグ</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>ラウンド原資テーブルに書き込み
+<ul>
+<li>挿入テーブル: ラウンド原資ワーク(WK_COMMISSION_ROUNDADD)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER_ID</td>
+<td>★エクスプラネーター[N]ID</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>TARGET_MONTH</td>
+<td>★実績開始</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_TYPE</td>
+<td>400:エクスプラネータコミッション</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>RESOURCE_POINT</td>
+<td>8000</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>RATE</td>
+<td>☆利率</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>COMMISSION_AMOUNT</td>
+<td>☆金額</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>BASE_MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>一時コミッション登録
+<ul>
+<li>更新テーブル: 一時コミッション(COMMISSION_ONCE)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>[CHANGE_]EP[N]_MONTH</td>
+<td>★実績開始</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>[CHANGE_]EP[N]_AMOUNT</td>
+<td>★実績開始</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>[CHANGE_]EP[N]_RECRUITER_ID</td>
+<td>000000000001</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号 = ★会員番号</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+<hr>
+<h3 id="a-id%22editmf000com%22editmf000com-%E4%B8%80%E6%99%82%E3%82%B3%E3%83%9F%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E7%99%BB%E9%8C%B2a"><a id="EditMF000COM">EditMF000COM() 一時コミッション登録</a></h3>
+<ul>
+<li>
+<p>Parameters</p>
+<ul>
+<li>string $memberId ★会員番号</li>
+<li>string $calc     ★コミッション支払月カラム名</li>
+<li>string $money    ★コミッション支払額カラム名</li>
+<li>string $rec      ★コミッション支払先カラム名</li>
+<li>int    $calcs    ★コミッション支払月</li>
+<li>int    $moneys   ★コミッション支払額</li>
+<li>string $recs     ★コミッション支払先</li>
+</ul>
+</li>
+<li>
+<p>更新テーブル: 一時コミッション(COMMISSION_ONCE)</p>
+</li>
+<li>
+<p>更新カラム</p>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>★コミッション支払月カラム名</td>
+<td>★コミッション支払月</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>★コミッション支払額カラム名</td>
+<td>★コミッション支払額</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>★コミッション支払先カラム名</td>
+<td>★コミッション支払先</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>更新条件</p>
+<ul>
+<li>会員番号 = ★会員番号</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="a-id%22regcommissiondetail%22regcommissiondetail-%E3%82%B3%E3%83%9F%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E6%98%8E%E7%B4%B0%E3%81%AE%E7%99%BB%E9%8C%B2a"><a id="regCommissionDetail">regCommissionDetail() コミッション明細の登録</a></h3>
+<ul>
+<li>Parameters
+<ul>
+<li>array $params ★DB保存値
+<ul>
+<li>MEMBER_ID         ★会員番号</li>
+<li>TARGET_MONTH      ★対象開始月</li>
+<li>COMMISSION_TYPE   ★ボーナス区分</li>
+<li>RESOURCE_POINT    ★対象売上</li>
+<li>RATE              ★権利</li>
+<li>COMMISSION_AMOUNT ★金額</li>
+<li>BASE_MEMBER_ID    ★受注番号、会員番号</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>挿入テーブル:コミッション明細 (COMMISSION_DETAIL)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>TARGET_MONTH</td>
+<td>★対象開始月</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_TYPE</td>
+<td>★ボーナス区分</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>RESOURCE_POINT</td>
+<td>★対象売上</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>RATE</td>
+<td>★権利</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>COMMISSION_AMOUNT</td>
+<td>★金額</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>BASE_MEMBER_ID</td>
+<td>★受注番号、会員番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>挿入条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+
+</body>
+</html>

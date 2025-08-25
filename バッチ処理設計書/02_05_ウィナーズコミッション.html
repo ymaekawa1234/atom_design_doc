@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>02_05_ウィナーズコミッション.html</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="%E3%82%A6%E3%82%A3%E3%83%8A%E3%83%BC%E3%82%BA%E3%82%B3%E3%83%9F%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3">ウィナーズコミッション</h1>
+<p>(条件付き継続収入)
+<strong>ラウンドこっミッション算出時に表記のラウンドを達成し、ウィナーズコミッション受領条件を満たしたP会員(PS会員のポジション含む)にお支払いするコミッションです。</strong>
+ウィナーズコミッション金額の算出
+その月の(P・PS会員1口600円×会費の納入口数)＋(K・KS会員1口300円×会費の納入口数)＝ウィナーズコミッション原資をそれぞれのランク分配率で各ランクへ分配し、ランク達成者で均等分配します。
+※分配率はウィナーズコミッション原資を100%としての分配率です。
+※収入例は、過去の支払額に基づいて算出したもので、表示された金額を約束するものではありません。</p>
+<table>
+<thead>
+<tr>
+<th>ランク</th>
+<th>達成ポイント</th>
+<th style="text-align:center">分配率</th>
+<th style="text-align:center">ウィナーズコミッション月収例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G.M(ゴールドメンバー)</td>
+<td>4R(200ポイント)以上</td>
+<td style="text-align:center">27%</td>
+<td style="text-align:center">約4万円</td>
+</tr>
+<tr>
+<td>P.M(プラチナメンバー)</td>
+<td>10R(500ポイント)以上</td>
+<td style="text-align:center">23%</td>
+<td style="text-align:center">約10万円</td>
+</tr>
+<tr>
+<td>E.C.M(エメラルドクラブメンバー)</td>
+<td>20R(1,000ポイント)以上</td>
+<td style="text-align:center">20%</td>
+<td style="text-align:center">約15万円</td>
+</tr>
+<tr>
+<td>D.C.M(ダイヤモンドクラブメンバー)</td>
+<td>60R(3,000ポイント)以上</td>
+<td style="text-align:center">17%</td>
+<td style="text-align:center">約40万円</td>
+</tr>
+<tr>
+<td>P.D.C.M(プライムダイヤモンドクラブメンバー)</td>
+<td>120R(6,000ポイント)以上</td>
+<td style="text-align:center">13%</td>
+<td style="text-align:center">約60万円</td>
+</tr>
+</tbody>
+</table>
+<p>●該当月に規定のラウンドを達成していない場合は、ウィナーズコミッション計算の対象外となります。
+●ウィナーズコミッションの支払い上限は、ラウンドコミッションとウィナーズコミッションの合計で1口につき月額500万円です。
+●上限額を超えた金額は、同月の同タイトル者で均等分配します。
+ラウンドコミッションとウィナーズコミッション合計の年収例</p>
+<table>
+<thead>
+<tr>
+<th>G.M(ゴールドメンバー)</th>
+<th>P.M(プラチナメンバー)</th>
+<th>E.C.M(エメラルドクラブメンバー)</th>
+<th>D.C.M(ダイヤモンドクラブメンバー)</th>
+<th>P.D.C.M(プライムダイヤモンドクラブメンバー)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>約100万～170万</td>
+<td>約240万～360万</td>
+<td>約420万～900万</td>
+<td>約1,200万～1,900万</td>
+<td>約2,100万～6,000万</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ウィナーズコミッション受領条件</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>P.D.C.M</th>
+<th>D.C.M/E.C.M</th>
+<th>P.M/G.M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>条件①</td>
+<td>毎月全厚済ホームページ上(eラーニング)にて提供する会社発信の情報を確認すること。<br>※PS会員のポジションの場合、契約者の確認状況で判定。</td>
+<td>←</td>
+<td>←</td>
+</tr>
+<tr>
+<td>条件②</td>
+<td>会社主催の会議(経営戦略会議/クラブメンバー会議)開催月は必ず出席すること。<br>※やむを得ず欠席となる場合は別途協議のうえ判断。</td>
+<td>会社主催の会議(クラブメンバー会議)開催月は必ず出席すること。<br>※やむを得ず欠席となる場合は別途協議のうえ判断。</td>
+<td>-</td>
+</tr>
+<tr>
+<td>条件③</td>
+<td>-</td>
+<td>3か月(下記「対象月一覧表」参照)に1件以上、コミッション(イクスパンドorアシスタントorエクスプラネーター)が発生していること、もしくはオープンセミナーを主性、または講師を担当していること。<br>※PS会員のポジションの場合、契約者のPポジションのコミッションにて判定。</td>
+<td>3か月(下記「対象月一覧表」参照)に1件以上、コミッション(イクスバンドorアシスタントorエクスプラネーター)が発生していること、もしくはオープンセミナーを主催、または講師を担当していること。<br>※PS会員のポジションの場合、契約者のPポジションのコミッションにて判定。</td>
+</tr>
+<tr>
+<td>努力条項</td>
+<td>①会社主催の会議開催月は、クラブメンバー会議を開催し、自身のグループのクラブメンバーに対して情報の伝達、ならびにグループの補助、育成をおこない健全なビジネス活動が推進されるよう努めること。<br>②コンプライアンス研修開催時は、積極的に参加すること。</td>
+<td>①会社主催の会議開催月は、ウィナーズ会議を開催し、自身のグループのウィナーズメンバーに対して情報の伝達、ならびにグループの補助、育成をおこない健全なビジネス活動が推進されるよう努めること。<br>②コンプライアンス研修開催時は、積極的に参加すること。</td>
+<td>①可能な限り、上位クラブメンバーが開催するウィナーズ会議に参加すること。<br>②コンプライアンス研修開催時は、積極的に参加すること。</td>
+</tr>
+</tbody>
+</table>
+<p>※各タイトル全条件を満たした場合のみ、ウィナーズコミッションの支給をおこなうものです。
+※条件を満たした月の翌月ウィナーズコミッションにて支給をおこなう。</p>
+<p><strong>対象月一覧</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">コミッション支給月</th>
+<th style="text-align:center">ビジネス活動対象期間</th>
+<th style="text-align:center">ウィナーズ資料確認期間</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1月支給</td>
+<td style="text-align:center">10月度/11月度/12月度(9/21～12/20)</td>
+<td style="text-align:center">12月初旬～12月末日</td>
+</tr>
+<tr>
+<td style="text-align:center">2月支給</td>
+<td style="text-align:center">11月度/12月度/1月度(10/21～1/20)</td>
+<td style="text-align:center">1月初旬～1月末日</td>
+</tr>
+<tr>
+<td style="text-align:center">3月支給</td>
+<td style="text-align:center">12月度/1月度/2月度(11/21～2/20)</td>
+<td style="text-align:center">2月初旬～2月末日</td>
+</tr>
+<tr>
+<td style="text-align:center">4月支給</td>
+<td style="text-align:center">1月度/2月度/3月度(12/21～3/20)</td>
+<td style="text-align:center">3月初旬～3月末日</td>
+</tr>
+<tr>
+<td style="text-align:center">5月支給</td>
+<td style="text-align:center">2月度/3月度/4月度(1/21～4/20)</td>
+<td style="text-align:center">4月初旬～4月末日</td>
+</tr>
+<tr>
+<td style="text-align:center">6月支給</td>
+<td style="text-align:center">3月度/4月度/5月度(2/21～5/20)</td>
+<td style="text-align:center">5月初旬～5月末日</td>
+</tr>
+<tr>
+<td style="text-align:center">7月支給</td>
+<td style="text-align:center">4月度/5月度/6月度(3/21～6/20)</td>
+<td style="text-align:center">6月初旬～6月末日</td>
+</tr>
+<tr>
+<td style="text-align:center">8月支給</td>
+<td style="text-align:center">5月度/6月度/7月度(4/21～7/20)</td>
+<td style="text-align:center">7月初旬～7月末日</td>
+</tr>
+<tr>
+<td style="text-align:center">9月支給</td>
+<td style="text-align:center">6月度/7月度/8月度(5/21～8/20)</td>
+<td style="text-align:center">8月初旬～8月末日</td>
+</tr>
+<tr>
+<td style="text-align:center">10月支給</td>
+<td style="text-align:center">7月度/8月度/9月度(6/21～9/20)</td>
+<td style="text-align:center">9月初旬～9月末日</td>
+</tr>
+<tr>
+<td style="text-align:center">11月支給</td>
+<td style="text-align:center">8月度/9月度/10月度(7/21～10/20)</td>
+<td style="text-align:center">10月初旬～10月末日</td>
+</tr>
+<tr>
+<td style="text-align:center">12月支給</td>
+<td style="text-align:center">9月度/10月度/11月度(8/21～11/20)</td>
+<td style="text-align:center">11月初旬～11月末日</td>
+</tr>
+</tbody>
+</table>
+<p>※初旬とは最新資料がアップされた日を示します。
+※ウィナーズ資料確認期間内に閲覧完了していない場合はウィナーズコミッションは支給されません。</p>
+<hr>
+<h2 id="a-id%22winnerscommission%22%E3%82%A6%E3%82%A3%E3%83%8A%E3%83%BC%E3%82%BA%E3%82%B3%E3%83%9F%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3a"><a id="winnersCommission">ウィナーズコミッション</a></h2>
+<ol>
+<li>
+<p>前月のウィナーズ超過分を抽出</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_WINNERS_EXCEED {
+        integer TARGET_MONTH PK
+        varchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_WINNERS_EXCEED</td>
+<td>SUM(EXCEED_MONEY)</td>
+<td>★超過金額合計</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li><strong>先月</strong>の超過金額
+<code>ウイナーズコミッション超過額管理.対象開始月 = 実績開始年月(0:先月)</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>ウィナーズ原資の算出
+<code>☆ウィナーズ原資 = (☆P会員数 × 600) + (☆K会員数 × 300) + ★超過金額合計</code></p>
+</li>
+<li>
+<p>ウィナーズ対象者の抽出</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_MEMBER ||--|{ COMMISSION_DETAIL : ""
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_DETAIL {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION_DETAIL</td>
+<td>RESOURCE_POINT</td>
+<td>★対象売上</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>ボーナス区分がラウンドコミッション
+<code>コミッション明細.ボーナス区分 = 500:ラウンドコミッション</code></li>
+<li>対象開始月が計算月
+<code>コミッション明細.対象開始月 = 実績開始年月(1:今月)</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MEMBER_ID</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出結果イメージ
+<table>
+<thead>
+<tr>
+<th>★会員番号</th>
+<th>★対象売上</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>000000000001</td>
+<td>50886</td>
+</tr>
+<tr>
+<td>000000000002</td>
+<td>23363</td>
+</tr>
+<tr>
+<td>000000000003</td>
+<td>5460</td>
+</tr>
+<tr>
+<td>000000000004</td>
+<td>26</td>
+</tr>
+<tr>
+<td>000000000005</td>
+<td>6243</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p>ランク別集計の人数を算出
+集計用の配列を初期化する。
+抽出したデータをループ処理し、★対象売上が必要ポイントに該当するランクの☆人数に加算する。[^1]
+[^1]: 約1.5万行ループして集計するよりもSQLでランク別の人数・分配金額を取得可能か検討。</p>
+<p>※<a href="./02_10_%E5%85%B1%E9%80%9A%E5%87%A6%E7%90%86.html#ATOM_Validate_Commission_CommissionPayableWinners">PB資格</a>がない会員はカウントしない。</p>
+<ul>
+<li>ランク別集計イメージ
+<table>
+<thead>
+<tr>
+<th style="text-align:center">ランク</th>
+<th style="text-align:center">☆分配率</th>
+<th style="text-align:center">☆分配金額</th>
+<th style="text-align:center">☆人数</th>
+<th>備考(必要ポイント)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">G</td>
+<td style="text-align:center">27</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">1</td>
+<td>80 ~ 199</td>
+</tr>
+<tr>
+<td style="text-align:center">P</td>
+<td style="text-align:center">23</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">0</td>
+<td>200 ~ 399</td>
+</tr>
+<tr>
+<td style="text-align:center">E</td>
+<td style="text-align:center">20</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">0</td>
+<td>400 ~ 1,199</td>
+</tr>
+<tr>
+<td style="text-align:center">D</td>
+<td style="text-align:center">17</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">0</td>
+<td>1,200 ~ 2,399</td>
+</tr>
+<tr>
+<td style="text-align:center">PD</td>
+<td style="text-align:center">13</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">4</td>
+<td>2,400 ~</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+<p>※分配率は<code>/www/atom/htdocs/atom_batch/application/configs/MC600_WINNERS.ini</code>に定義
+※必要ポイントの定義は ATOM_Const にラウンド通過ポイント係数として定義</p>
+</li>
+<li>
+<p>ランク別集計の分配金額を算出
+ランク毎に1会員あたりの分配金額を算出し集計表に設定する。[^4]
+[^4]: 人数が 0 人の場合に分配率により割り当てられる原資はどうなってしまうのか確認。</p>
+<p>分配金額はウィナーズ原資を 100 で除算、分配率で積算、人数で除算した値の端数を切り捨て、により算出する。</p>
+<pre class="hljs"><code><div>☆分配金額 = floor(☆ウィナーズ原資 ÷ 100 × ☆分配率 ÷ ☆人数);
+※端数切捨て
+</div></code></pre>
+</li>
+<li>
+<p>ウィナーズ対象者毎に登録
+ウィナーズ対象者の抽出で抽出したデータをループ処理する。</p>
+<ul>
+<li>
+<p><a href="./02_10_%E5%85%B1%E9%80%9A%E5%87%A6%E7%90%86.html#ATOM_Validate_Commission_CommissionPayableWinners">PB資格</a>がない場合は後続処理をスキップする。[^2]
+[^2]: 前処理でもチェックしているので効率化できないか検討。</p>
+</li>
+<li>
+<p>★対象売上が次の表の対象売上に該当するランクを取得する。[^3]
+[^3]: ウィナーズ対象者の抽出時にCaseでランクも取得するほうが効率的か検討。</p>
+<table>
+<thead>
+<tr>
+<th>☆ランク</th>
+<th>対象売上</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G</td>
+<td>80 ~ 199</td>
+</tr>
+<tr>
+<td>P</td>
+<td>200 ~ 399</td>
+</tr>
+<tr>
+<td>E</td>
+<td>400 ~ 1,199</td>
+</tr>
+<tr>
+<td>D</td>
+<td>1,200 ~ 2,399</td>
+</tr>
+<tr>
+<td>PD</td>
+<td>2,400 ~</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>データ挿入する。
+☆ランクが設定されていればコミッション登録する。</p>
+<ul>
+<li>挿入テーブル: コミッション明細(COMMISSION_DETAIL)</li>
+<li>挿入データ
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>TARGET_MONTH</td>
+<td>実績開始年月(1:今月)</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_TYPE</td>
+<td>600:ウィナーズコミッション</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>RESOURCE_POINT</td>
+<td>★対象売上</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>RATE</td>
+<td>☆ランクの☆分配率</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>COMMISSION_AMOUNT</td>
+<td>☆ランクの☆分配金額</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>BASE_MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<h2 id="%E6%A4%9C%E8%A8%8E%E8%AA%B2%E9%A1%8C">検討課題</h2>
+<ul>
+<li>ウィナーズ対象者の対象売上が 80 未満は処理されないため、抽出時に除外することを検討。(約1,000レコード減)</li>
+<li>ウィナーズ対象者の対象売上によりランクを決定する処理が複数存在するため、抽出時にCase判定して取得することを検討。</li>
+<li>ウィナーズ不払いの条件が「ウィナーズ」「再配分」「再配分(不払い分)」「ボーナス集計処理」などで統一されているか確認。</li>
+<li>不払い分の再配分はコミッション.ウィナーズ再配分に計上するのが正しいのか確認。(ウィナーズ額ではダメなのか？)</li>
+</ul>
+
+</body>
+</html>

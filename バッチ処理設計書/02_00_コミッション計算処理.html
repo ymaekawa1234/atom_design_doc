@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>02_00_コミッション計算処理.html</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="%E3%82%B3%E3%83%9F%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%AE%97%E5%87%A6%E7%90%86">コミッション計算処理</h1>
+<hr>
+<h2 id="%E8%AA%B2%E9%A1%8C">課題</h2>
+<ul>
+<li>SQLでコミッション計算月管理(COMMISSION_BATCH_TARGET)をCross結合する箇所が大半。</li>
+<li>View や ストアドを使用している箇所が散見される。</li>
+</ul>
+<hr>
+<h2 id="%E5%AE%9A%E7%BE%A9">定義</h2>
+<h3 id="%E3%82%B3%E3%83%9F%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%AE%97%E6%9C%88%E7%AE%A1%E7%90%86commissionbatchtarget">コミッション計算月管理(COMMISSION_BATCH_TARGET)</h3>
+<h4 id="%E5%8F%82%E8%80%83-2024-07-01%E6%99%82%E7%82%B9">参考 2024-07-01時点</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>ACTUAL_START_DATE</th>
+<th>ACTUAL_END_DATE</th>
+<th>ACTUAL_START_MONTH</th>
+<th>ACTUAL_END_MONTH</th>
+<th>COMMISSION_PAYMENT_DATE</th>
+<th>COMMISSION_STATUS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>2024-04-21</td>
+<td>2024-05-20</td>
+<td>20240501</td>
+<td>20240531</td>
+<td>2024-06-25</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2024-05-21</td>
+<td>2024-06-20</td>
+<td>20240601</td>
+<td>20240630</td>
+<td>2024-07-25</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2024-06-21</td>
+<td>2024-07-20</td>
+<td>20240701</td>
+<td>20240731</td>
+<td>2024-08-23</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>ID ・・・・・・・・・・・  0: 先月、1: 今月、2: 来月</li>
+<li>ACTUAL_START_DATE ・・・・ 実績開始年月日</li>
+<li>ACTUAL_END_DATE ・・・・・ 実績終了年月日</li>
+<li>ACTUAL_START_MONTH ・・・  実績開始年月</li>
+<li>ACTUAL_END_MONTH ・・・・  実績終了年月</li>
+</ul>
+<hr>
+<h2 id="%E5%87%A6%E7%90%86%E4%BB%B6%E6%95%B0%E3%83%BB%E5%87%A6%E7%90%86%E6%99%82%E9%96%93-2025-01-16%E5%AE%9F%E8%A1%8C%E6%99%82">処理件数・処理時間 (2025-01-16実行時)</h2>
+<p>※件数はログの出力行数を参考値としているため、実際の処理数は多いと考えられる。</p>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>枝番</th>
+<th>処理名</th>
+<th style="text-align:right">参考件数</th>
+<th>参考時間</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td>適格請求書発行事業者番号の補正</td>
+<td style="text-align:right">26</td>
+<td>00:00:01</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td>テーブルの初期化処理</td>
+<td style="text-align:right">-</td>
+<td>00:01:32</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td>イクスパウンド・アシスタント・エクスプラネータ・保留金支払い</td>
+<td style="text-align:right"></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>1</td>
+<td>イクスパンドコミッション</td>
+<td style="text-align:right">2,978</td>
+<td>01:19:58</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>アシスタントコミッション</td>
+<td style="text-align:right">79</td>
+<td>01:02:04</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>3</td>
+<td>エクスプラネータコミッション</td>
+<td style="text-align:right">-</td>
+<td>00:03:45</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>4</td>
+<td>保留金支払い</td>
+<td style="text-align:right">-</td>
+<td>00:00:01</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+<td>eラーニングウィナーズ条件</td>
+<td style="text-align:right"></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>1</td>
+<td>WS支払設定の条件区分を決定</td>
+<td style="text-align:right">1,015</td>
+<td>00:10:17</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>出欠フラグを決定</td>
+<td style="text-align:right">933</td>
+<td>00:00:08</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td></td>
+<td>ダイレクト・ラウンド・ウィーナーズ</td>
+<td style="text-align:right"></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>1</td>
+<td>ダイレクトコミッション</td>
+<td style="text-align:right">170,623</td>
+<td>00:26:42</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>ラウンドコミッション</td>
+<td style="text-align:right">99,380</td>
+<td>00:01:10</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>3</td>
+<td>ウィナーズボーナス</td>
+<td style="text-align:right">1,000</td>
+<td>00:01:28</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td></td>
+<td>コミッションテーブルの作成・ウィーナーズ再配分・結果テーブルの作成</td>
+<td style="text-align:right"></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>1</td>
+<td>繰越金設定</td>
+<td style="text-align:right">-</td>
+<td>00:00:47</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>調整金設定</td>
+<td style="text-align:right">-</td>
+<td>00:00:01</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>3</td>
+<td>ボーナス集計処理</td>
+<td style="text-align:right">1,200</td>
+<td>00:11:05</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>4</td>
+<td>ウィナーズ再配分(不払い分)</td>
+<td style="text-align:right">858</td>
+<td>00:00:02</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>5</td>
+<td>ウィナーズ不払者のコミッション明細を削除</td>
+<td style="text-align:right">142</td>
+<td>00:00:01</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>6</td>
+<td>ウィナーズ超過判定</td>
+<td style="text-align:right">8</td>
+<td>00:00:01</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>7</td>
+<td>ラウンド超過判定</td>
+<td style="text-align:right">7</td>
+<td>00:00:01</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>8</td>
+<td>ウィナーズ再配分</td>
+<td style="text-align:right">25</td>
+<td>00:00:01</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>9</td>
+<td>ボーナス合計集計</td>
+<td style="text-align:right">50,334</td>
+<td>00:00:12</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>10</td>
+<td>サだけの対応</td>
+<td style="text-align:right">1</td>
+<td>00:00:08</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>11</td>
+<td>支払対象判定</td>
+<td style="text-align:right">23,256</td>
+<td>00:00:20</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>12</td>
+<td>事務手数料計算</td>
+<td style="text-align:right">972,379</td>
+<td>00:01:03</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>13</td>
+<td>消滅金登録</td>
+<td style="text-align:right">-</td>
+<td>00:00:01</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>14</td>
+<td>繰越金登録</td>
+<td style="text-align:right">-</td>
+<td>00:01:04</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>15</td>
+<td>プライム基金計算</td>
+<td style="text-align:right">-</td>
+<td>00:00:01</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>16</td>
+<td>源泉額算出</td>
+<td style="text-align:right">-</td>
+<td>00:00:01</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>17</td>
+<td>住所・口座の更新</td>
+<td style="text-align:right">339</td>
+<td>00:00:05</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>18</td>
+<td>仕入税額控除</td>
+<td style="text-align:right">50,335</td>
+<td>00:00:07</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>19</td>
+<td>結果テーブル設定</td>
+<td style="text-align:right">-</td>
+<td>00:00:38</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>20</td>
+<td>直近CM計算タイトル区分の更新</td>
+<td style="text-align:right">3</td>
+<td>00:00:01</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td></td>
+<td>ウィナーズ繰越金登録・次月用原資登録・タイトル更新</td>
+<td style="text-align:right"></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td></td>
+<td>datファイル用データ抽出</td>
+<td style="text-align:right"></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td></td>
+<td>datファイル作成</td>
+<td style="text-align:right"></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td style="text-align:right">Total</td>
+<td>03:22:48:</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="a-id%22setdata%22setdata-dat%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E4%BD%9C%E6%88%90a"><a id="setData">setData() datファイル作成</a></h2>
+<ol>
+<li>データ作成
+<ol>
+<li>クラス(ATOM_Csv_Zengin_OverallTransfer)をインスタンス化する。</li>
+<li>抽出したデータをクラスに渡す。</li>
+</ol>
+</li>
+<li>ファイル保存
+<ol>
+<li>保存先<br>
+区分ライブラリに定義されたパスを取得する。<pre class="hljs"><code><div><span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">ATOM_Const</span>
+</span>{
+    <span class="hljs-comment">//バッチCSVファイル</span>
+    <span class="hljs-keyword">const</span> OVERALL_TRANSFER_CSV = <span class="hljs-string">'/www/atom/htdocs/document/commission/OverallTransfer_%s.dat'</span>;
+}
+</div></code></pre>
+</li>
+<li>保存 getAllRecord()<br>
+保存先に作成されたデータファイルに書き込む。</li>
+</ol>
+</li>
+</ol>
+
+</body>
+</html>

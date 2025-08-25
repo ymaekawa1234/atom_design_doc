@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>08_各種申出適用処理.html</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="%E8%A9%B3%E7%B4%B0%E8%A8%AD%E8%A8%88%E6%9B%B8%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BA%E9%81%A9%E7%94%A8%E5%87%A6%E7%90%86">【詳細設計書】各種申出適用処理</h1>
+<ol>
+<li>
+<p><a id="setReflectFlg">setReflectFlg() 反映フラグプロパティの設定</a>
+true = 本反映、false = ワークに反映します。
+各種申出適用処理バッチでは true を設定する。</p>
+</li>
+<li>
+<p><a id="integrityCheckApplyStatus">integrityCheckApplyStatus() 予約状態の主サ整合性チェック</a>
+主契約者が予約中でサービス受領者に受付済・送付済があればすべてエラーに更新
+※主が予約中でないとサは予約できない画面仕様を前提に実装
+※即解約を実行済みを前提に実装</p>
+<ol>
+<li>主契約者の申出を取得
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>APPLY_LIST</td>
+<td>APPLY_ID</td>
+<td>★申出ID</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>APPLY_LIST</td>
+<td>APPLY_TYPE</td>
+<td>★申請区分</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>主申出IDがNULLである。</li>
+<li>申請区分が解約または種別変更または登録者変更</li>
+<li>状態が予約中</li>
+<li>適用月 = ★適用月</li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>APPLY_LIST</td>
+<td>APPLY_ID</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>主契約者の申出をループ処理する
+<ol>
+<li>判定フラグを初期化する
+判定フラグに true を設定する。</li>
+<li>契約一覧の申出を取得
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>APPLY_LIST</td>
+<td>APPLY_ID</td>
+<td>☆申出ID</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>APPLY_LIST</td>
+<td>PRIMARY_APPLY_ID</td>
+<td>☆主申出ID</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>APPLY_LIST</td>
+<td>APPLY_STATUS</td>
+<td>☆状態</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>主申出IDがNULLである。</li>
+<li>申請区分が解約または種別変更または登録者変更</li>
+<li>状態が予約中</li>
+<li>適用月 = ★適用月</li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>APPLY_LIST</td>
+<td>APPLY_ID</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>契約一覧の申出の状態を確認
+取得した契約一覧申出をループ処理する。
+☆状態が受付済または送付済なら判定フラグに false を設定する。</li>
+<li>反映不可なら各種申出一覧を更新する
+判定フラグが false なら主契約者・サービス受領者の申出をエラーに更新する。
+<ol>
+<li>主契約者の申出を更新
+<ul>
+<li>更新テーブル
+各種申出一覧 (APPLY_LIST)</li>
+<li>更新カラム<br>
+Update COMMISSION
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>APPLY_STATUS</td>
+<td>5: エラー</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>REMARKS</td>
+<td>'申請状態不整合のためエラー。' + 改行</td>
+<td>備考の1行目に追記する</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+申出ID = ★申出ID</li>
+</ul>
+</li>
+<li>契約一覧の申出を更新
+取得した契約一覧申出をループ処理する。
+<ul>
+<li>更新テーブル
+各種申出一覧 (APPLY_LIST)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>APPLY_STATUS</td>
+<td>5: エラー</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>REMARKS</td>
+<td>'申請状態不整合のためエラー。' + 改行</td>
+<td>備考の1行目に追記する</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+申出ID = ☆申出ID</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p><a id="updateErrUnpaid">updateErrUnpaid() 掛金未納チェック</a>
+掛金未納の予約をエラーに更新する</p>
+<ol>
+<li>
+<p>主申出を取得</p>
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>APPLY_LIST</td>
+<td>APPLY_ID</td>
+<td>★申出ID</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>APPLY_LIST</td>
+<td>MEMBER_ID</td>
+<td>会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>APPLY_LIST</td>
+<td>CONTRACT_FLG</td>
+<td>請負</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>APPLY_LIST</td>
+<td>APPLY_TYPE</td>
+<td>申請区分</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>APPLY_LIST</td>
+<td>APPLY_STATUS</td>
+<td>状態</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>APPLY_LIST</td>
+<td>REMARKS</td>
+<td>備考</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>申請区分が種別変更または登録者変更</li>
+<li>主申出IDが NULL</li>
+<li>状態が予約中</li>
+<li>適用月が★適用月</li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>APPLY_LIST</td>
+<td>APPLY_ID</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p>取得した主申出をループ処理する</p>
+<ol>
+<li>登録者変更＆請負「あり」＆主契約者の申出のときは掛金未納でも適用対象とする。</li>
+<li>契約一覧の申出を取得
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>APPLY_LIST</td>
+<td>MEMBER_ID</td>
+<td>☆会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>APPLY_LIST</td>
+<td>APPLY_TYPE</td>
+<td>☆申請区分</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+</ol>
+<ul>
+<li>抽出条件
+<ul>
+<li>主申出ID = ★申出ID</li>
+<li>申請区分が種別変更または登録者変更</li>
+<li>状態が予約中</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>掛金未納チェック対象の会員をチェック用配列に保存
+☆申請区分が種別変更または登録者変更ならチェック用配列に追加する。</li>
+<li>掛金未納チェックを実行<pre class="hljs"><code><div>Atom_Apply_Utility::isPaid(チェック用配列, <span class="hljs-number">-1</span>);
+</div></code></pre>
+</li>
+<li>未納なら各種申出をエラーに更新
+<ol>
+<li>主申出をエラーに更新
+<ul>
+<li>更新テーブル
+各種申出一覧 (APPLY_LIST)</li>
+<li>更新カラム<br>
+Update COMMISSION
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>APPLY_STATUS</td>
+<td>5: エラー</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>REMARKS</td>
+<td>Y/m/d H:i:s + ' 掛金未納によりエラー。' + 改行</td>
+<td>備考の1行目に追記する</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+申出ID = ★申出ID</li>
+</ul>
+</li>
+<li>契約一覧をエラーに更新
+取得済みの契約一覧の申出をループ処理する。
+<ul>
+<li>更新テーブル
+各種申出一覧 (APPLY_LIST)</li>
+<li>更新カラム<br>
+Update COMMISSION
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>APPLY_STATUS</td>
+<td>5: エラー</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>REMARKS</td>
+<td>Y/m/d H:i:s + ' 掛金未納によりエラー。' + 改行</td>
+<td>備考の1行目に追記する</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>主申出ID = ★申出ID</li>
+<li>会員番号 = ☆会員番号</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p><a id="checkMemberStatus">checkMemberStatus() 会員状態チェック</a>
+各種申出の会員の登録状態区分が正常・仮失効でなければステータスを更新して適用の対象外とする</p>
+<ol>
+<li>対象申出の取得
+<ul>
+<li>ER図</li>
+</ul>
+<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    APPLY_LIST o|--|o MEMBER : ""
+    APPLY_LIST {
+        integer APPLY_ID PK
+        verchar MEMBER_ID
+    }
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>APPLY_LIST</td>
+<td>APPLY_ID</td>
+<td>★申出ID</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>APPLY_LIST</td>
+<td>PRIMARY_APPLY_ID</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>APPLY_LIST</td>
+<td>MEMBER_ID</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>APPLY_LIST</td>
+<td>APPLY_TYPE</td>
+<td>★申請区分</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>APPLY_LIST</td>
+<td>CHANGE_TYPE</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>APPLY_LIST</td>
+<td>APPLY_STATUS</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>MEMBER</td>
+<td>MEMBER_STATUS</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>申請区分が種別変更または登録者変更または口座不備</li>
+<li>状態が予約中</li>
+<li>適用月が★適用月</li>
+<li>登録状態区分が正常または仮失効</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>対象申出の中止(ステータス：エラー)
+取得した対象申出をループ処理
+<ol>
+<li>申請区分毎の登録状態区分のチェック
+以下条件を満たす場合はチェック OK なので次のループ処理へスキップする
+<ul>
+<li>★申請区分 = 口座変更の場合は登録状態区分が解約または失効</li>
+<li>★申請区分 = 種別変更、登録者変更、口座不備の場合は登録状態区分が正常または仮失効</li>
+</ul>
+</li>
+<li>チェック NG の各種申出を更新
+<ul>
+<li>更新テーブル
+各種申出一覧 (APPLY_LIST)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>APPLY_STATUS</td>
+<td>5: エラー</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>REMARKS</td>
+<td>Y/m/d H:i:s + ' 会員の登録状態が不正のため各種申出適用処理によりエラー。' + 改行</td>
+<td>備考の1行目に追記する</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>申出ID = ★申出ID</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p>解約の適用処理
+解約クラスの<a href="/08_01_%E8%A7%A3%E7%B4%84.html#_reflect">反映処理</a>を実行する。</p>
+</li>
+<li>
+<p>種別変更
+種別変更クラスの<a href="/08_02_%E7%A8%AE%E5%88%A5%E5%A4%89%E6%9B%B4.html#_reflect">反映処理</a>を実行する。</p>
+</li>
+<li>
+<p>eラーニングを削除 ※反映前に実行
+反映フラグ = false なら仮適用のため処理をスキップする。</p>
+<ol>
+<li>
+<p>削除対象の取得</p>
+<ul>
+<li>ER図</li>
+</ul>
+<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    APPLY_LIST o|--|o MEMBER : ""
+    APPLY_LIST {
+        integer APPLY_ID PK
+        verchar MEMBER_ID
+    }
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>APPLY_LIST</td>
+<td>APPLY_ID</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>APPLY_LIST</td>
+<td>MEMBER_ID</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>MEMBER</td>
+<td>PB_FLG</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>MEMBER</td>
+<td>PB_SEND_DATE</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>申請区分 = 登録者変更</li>
+<li>変更内容</li>
+<li>適用月が★適用月</li>
+<li>状態が予約中または請求中</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>アカウント削除処理
+取得した削除対象をループ処理</p>
+<ul>
+<li>A. アカウント削除<pre class="hljs"><code><div>結果 = ATOM_NihonkyosaiApi_Quizgenerator::userDelete(ループ行);
+</div></code></pre>
+</li>
+<li>B. 結果が NULL なら削除成功、それ以外なら削除失敗。</li>
+<li>C. ユーザが存在しないなら削除成功とみなす。</li>
+<li>D. 有効な支払が存在しないなら失敗。</li>
+<li>E. ユーザー更新処理を実行。</li>
+<li>F. 更新結果が NULL なら更新成功、それ以外なら更新失敗。</li>
+<li>G. エラーログを出力する。</li>
+<li>H. 処理終了</li>
+</ul>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart TD
+    A[A.アカウント削除] --> B{B.結果 = NULL}
+    B -- Yes --> Z[H.処理終了]
+    B -- No --> C{C.ユーザ存在}
+    C -- No --> Z
+    C -- Yes --> D{D.有効な支払が存在}
+    D -- No --> X[G.Error]
+    D -- Yes --> E[E.ユーザ更新]
+    E --> F{F.更新結果 = NULL}
+    F -- Yes --> Z
+    F -- No --> X
+    X --> Z
+</div></code></pre>
+</li>
+</ol>
+</li>
+<li>
+<p>登録者変更
+登録者変更クラスの<a href="/08_03_%E7%99%BB%E9%8C%B2%E8%80%85%E5%A4%89%E6%9B%B4.html#_reflect">反映処理</a>を実行する。</p>
+</li>
+<li>
+<p>口座変更の適用処理
+口座変更クラスの<a href="/08_05_%E5%8F%A3%E5%BA%A7%E5%A4%89%E6%9B%B4.html#_reflect">反映処理</a>を実行する。</p>
+</li>
+<li>
+<p>口座不備の適用
+口座不備クラスの<a href="/08_04_%E5%8F%A3%E5%BA%A7%E4%B8%8D%E5%82%99.html#_reflect">反映処理</a>を実行する。</p>
+</li>
+<li>
+<p><a id="typeChangeIntegrityCheck">typeChangeIntegrityCheck() P→Kのサの整合性</a>
+種別変更(P→K)を適用した主契約者のサービス受領者のうちPS会員をKS会員に更新するため
+種別変更(PS→KS)の申出を生成し、適用を行う。</p>
+<ol>
+<li>処理対象の取得
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    MEMBER o|--|o APPLY_LIST : ""
+    MEMBER {
+        integer APPLY_ID PK
+        verchar PRIMARY_MEMBER_ID
+    }
+    APPLY_LIST {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td>★サ会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>APPLY_LIST</td>
+<td>APPLY_ID</td>
+<td>★申出ID</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>APPLY_LIST</td>
+<td>ARRIVAL_DATE</td>
+<td>★申請書到着日</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>APPLY_LIST</td>
+<td>POSTMARK_DATE</td>
+<td>★申請書消印日</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>申請区分 = 種別変更</li>
+<li>変更内容 = P→K</li>
+<li>適用月 = ★適用月</li>
+<li>状態 = 反映済 or 請求中</li>
+<li>会員種別区分 = PS会員</li>
+<li>登録状態区分 = 正常 or 仮失効</li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>整合性処理
+取得した処理対象をループ処理する。
+<ol>
+<li>申出クラスのインスタンス化<pre class="hljs"><code><div>ATOM_Apply_Factory::createApply(種別変更, ★サ会員番号);
+</div></code></pre>
+</li>
+<li>設定する申出内容
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>項目</th>
+<th>値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>申請書到着日</td>
+<td>★申請書到着日</td>
+</tr>
+<tr>
+<td>2</td>
+<td>申請書消印日</td>
+<td>★申請書消印日</td>
+</tr>
+<tr>
+<td>3</td>
+<td>変更内容</td>
+<td>8: PS→KS</td>
+</tr>
+<tr>
+<td>4</td>
+<td>適用月</td>
+<td>★適用月</td>
+</tr>
+<tr>
+<td>5</td>
+<td>備考</td>
+<td>Y/m/d H:i:s:i + ' この申出は主契約者の種別変更「P→K」（申出ID：★申出IDに伴いバッチ処理により作成されました。'</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>申出を予約<pre class="hljs"><code><div>ATOM_Apply_TypeChange::reserve();
+</div></code></pre>
+</li>
+<li>申出を適用<pre class="hljs"><code><div>Helper_ApplyApplication::_reflectRow(申出);
+</div></code></pre>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p><a id="deleteElearningAccount">deleteElearningAccount() タイトル降格者ウィナーズアカウント削除</a>
+コミッション計算処理により達成タイトルが降格となった会員の
+eラーニングアカウント(ウィナーズ)を更新する</p>
+<ol>
+<li>処理対象の取得
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    MEMBER ||--|o CLAST : ""
+    MEMBER ||--|o CTHIS : ""
+    MEMBER {
+        integer APPLY_ID PK
+        verchar PRIMARY_MEMBER_ID
+    }
+    CLAST["COMMISSION(先月)"] {
+        verchar MEMBER_ID PK
+    }
+    CTHIS["COMMISSION(今月)"] {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER</td>
+<td>MEMBER_STATUS</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>MEMBER</td>
+<td>PRIMARY_MEMBER_ID</td>
+<td>★主契約者ID</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>COMMISSION(先月)</td>
+<td>TARGET_MONTH</td>
+<td>先月対象月</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>COMMISSION(先月)</td>
+<td>TITLE_LV</td>
+<td>先月直近CM計算タイトル区分</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>COMMISSION(今月)</td>
+<td>TARGET_MONTH</td>
+<td>今月対象月</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>COMMISSION(今月)</td>
+<td>TITLE_LV</td>
+<td>今月直近CM計算タイトル区分</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>登録状態区分 = 正常 or 仮失効</li>
+<li>先月直近CM計算タイトル区分 &gt;= G.M (ゴールドメンバー)</li>
+<li>今月直近CM計算タイトル区分 &lt;= M (メンバー)</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>取得した処理対象をループ処理する
+グループ全員の達成タイトルがメンバーならアカウント削除する。
+<ol>
+<li>グループ会員の取得
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    MEMBER o|--|o COMMISSION : ""
+    MEMBER {
+        verchar MEMBER_ID
+    }
+    COMMISSION {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>*</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>登録状態区分 = 正常 or 仮失効</li>
+<li>主契約者ID = ★主契約者ID</li>
+<li>達成タイトル &gt;= G.M (ゴールドメンバー)</li>
+<li>対象月 = ★対象月</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>取得したグループ会員の行数が 0 (= GM以上がいない)ならアカウント削除を行う。<pre class="hljs"><code><div>ATOM_NihonkyosaiApi_Quizgenerator::testTitleLvDown(★会員番号);
+</div></code></pre>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p>パスワード通知用PDF(全国福利厚生共済会ご入会御礼)の出力</p>
+<ol>
+<li>対象データ取得<pre class="hljs"><code><div>Helper_ApplyApplication::getL0024Members();
+</div></code></pre>
+</li>
+<li>PDF出力<pre class="hljs"><code><div>Helper_PrintL0024::outputL0024Pdf()
+</div></code></pre>
+<ul>
+<li>出力パス: /www/atom/htdocs/document/password</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>組織図作成処理バッチを即時実行</p>
+<pre class="hljs"><code><div>Helper_BatchProcess::saveImmidiate(<span class="hljs-string">'CreateTree'</span>);
+</div></code></pre>
+</li>
+</ol>
+
+</body>
+</html>

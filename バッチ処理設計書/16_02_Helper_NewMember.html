@@ -1,0 +1,2463 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>16_02_Helper_NewMember.html</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="helpernewmember">Helper_NewMember</h1>
+<hr>
+<h2 id="a-id%22init%22init-inita"><a id="init">init() init</a></h2>
+<hr>
+<h2 id="a-id%22datasetautotree%22datasetautotree-%E8%87%AA%E5%8B%95%E4%BB%98%E3%81%91%E5%AF%BE%E8%B1%A1%E8%80%85%E3%81%AE%E5%90%84%E7%A8%AE%E3%83%95%E3%83%A9%E3%82%B0%E8%A8%AD%E5%AE%9A%E6%9C%AA%E7%B5%84%E7%B9%94%E9%80%80%E4%BC%9A%E8%80%85%E5%87%A6%E7%90%86a"><a id="DataSetAutoTree">DataSetAutoTree() 自動付け対象者の各種フラグ設定、未組織退会者処理</a></h2>
+<ul>
+<li>Parameters
+<ul>
+<li>integer $MemCnt ★会員数</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>各種フラグ設定
+<ol>
+<li>
+<p>ぶどうの房かどうかフラグ
+自身が直上者IDに設定されていて、組織付け未済フラグ = 1 の会員を グレープフラグ = 1 に更新する。</p>
+<ol>
+<li>更新
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    WK_MEMBER ||--|o chain : ""
+    WK_MEMBER {
+        varchar MEMBER_ID PK
+    }
+    chain["WK_MEMBER(直上者)"] {
+        varchar CHAIN_ID
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル: ワークテーブル(WK_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>GRAPE_FLAG</td>
+<td>1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>組織付け未済フラグ = 1:済
+<code>UNCHAINED_FLAG = 1</code></li>
+<li>直上者として紐づけされていること</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>自動付け対象者で上位者指定しているフラグを設定</p>
+<ul>
+<li>更新テーブル: ワークテーブル(WK_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TARGET_CHAINED</td>
+<td>1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>組織付け未済フラグ = 1:済
+<code>UNCHAINED_FLAG = 1</code></li>
+<li>自動付け組織区分を 2 で割った余りが 1 (4 or 5 しか登録されないため実質 5 のみ対象)
+<code>MOD(AUTOSET_TREE_TYPE, 2) = 1</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>各種情報メンテナンス
+WK_MEMBER：組織付対象者　WK_MF200：その直上の退会者
+退会者を組織付けしない場合、組織付対象者の紹介者が、未組織の退会者の場合対応</p>
+<ol>
+<li>◎共通SQL条件の定義
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    WK_MEMBER ||--|o recruiter : ""
+    WK_MEMBER {
+        varchar MEMBER_ID PK
+        varchar RECRUITER_ID
+    }
+    recruiter["WK_MEMBER(紹介者)"] {
+        varchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>ワークテーブルの組織付け未済フラグが済である<br>
+<code>UNCHAINED_FLAG = 1</code></li>
+<li>紹介者の組織付け済みフラグが済でない<br>
+<code>CHAINED_FLAG &lt;&gt; 1</code></li>
+<li>紹介者の組織付け未済フラグが済でない<br>
+<code>UNCHAINED_FLAG &lt;&gt; 1</code></li>
+<li>紹介者の解約日が未設定である<br>
+<code>WITHDRAWAL_DATE &lt;&gt; Null</code></li>
+</ul>
+</li>
+<li>紹介者が未組織退会者をログ出力
+<ol>
+<li>未組織退会者データの抽出
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    WK_MEMBER ||--|| recruiter : ""
+    WK_MEMBER {
+        varchar MEMBER_ID PK
+        varchar RECRUITER_ID
+    }
+    recruiter["WK_MEMBER(紹介者)"] {
+        varchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_MEMBER</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>WK_MEMBER</td>
+<td>RECRUITER_ID</td>
+<td>★紹介者ID</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+- ◎共通SQL条件</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_MEMBER</td>
+<td>MEMBER_ID</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>未組織退会者データをループ処理しログを出力する。
+メッセージ: <code>YYYY/MM/DD HH:ii:ss  ERROR:会員ID：★会員番号 の紹介者：★紹介者ID は未組織退会者です</code></li>
+</ol>
+</li>
+<li>未組織退会者の紹介者情報を、組織付対象者に複写（コンプレッション的処理）
+<ul>
+<li>更新テーブル: ワークテーブル(WK_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>RECRUITER_ID</td>
+<td>紹介者.RECRUITER_ID</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>紹介者IDとワークテーブル(紹介者)の会員番号が紐づけできる</li>
+<li>◎共通SQL条件</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>指定上位者が未組織退会者をログ出力
+<ol>
+<li>未組織退会者データの抽出
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    WK_MEMBER ||--|| recruiter : ""
+    WK_MEMBER {
+        varchar MEMBER_ID PK
+        varchar TARGET_CHAIN
+    }
+    recruiter["WK_MEMBER(指定上位者)"] {
+        varchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_MEMBER</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>WK_MEMBER</td>
+<td>TARGET_CHAIN</td>
+<td>★指定上位者ID</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>上位組織付け済みフラグが済み<br>
+<code>TARGET_CHAINED = 1</code></li>
+<li>◎共通SQL条件</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>抽出した未組織退会者データをループ処理しログ出力する。
+メッセージ: <code>YYYY/MM/DD HH:ii:ss  ERROR:会員ID：★会員番号 の上位者：★指定上位者ID は未組織退会者です</code></li>
+</ol>
+</li>
+<li>未組織退会者を、自動付対象者に設定
+<ul>
+<li>更新テーブル: ワークテーブル(WK_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TARGET_CHAIN</td>
+<td>RECRUITER_ID</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>上位組織付け済みフラグが済み
+<code>TARGET_CHAINED = 1</code></li>
+<li>◎共通SQL条件</li>
+<li>会員番号と指定上位者の指定上位者IDが紐づけできる</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>上位が組織付けされているか判定</p>
+<ol>
+<li>紹介者が組織付されているか判定
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    WK_MEMBER ||--|o ri : ""
+    WK_MEMBER {
+        varchar MEMBER_ID PK
+        varchar RECRUITER_ID
+    }
+    ri["WK_MEMBER(紹介者)"] {
+        varchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル: ワークテーブル(WK_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHAINABLE_FLAG</td>
+<td>1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>組織付け未済フラグが済み
+<code>UNCHAINED_FLAG = 1</code></li>
+<li>会員の紹介者IDと紹介者の会員番号が紐づけできる
+<code>MEMBER_ID = RECRUITER_ID</code></li>
+<li>組織付け済みフラグが済
+<code>WK_MF200.CHAINED_FLAG = 1</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>指定上位者が組織付されているか判定
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    WK_MEMBER ||--|o ri : ""
+    WK_MEMBER {
+        varchar MEMBER_ID PK
+        varchar TARGET_CHAIN
+    }
+    ri["WK_MEMBER(指定上位者)"] {
+        varchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル: ワークテーブル(WK_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHAINABLE_FLAG2</td>
+<td>1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>組織付け未済フラグが済み
+<code>UNCHAINED_FLAG = 1</code></li>
+<li>以下いずれかを満たす
+<ul>
+<li>A. 上位組織付け済みフラグが未<br>
+<code>TARGET_CHAINED = 0</code></li>
+<li>B. 以下すべてを満たす
+<ul>
+<li>上位組織付け済みフラグが済み<br>
+<code>TARGET_CHAINED = 1</code></li>
+<li>会員の指定上位者IDと指定上位者の会員番号が紐づけできる
+<code>MEMBER_ID = TARGET_CHAIN</code></li>
+<li>指定上位者の組織付け済みフラグが済み
+<code>CHAINED_FLAG = 1</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>主契約ＡとORIGDATE、REGDATE、RECDATE が同じ契約は優先</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    WK_MEMBER ||--|o primary : ""
+    WK_MEMBER {
+        varchar MEMBER_ID PK
+        varchar PRIMARY_MEMBER_ID
+    }
+    primary["WK_MEMBER(主契約者)"] {
+        varchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル: ワークテーブル(WK_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ARRIVAL_DATE</td>
+<td>主契約者.ARRIVAL_DATE</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>REGIST_DATE</td>
+<td>主契約者.REGIST_DATE</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>KANRI_NUMBER</td>
+<td>主契約者.KANRI_NUMBER</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>INPUT_ID</td>
+<td>主契約者.INPUT_ID</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>BK_INPUT_ID</td>
+<td>会員.INPUT_ID</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>GRID_RULE_FLAG</td>
+<td>1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>主契約者が主契約者である
+<code>primary.MEMBER_ID = primary.PRIMARY_MEMBER_ID</code></li>
+<li>主契約者のUNCHAINED_FLAGが済み<br>
+<code>primary.UNCHAINED_FLAG = 1</code></li>
+<li>会員の組織付け未済フラグが済み<br>
+<code>UNCHAINED_FLAG = 1</code></li>
+<li>会員が主契約者でない<br>
+<code>MEMBER_ID &lt;&gt; PRIMARY_MEMBER_ID</code></li>
+<li>会員と主契約者の申込書到着日が同日<br>
+<code>ARRIVAL_DATE = primary.ARRIVAL_DATE</code></li>
+<li>会員と主契約者の登録日が同日<br>
+<code>REGIST_DATE = primary.REGIST_DATE</code></li>
+<li>会員と主契約者の入金日が同日<br>
+<code>FIRST_DEPOSIT_DATE = primary.FIRST_DEPOSIT_DATE</code></li>
+<li>主契約者.会員番号 と 会員.主契約者ID が紐づけできる<br>
+<code>primary.MEMBER_ID = PRIMARY_MEMBER_ID</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>特別処理された会員がいるか？
+主契約者ごとに特別処理された会員の GRID_RULE に連番を付与する。<br>
+<a href="#SetTree">新規登録者組織付け</a> でソート条件として使用される。</p>
+<table>
+<thead>
+<tr>
+<th>会員番号</th>
+<th>主契約者ID</th>
+<th style="text-align:center">GRID_RULE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100000000001</td>
+<td>000000000000</td>
+<td style="text-align:center">1</td>
+</tr>
+<tr>
+<td>100000000002</td>
+<td>000000000000</td>
+<td style="text-align:center">2</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>データ抽出
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_MEMBER</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>WK_MEMBER</td>
+<td>PRIMARY_MEMBER_ID</td>
+<td>★主契約者ID</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>特別処理フラグが 1<br>
+<code>GRID_RULE_FLAG = 1</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_MEMBER</td>
+<td>PRIMARY_MEMBER_ID</td>
+<td>昇順</td>
+</tr>
+<tr>
+<td>2</td>
+<td>WK_MEMBER</td>
+<td>BK_INPUT_ID</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>ループ処理
+<ol>
+<li>☆連番設定
+ループ処理の前周の主契約者IDと現在周の主契約者IDが同じなら 1 を加算、
+異なる場合は 1 に初期化する。</li>
+<li>更新
+<ul>
+<li>更新テーブル: ワークテーブル(WK_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>GRID_RULE</td>
+<td>☆連番</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号<br>
+<code>MEMBER_ID = ★会員番号</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>更新結果判定
+更新したレコード数が 0 行の場合は例外をスローする。
+メッセージ: <code>会員ID：★会員番号 がみつかりません</code></li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22uptree%22uptree-%E7%B5%84%E7%B9%94%E6%83%85%E5%A0%B1%E3%81%AE%E7%A9%8D%E4%B8%8A%E3%81%92a"><a id="UpTree">UpTree() 組織情報の積上げ</a></h2>
+<p><strong>※未使用</strong></p>
+<hr>
+<h2 id="a-id%22settree%22settree-%E6%96%B0%E8%A6%8F%E7%99%BB%E9%8C%B2%E8%80%85%E7%B5%84%E7%B9%94%E4%BB%98%E3%81%91a"><a id="SetTree">SetTree() 新規登録者組織付け</a></h2>
+<ul>
+<li>Parameters
+<ul>
+<li>integer $MemCnt ★会員数</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>自動付けループ
+<ol>
+<li>対象件数取得
+<strong>※DBから取得した件数は未使用なので不要と思われる</strong>
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_MEMBER</td>
+<td>COUNT(MEMBER_ID)</td>
+<td>☆会員数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>組織付け未済フラグが済み<br>
+<code>UNCHAINED_FLAG = 1</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><s>iniファイルの取得</s>
+<s>iniファイル: /www/atom/htdocs/atom_batch/application/configs/CO001.ini</s></li>
+<li>対象データの抽出
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_MEMBER</td>
+<td>MEMBER_ID</td>
+<td>☆会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>WK_MEMBER</td>
+<td>RECRUITER_ID</td>
+<td>☆紹介者ID</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>WK_MEMBER</td>
+<td>TARGET_CHAIN</td>
+<td>☆指定上位者ID</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>WK_MEMBER</td>
+<td>RECRUITER_LINE</td>
+<td>☆紹介ライン区分</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>WK_MEMBER</td>
+<td>TARGET_LINE</td>
+<td>☆指定ライン区分</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>WK_MEMBER</td>
+<td>AUTOSET_TREE_TYPE</td>
+<td>☆自動付け組織区分</td>
+<td>未使用</td>
+</tr>
+<tr>
+<td>7</td>
+<td>WK_MEMBER</td>
+<td>TARGET_CHAINED</td>
+<td>☆上位組織付け済みフラグ</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>WK_MEMBER</td>
+<td>CHAINABLE_FLAG2</td>
+<td>☆組織付け可能フラグ2</td>
+<td>未使用</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>組織付け可能フラグ2が可
+<code>CHAINABLE_FLAG2 = 1</code></li>
+<li>組織付け未済フラグが済
+<code>UNCHAINED_FLAG = 1</code></li>
+<li>セットフラグが 0
+<code>SET_FLAG = 0</code></li>
+<li>組織付け可能フラグが可
+<code>CHAINABLE_FLAG = 1</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_MEMBER</td>
+<td>TARGET_CHAIN</td>
+<td>降順</td>
+</tr>
+<tr>
+<td>2</td>
+<td>WK_MEMBER</td>
+<td>CASE WHEN INPUT_TYPE = 0 THEN DATE(ARRIVAL_DATE) ELSE DATE(REGIST_DATE) END</td>
+<td>昇順</td>
+</tr>
+<tr>
+<td>3</td>
+<td>WK_MEMBER</td>
+<td>INPUT_TYPE</td>
+<td>昇順</td>
+</tr>
+<tr>
+<td>4</td>
+<td>WK_MEMBER</td>
+<td>CASE WHEN INPUT_TYPE = 0 THEN KANRI_NUMBER ELSE INPUT_ID END</td>
+<td>昇順</td>
+</tr>
+<tr>
+<td>5</td>
+<td>WK_MEMBER</td>
+<td>REGIST_DATE</td>
+<td>昇順</td>
+</tr>
+<tr>
+<td>6</td>
+<td>WK_MEMBER</td>
+<td>MEMBER_ID</td>
+<td>昇順</td>
+</tr>
+<tr>
+<td>7</td>
+<td>WK_MEMBER</td>
+<td>INPUT_ID</td>
+<td>昇順</td>
+</tr>
+<tr>
+<td>8</td>
+<td>WK_MEMBER</td>
+<td>GRID_RULE</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>ループ処理
+<ol>
+<li>対象の新規会員レコードセット作成
+<ol>
+<li>クエリ実行し対象新規会員を取得する</li>
+<li>対象新規会員が取得できない場合はループ処理を終了する</li>
+</ol>
+</li>
+<li>自動付処理
+条件によりパラメータを変え<a href="#AutoSetTree">直上者設定</a>を実行し、結果が False の場合は False を返却する。
+<ol>
+<li>指定無し
+条件: ☆上位組織付け済みフラグが 0<br>
+<s>または iniファイル.TARGETCHAINFLAG = False &amp; ☆組織付け可能フラグ2 = False</s><pre class="hljs"><code><div>Helper_NewMember::AutoSetTree(☆会員番号, ☆紹介者ID, ☆紹介ライン区分, ☆自動付け組織区分, ☆上位組織付け済みフラグ)
+</div></code></pre>
+</li>
+<li>上位者指定
+※指定無しの条件に該当しない場合<pre class="hljs"><code><div>Helper_NewMember::AutoSetTree(☆会員番号, ☆指定上位者ID, ☆指定ライン区分, ☆自動付け組織区分, ☆上位組織付け済みフラグ)
+</div></code></pre>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22autosettree%22autosettree-%E7%9B%B4%E4%B8%8A%E8%80%85%E8%A8%AD%E5%AE%9Aa"><a id="AutoSetTree">AutoSetTree() 直上者設定</a></h2>
+<p>新規登録者組織付けした会員を上位者の情報を基に階層・端点情報を設定する。</p>
+<ul>
+<li>Parameters
+<ul>
+<li>string $TGTMEMBERID   ◎会員番号</li>
+<li>string $RECRUITERID   ◎直上者ID</li>
+<li>int    $LEGTYPE2      ◎ライン区分(指定ライン区分 または 紹介ライン区分)</li>
+<li>$AUTOSETTREETYPE      <strong>不明※未使用</strong></li>
+<li>string $TARGETCHAINED ◎上位組織付け済みフラグ</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>
+<p>上位者の情報取得</p>
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_MEMBER</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td>未使用</td>
+</tr>
+<tr>
+<td>2</td>
+<td>WK_MEMBER</td>
+<td>CHAIN_WS_ID</td>
+<td>★直上ウィナーズ</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>WK_MEMBER</td>
+<td>CHAIN_CM_ID</td>
+<td>★直上クラブメンバー</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>WK_MEMBER</td>
+<td>CHAIN_EP_ID</td>
+<td>★直上EP</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>WK_MEMBER</td>
+<td>CHAIN_LINE</td>
+<td>★ライン区分</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>WK_MEMBER</td>
+<td>FLOOR</td>
+<td>★階層</td>
+<td>未使用</td>
+</tr>
+<tr>
+<td>7</td>
+<td>WK_MEMBER</td>
+<td>DPLEVEL_L</td>
+<td>★ディープオート左人数</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>WK_MEMBER</td>
+<td>DPLEVEL_R</td>
+<td>★ディープオート右人数</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>WK_MEMBER</td>
+<td>ENDLEVEL_LL</td>
+<td>★端点左左人数</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>WK_MEMBER</td>
+<td>ENDLEVEL_LR</td>
+<td>★端点左右人数</td>
+<td>未使用</td>
+</tr>
+<tr>
+<td>11</td>
+<td>WK_MEMBER</td>
+<td>ENDLEVEL_RL</td>
+<td>★端点右左人数</td>
+<td>未使用</td>
+</tr>
+<tr>
+<td>12</td>
+<td>WK_MEMBER</td>
+<td>ENDLEVEL_RR</td>
+<td>★端点右右人数</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>WK_MEMBER</td>
+<td>ENDID_LL</td>
+<td>★端点左左会員ID</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>WK_MEMBER</td>
+<td>ENDID_LR</td>
+<td>★端点左右会員ID</td>
+<td>未使用</td>
+</tr>
+<tr>
+<td>15</td>
+<td>WK_MEMBER</td>
+<td>ENDID_RL</td>
+<td>★端点右左会員ID</td>
+<td>未使用</td>
+</tr>
+<tr>
+<td>16</td>
+<td>WK_MEMBER</td>
+<td>ENDID_RR</td>
+<td>★端点右右会員ID</td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td>WK_MEMBER</td>
+<td>OPEN_TYPE</td>
+<td>★内側組織付け不可フラグ</td>
+<td>未使用</td>
+</tr>
+<tr>
+<td>18</td>
+<td>WK_MEMBER</td>
+<td>RIGHT_FLAG</td>
+<td>★右側組織付け不可フラグ</td>
+<td>未使用</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>会員番号
+<code>MEMBER_ID = ◎直上者ID</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>上位者の存在チェック
+上位者データが取得できない場合は例外をスローする。
+メッセージ: <code>会員:◎会員番号 の自動付基点:◎直上者ID が見つかりません</code></p>
+</li>
+<li>
+<p>ライン区分の決定
+ライン指定がない場合は浅いライン<br>
+※左 = 右、左 &lt; 右 の場合はNo.4に該当し左が選択される。</p>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>◎ライン区分</th>
+<th>条件</th>
+<th>▲ライン区分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0以外</td>
+<td>-</td>
+<td>◎ライン区分</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>◎直上者ID が <code>000000000000</code></td>
+<td>1:左</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>★ディープオート左人数 &gt; ディープオート右人数</td>
+<td>2:右</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0</td>
+<td>2、3 以外</td>
+<td>1:左</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>◎上位組織付け済みフラグが設定済(会員情報の直上者ID・上位者ID(手付け用)ともに設定済み)の場合は人数更新する。
+◎直上者IDを起点に直上者IDで紐づく会員を下層に向けて検索し人数を更新する。<br>
+直下の会員が取得できなくなるまで続ける。</p>
+<ol>
+<li>ループ処理
+<ol>
+<li>抽出
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_MEMBER</td>
+<td>MEMBER_ID</td>
+<td>☆会員番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>直上者ID
+<code>CHAIN_ID = ◎直上者ID</code></li>
+<li>ライン区分
+<code>CHAIN_LINE = ◎ライン区分</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>抽出レコードが存在する場合
+ワークテーブルを更新する。
+<ul>
+<li>更新テーブル: ワークテーブル(WK_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHAIN_ID</td>
+<td>直上者ID</td>
+<td>◎会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>FLOOR</td>
+<td>階層</td>
+<td>FLOOR + 1</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>LVLEVEL_L</td>
+<td>レベルオート左人数</td>
+<td>LVLEVEL_L + 1</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>LVLEVEL_R</td>
+<td>レベルオート右人数</td>
+<td>LVLEVEL_R + 1</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>DPLEVEL_L</td>
+<td>ディープオート左人数</td>
+<td>DPLEVEL_L + 1</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>DPLEVEL_R</td>
+<td>ディープオート右人数</td>
+<td>DPLEVEL_R + 1</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>ENDLEVEL_LL</td>
+<td>端点左左人数</td>
+<td>ENDLEVEL_LL + 1</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>ENDLEVEL_LR</td>
+<td>端点左右人数</td>
+<td>ENDLEVEL_LR + 1</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>ENDLEVEL_RL</td>
+<td>端点右左人数</td>
+<td>ENDLEVEL_RL + 1</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>ENDLEVEL_RR</td>
+<td>端点右右人数</td>
+<td>ENDLEVEL_RR + 1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号
+<code>MEMBER_ID = ☆会員番号</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>抽出レコードが存在しない場合
+ループ処理を終了する。</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p>直上者情報が無かった場合エラーで終了
+直上者情報がなかった場合は例外をスローする。
+メッセージ: <code>会員:◎直上者ID の傘下情報異常</code></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">◎上位組織付け済みフラグ</th>
+<th style="text-align:center">▲ライン区分</th>
+<th>存在確認対象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">指定あり</td>
+<td style="text-align:center">左右</td>
+<td>◎直上者ID</td>
+</tr>
+<tr>
+<td style="text-align:center">指定なし</td>
+<td style="text-align:center">左</td>
+<td>★端点左左会員ID</td>
+</tr>
+<tr>
+<td style="text-align:center">指定なし</td>
+<td style="text-align:center">右</td>
+<td>★端点右右会員ID</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>対象者の組織情報書き込み</p>
+<ol>
+<li>直上者IDの決定
+<table>
+<thead>
+<tr>
+<th>◎上位組織付け済みフラグ</th>
+<th>▲ライン区分</th>
+<th>▲直上者ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>指定あり</td>
+<td>左</td>
+<td>◎直上者ID</td>
+</tr>
+<tr>
+<td>指定あり</td>
+<td>右</td>
+<td>◎直上者ID</td>
+</tr>
+<tr>
+<td>指定なし</td>
+<td>左</td>
+<td>★端点左左会員ID</td>
+</tr>
+<tr>
+<td>指定なし</td>
+<td>右</td>
+<td>★端点右右会員ID</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>階層(人数)の決定
+<table>
+<thead>
+<tr>
+<th>◎上位組織付け済みフラグ</th>
+<th>▲ライン区分</th>
+<th>▲階層</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>指定あり</td>
+<td>左</td>
+<td>★端点左左人数 - 1</td>
+</tr>
+<tr>
+<td>指定あり</td>
+<td>右</td>
+<td>★端点右右人数 - 1</td>
+</tr>
+<tr>
+<td>指定なし</td>
+<td>左</td>
+<td>★端点左左人数 + 1</td>
+</tr>
+<tr>
+<td>指定なし</td>
+<td>右</td>
+<td>★端点右右人数 + 1</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新
+<ul>
+<li>更新テーブル: ワークテーブル(WK_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHAINED_FLAG</td>
+<td>組織付け済みフラグ</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>SET_FLAG</td>
+<td>セットフラグ</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>CHAIN_ID</td>
+<td>直上者ID</td>
+<td>▲直上者ID</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>CHAIN_LINE</td>
+<td>ライン区分</td>
+<td>▲ライン区分</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>FLOOR</td>
+<td>階層</td>
+<td>▲階層</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>CHAIN_CM_ID</td>
+<td>直上クラブメンバー</td>
+<td>★直上クラブメンバー</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>CHAIN_WS_ID</td>
+<td>直上ウィナーズ</td>
+<td>★直上ウィナーズ</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>CHAIN_EP_ID</td>
+<td>直上EP</td>
+<td>★直上EP</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>LVLEVEL_L</td>
+<td>レベルオート左人数</td>
+<td>▲階層</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>LVLEVEL_R</td>
+<td>レベルオート右人数</td>
+<td>▲階層</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>DPLEVEL_L</td>
+<td>ディープオート左人数</td>
+<td>▲階層</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>DPLEVEL_R</td>
+<td>ディープオート右人数</td>
+<td>▲階層</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>ENDLEVEL_LL</td>
+<td>端点左左人数</td>
+<td>▲階層</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>ENDLEVEL_LR</td>
+<td>端点左右人数</td>
+<td>▲階層</td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>ENDLEVEL_RL</td>
+<td>端点右左人数</td>
+<td>▲階層</td>
+<td></td>
+</tr>
+<tr>
+<td>16</td>
+<td>ENDLEVEL_RR</td>
+<td>端点右右人数</td>
+<td>▲階層</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号
+<code>MEMBER_ID = ◎会員番号</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>今、自動付けされた会員を紹介者としている会員用の組織付されているかフラグ設定
+<ul>
+<li>更新テーブル: ワークテーブル(WK_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHAINABLE_FLAG</td>
+<td>1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>組織付け未済フラグが済
+<code>UNCHAINED_FLAG = 1</code></li>
+<li>紹介者ID
+<code>RECRUITER_ID = ◎会員番号</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>今、自動付けされた会員を上位者としている会員用の組織付されているかフラグ設定
+<ul>
+<li>更新テーブル: ワークテーブル(WK_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHAINABLE_FLAG2</td>
+<td>1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>組織付け未済フラグが済
+<code>UNCHAINED_FLAG = 1</code></li>
+<li>指定上位者ID
+<code>TARGET_CHAIN = ◎会員番号</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>組織情報更新処理</p>
+<ol>
+<li>
+<p>抽出</p>
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_MEMBER</td>
+<td>GRAPE_FLAG</td>
+<td>☆グレープフラグ</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>会員番号
+<code>MEMBER_ID = ◎会員番号</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>ぶどうの房処理
+☆グレープフラグ = 1 の場合に組織付け可能フラグを更新する。</p>
+<ol>
+<li><a href="/16_05_Helper_SetTree.html#DownTree">組織情報をトップから最深部まで引渡し</a>を実行し、結果が False なら False を返し終了する。<pre class="hljs"><code><div>Helper_SetTree::DownTree()
+</div></code></pre>
+</li>
+<li>今、ぶどうの房処理された会員を<strong>紹介者</strong>としている会員用の組織付されているかフラグ設定
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    WK_MEMBER ||--|| ri : ""
+    WK_MEMBER {
+        varchar MEMBER_ID PK
+        varchar RECRUITER_ID
+    }
+    ri["WK_MEMBER(紹介者)"] {
+        varchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル: ワークテーブル(WK_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHAINABLE_FLAG</td>
+<td>組織付け可能フラグ</td>
+<td>1:可</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>組織付け未済フラグが済
+<code>UNCHAINED_FLAG = 1</code></li>
+<li>組織付け可能フラグが不可
+<code>CHAINABLE_FLAG = 0</code></li>
+<li>紹介者の団体IDが◎会員番号でない
+<code>GROUP_ID &lt;&gt; ◎会員番号</code></li>
+<li>紹介者の会員番号が◎会員番号でない
+<code>MEMBER_ID &lt;&gt; ◎会員番号</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>今、ぶどうの房処理された会員を<strong>上位者</strong>としている会員用の組織付されているかフラグ設定
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    WK_MEMBER ||--|| ri : ""
+    WK_MEMBER {
+        varchar MEMBER_ID PK
+        varchar TARGET_CHAIN
+    }
+    ri["WK_MEMBER(指定上位者)"] {
+        varchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル: ワークテーブル(WK_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHAINABLE_FLAG2</td>
+<td>組織付け可能フラグ2</td>
+<td>1:可</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>組織付け未済フラグが済
+<code>UNCHAINED_FLAG = 1</code></li>
+<li>組織付け可能フラグ2が不可
+<code>CHAINABLE_FLAG2 = 0</code></li>
+<li>指定上位者の団体IDが◎会員番号でない
+<code>GROUP_ID &lt;&gt; ◎会員番号</code></li>
+<li>指定上位者の会員番号が◎会員番号でない
+<code>MEMBER_ID &lt;&gt; ◎会員番号</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>自動付け対象者の直上系列メンテナンス
+<a href="#UpTreeTarget">組織情報の積上げ（自動付け後のメンテナンス）</a>を実行する。</p>
+<table>
+<thead>
+<tr>
+<th>◎上位組織付け済みフラグ</th>
+<th>▲ライン区分</th>
+<th>▲会員番号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>指定あり</td>
+<td>左</td>
+<td>端点左左会員ID</td>
+</tr>
+<tr>
+<td>指定あり</td>
+<td>右</td>
+<td>端点右右会員ID</td>
+</tr>
+<tr>
+<td>指定なし</td>
+<td>左</td>
+<td>◎会員番号</td>
+</tr>
+<tr>
+<td>指定なし</td>
+<td>右</td>
+<td>◎会員番号</td>
+</tr>
+</tbody>
+</table>
+<pre class="hljs"><code><div>Helper_NewMember::UpTreeTarget(▲会員番号);
+</div></code></pre>
+</li>
+</ol>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22uptreetarget%22uptreetarget-%E7%B5%84%E7%B9%94%E6%83%85%E5%A0%B1%E3%81%AE%E7%A9%8D%E4%B8%8A%E3%81%92%E8%87%AA%E5%8B%95%E4%BB%98%E3%81%91%E5%BE%8C%E3%81%AE%E3%83%A1%E3%83%B3%E3%83%86%E3%83%8A%E3%83%B3%E3%82%B9a"><a id="UpTreeTarget">UpTreeTarget() 組織情報の積上げ（自動付け後のメンテナンス）</a></h2>
+<p><s>起点会員から上階層方向へ直上者を辿り、各種人数の更新を再起処理する。</s>
+新規登録者組織付けした会員を起点に、上階層方向へ直上者を辿り、各種人数の更新を再起処理する。
+※<strong>現行ロジックが冗長的なため、同等のロジックとして記載。</strong></p>
+<ul>
+<li>Parameters
+<ul>
+<li>string $TGTMEMBERID   ◎会員番号</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>組織トップに到達したらExit
+最上階層 <code>◎会員番号 = 000000000000</code> に達したら終了する。</li>
+<li>無限ループチェック
+会員数より再起処理の回数が多い場合は無限ループが発生していると判定し例外をスローする。
+メッセージ: <code>無限ループが発生しています(UpTreeTarget)</code></li>
+<li>会員データの抽出
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_MEMBER</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>WK_MEMBER</td>
+<td>STATUS</td>
+<td>★ステータス</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>WK_MEMBER</td>
+<td>CHAIN_ID</td>
+<td>★直上者ID</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>WK_MEMBER</td>
+<td>CHAIN_LINE</td>
+<td>★ライン区分</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>WK_MEMBER</td>
+<td>COUNT_L</td>
+<td>★左人数</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>WK_MEMBER</td>
+<td>COUNT_R</td>
+<td>★右人数</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>WK_MEMBER</td>
+<td>ENDLEVEL_LL</td>
+<td>★端点左左人数</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>WK_MEMBER</td>
+<td>ENDLEVEL_LR</td>
+<td>★端点左右人数</td>
+<td>未使用</td>
+</tr>
+<tr>
+<td>9</td>
+<td>WK_MEMBER</td>
+<td>ENDLEVEL_RL</td>
+<td>★端点右左人数</td>
+<td>未使用</td>
+</tr>
+<tr>
+<td>10</td>
+<td>WK_MEMBER</td>
+<td>ENDLEVEL_RR</td>
+<td>★端点右右人数</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>WK_MEMBER</td>
+<td>ENDID_LL</td>
+<td>★端点左左会員ID</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>WK_MEMBER</td>
+<td>ENDID_LR</td>
+<td>★端点左右会員ID</td>
+<td>未使用</td>
+</tr>
+<tr>
+<td>13</td>
+<td>WK_MEMBER</td>
+<td>ENDID_RL</td>
+<td>★端点右左会員ID</td>
+<td>未使用</td>
+</tr>
+<tr>
+<td>14</td>
+<td>WK_MEMBER</td>
+<td>ENDID_RR</td>
+<td>★端点右右会員ID</td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>WK_MEMBER</td>
+<td>OPEN_TYPE</td>
+<td>★内側組織付け不可フラグ</td>
+<td>未使用</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>会員番号
+<code>MEMBER_ID = ◎会員番号</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>会員の存在チェック
+会員データが抽出できない場合は例外をスローする。
+メッセージ: <code>会員:◎会員番号 が見つかりません</code></li>
+<li>直上者データの抽出
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_MEMBER</td>
+<td>MEMBER_COUNT</td>
+<td>☆会員数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>会員番号
+<code>MEMBER_ID = ★直上者ID</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>直上者の存在チェック
+直上者データが抽出できなければ例外をスローする
+メッセージ: <code>会員: ◎会員番号の直上者が見つかりません</code></li>
+<li>直上者の更新
+<ul>
+<li>★ライン区分 = 1:左
+<ul>
+<li>更新テーブル: ワークテーブル(WK_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COUNT_L</td>
+<td>左人数</td>
+<td>★左人数 + ★右人数</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>ENDLEVEL_LL</td>
+<td>端点左左人数</td>
+<td>★端点左左人数</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>ENDLEVEL_LR</td>
+<td>端点左右人数</td>
+<td>★端点右右人数</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>ENDID_LL</td>
+<td>端点左左会員ID</td>
+<td>★端点左左会員ID</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>ENDID_LR</td>
+<td>端点左右会員ID</td>
+<td>★端点右右会員ID</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>MEMBER_COUNT</td>
+<td>会員数</td>
+<td>☆会員数 + 1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号
+<code>MEMBER_ID = ★直上者ID</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>★ライン区分 = 2:右
+<ul>
+<li>更新テーブル: ワークテーブル(WK_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COUNT_R</td>
+<td>右人数</td>
+<td>★左人数 + ★右人数</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>ENDLEVEL_RL</td>
+<td>端点右左人数</td>
+<td>★端点左左人数</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>ENDLEVEL_RR</td>
+<td>端点右右人数</td>
+<td>★端点右右人数</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>ENDID_RL</td>
+<td>端点右左会員ID</td>
+<td>★端点左左会員ID</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>ENDID_RR</td>
+<td>端点右右会員ID</td>
+<td>★端点右右会員ID</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>MEMBER_COUNT</td>
+<td>会員数</td>
+<td>☆会員数 + 1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号
+<code>MEMBER_ID = ★直上者ID</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>再起処理
+★直上者IDを指定して同処理を行う<pre class="hljs"><code><div>UpTreeTarget(★直上者ID)
+</div></code></pre>
+</li>
+</ol>
+
+</body>
+</html>

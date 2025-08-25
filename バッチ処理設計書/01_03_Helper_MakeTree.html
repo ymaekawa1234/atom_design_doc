@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>01_03_Helper_MakeTree.html</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="helpermaketree">Helper_MakeTree</h1>
+<hr>
+<h2 id="a-id%22init%22init-%E3%83%98%E3%83%AB%E3%83%91%E3%83%BC%E5%88%9D%E6%9C%9F%E5%8C%96a"><a id="init">init() ヘルパー初期化</a></h2>
+<hr>
+<h2 id="a-id%22maketree%22maketree-%E7%B5%84%E7%B9%94%E5%9B%B3%E4%BD%9C%E6%88%90%E5%87%A6%E7%90%86a"><a id="maketree">makeTree() 組織図作成処理</a></h2>
+<ol>
+<li><a href="#step1">会員毎に階層の設定を行う</a> を実行する。<pre class="hljs"><code><div>step1();
+</div></code></pre>
+</li>
+<li><a href="#step2">ツリー作成</a> を実行する。<pre class="hljs"><code><div>step2();
+</div></code></pre>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22step1%22step1-%E4%BC%9A%E5%93%A1%E6%AF%8E%E3%81%AB%E9%9A%8E%E5%B1%A4%E3%81%AE%E8%A8%AD%E5%AE%9A%E3%82%92%E8%A1%8C%E3%81%86-%E6%9C%80%E4%B8%8A%E9%9A%8E%E5%B1%A4%E3%81%AE%E7%B5%84%E7%B9%94%E9%9A%8E%E5%B1%A4%E5%87%A6%E7%90%86a"><a id="step1">step1() <s>会員毎に階層の設定を行う</s> 最上階層の組織階層処理</a></h2>
+<pre class="hljs"><code><div>【概要】
+最上階層(階層0)の設定と配下の階層処理メソッドを呼び出す。
+直下会員は最大で2会員(左右)が抽出される。
+直上者ラインは0:左 → 1:右の順に処理される。
+</div></code></pre>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    WK_TREE_ORDER ||--|{ WK_TREE : ""
+    WK_TREE_ORDER {
+        varchar MEMBER_ID PK
+        int COUNT "追番"
+        int FLOOR "階層"
+    }
+    WK_TREE {
+        varchar CHAIN_ID FK
+    }
+</div></code></pre>
+</li>
+</ul>
+<ol>
+<li>最上階層の登録
+<ul>
+<li>挿入テーブル: 組織階層ワークテーブル(WK_TREE_ORDER)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COUNT</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER_ID</td>
+<td>000000000000</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>FLOOR</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>直下会員の抽出
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_TREE</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>直上者IDが <code>000000000000</code> である。
+<code>CHAIN_ID = 000000000000</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_TREE</td>
+<td>CHAIN_LINE</td>
+<td>昇順</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>直下階層の組織階層処理
+抽出した直下会員をループ処理し<a href="#step1_slave">直下階層の組織階層処理</a>を実行する。<pre class="hljs"><code><div>step1_Slave(★会員番号, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>);
+</div></code></pre>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22step1slave%22step1slave-%E4%BC%9A%E5%93%A1%E3%81%AE%E6%8E%98%E3%82%8A%E4%B8%8B%E3%81%92%E5%87%A6%E7%90%86-%E7%9B%B4%E4%B8%8B%E9%9A%8E%E5%B1%A4%E3%81%AE%E7%B5%84%E7%B9%94%E9%9A%8E%E5%B1%A4%E5%87%A6%E7%90%86a"><a id="step1_slave">step1_Slave() <s>会員の掘り下げ処理</s> 直下階層の組織階層処理</a></h2>
+<pre class="hljs"><code><div>【概要】
+指定会員を階層に登録し、配下の階層処理メソッドを再起呼び出しする。
+直下会員が取得できなくなるまで処理を行う。
+直上者ラインは0:左 → 1:右の順に処理される。
+</div></code></pre>
+<ul>
+<li>Parameters
+<ul>
+<li>string $memberId  ◎会員番号</li>
+<li>int    $Sortcount ◎追番</li>
+<li>int    $Nowfloor  ◎階層</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>処理階層の登録
+<ul>
+<li>挿入テーブル: 組織階層ワークテーブル(WK_TREE_ORDER)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COUNT</td>
+<td>◎追番 + 1</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER_ID</td>
+<td>◎会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>FLOOR</td>
+<td>◎階層 + 1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>直下会員の抽出
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>直上者IDが◎会員番号である。
+<code>CHAIN_ID = $memberId</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_TREE</td>
+<td>CHAIN_LINE</td>
+<td>昇順</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>会員の掘り下げ処理
+抽出した直下会員をループ処理し<a href="#step1_slave">会員の掘り下げ処理</a>を再起実行する。<pre class="hljs"><code><div>step1_Slave(★会員番号, ◎追番, ◎階層);
+</div></code></pre>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22step2%22step2-%E3%83%84%E3%83%AA%E3%83%BC%E4%BD%9C%E6%88%90-%E7%9B%B4%E4%B8%8B%E4%BA%BA%E6%95%B0%E8%A8%88%E7%AE%97a"><a id="step2">step2() <s>ツリー作成</s> 直下人数計算</a></h2>
+<pre class="hljs"><code><div>【概要】
+確認会員を直上者IDに設定している会員の人数をカウントして直下人数に設定する。
+※カウント数の最大値: 2(左・右)
+※直下人数は以降使用されないため、末端フラグのみ機能している。
+
+直下会員が存在しない場合は末端フラグを立てる。
+</div></code></pre>
+<ol>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+WK_TREE_ORDER ||--o{ WK_TREE : ""
+WK_TREE_ORDER {
+    varchar MEMBER_ID PK
+    int     SLAVE "直下人数"
+    int     END_FLG "末端フラグ"
+}
+WK_TREE {
+    varchar CHAIN_ID FK
+}
+</div></code></pre>
+</li>
+<li>階層データの周出
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_TREE_ORDER</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>階層データをループ処理
+<ol>
+<li>直下の会員を抽出
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_TREE</td>
+<td>MEMBER_ID</td>
+<td>☆会員番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>直上者IDが★会員番号と等しい
+<code>CHAIN_ID = ★会員番号</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>直下の人数を算出
+◎直下人数 = 直下会員データの行数</li>
+<li>直下人数処理<pre class="hljs"><code><div>【概要】
+※未使用(ここで設定した後に参照なし)
+</div></code></pre>
+◎直下人数が1以上なら直下人数を更新する。
+<ul>
+<li>更新テーブル: 組織階層ワークテーブル(WK_TREE_ORDER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SLAVE</td>
+<td>◎直下人数</td>
+<td>※未使用(以降参照なし)</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号が★会員番号と等しい
+<code>MEMBER_ID = ★会員番号</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>末端フラグ処理
+◎直下人数が0なら末端フラグを立てる。
+<ul>
+<li>更新テーブル: 組織階層ワークテーブル(WK_TREE_ORDER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>END_FLG</td>
+<td>1:末端</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号が★会員番号と等しい
+<code>MEMBER_ID = ★会員番号</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+
+</body>
+</html>

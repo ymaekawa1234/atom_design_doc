@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>02_16_Helper_UpdateServer.html</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="helperupdateserver">Helper_UpdateServer</h1>
+<hr>
+<h2 id="a-id%22init%22init-%E3%83%98%E3%83%AB%E3%83%91%E3%83%BC%E5%88%9D%E6%9C%9F%E5%8C%96a"><a id="init">init() ヘルパー初期化</a></h2>
+<hr>
+<h2 id="a-id%22updateserver%22updateserver-%E3%82%A6%E3%82%A3%E3%83%8A%E3%83%BC%E3%82%BA%E7%B9%B0%E8%B6%8A%E9%87%91%E7%99%BB%E9%8C%B2%E3%83%BB%E6%AC%A1%E6%9C%88%E7%94%A8%E5%8E%9F%E8%B3%87%E7%99%BB%E9%8C%B2%E3%83%BB%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E6%9B%B4%E6%96%B0a"><a id="upDateServer">upDateServer() ウィナーズ繰越金登録・次月用原資登録・タイトル更新</a></h2>
+<ol>
+<li>
+<p>対象日付を取得</p>
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>ACTUAL_START_DATE</td>
+<td>★実績開始年月日(1:今月)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>ACTUAL_END_DATE</td>
+<td>★実績終了年月日(1:今月)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>ACTUAL_START_MONTH</td>
+<td>★実績開始年月(1:今月)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>ACTUAL_END_MONTH</td>
+<td>★実績終了年月(1:今月)</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>管理ID
+<code>管理ID = 1:今月</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>ウィナーズ繰越金を登録</p>
+<ol>
+<li>
+<p>ウィナーズコミッション支払額を抽出</p>
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_TOTAL</td>
+<td>WINNERS_AMOUNT</td>
+<td>★ウィナーズ金額</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>COMMISSION_TOTAL</td>
+<td>WINNERS_REDISTRIBUTION_AMOUNT</td>
+<td>★ウィナーズ再配分金額</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>対象開始月
+<code>対象開始月 = ★実績開始年月(1:今月)</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>超過金額の計算<br>
+◎超過金額 = $WinnersAllMoney - ウィナーズ金額 + ウィナーズ再配分金額</p>
+</li>
+<li>
+<p>登録<br>
+ウイナーズコミッション超過額管理の登録。</p>
+<ul>
+<li>挿入テーブル: ウイナーズコミッション超過額管理(COMMISSION_WINNERS_EXCEED)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TARGET_MONTH</td>
+<td>★実績開始年月(1:今月)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER_ID</td>
+<td>000000000000</td>
+</tr>
+<tr>
+<td>3</td>
+<td>EXCEED_MONEY</td>
+<td>◎超過金額</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>今月使用原資のフラグを上げる
+原資繰越管理を更新する。</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    MEMBER ||--|{ COMMISSION_BATCH_CARRYOVER : ""
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_CARRYOVER {
+        verchar MEMBER_ID
+        verchar ORDER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル: 原資繰越管理(COMMISSION_BATCH_CARRYOVER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHEKCED_FLG</td>
+<td>計上済みフラグ</td>
+<td>1:</td>
+</tr>
+<tr>
+<td>2</td>
+<td>TARGET_MONTH</td>
+<td>元の計算月</td>
+<td>★実績開始年月(1:今月)</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>計上済みフラグ
+<code>計上済みフラグ = 0:</code></li>
+<li>登録状態区
+<code>登録状態区分 = 0:正常 or 4:解約 or 5:失効</code></li>
+<li>元の計算月
+<code>元の計算月 = Null</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>次月用原資を登録<br>
+コミッション伝票情報から原資繰越管理にレコードを挿入する。</p>
+<ul>
+<li>
+<p>対象となる商品</p>
+<table>
+<thead>
+<tr>
+<th>ITEM_ID</th>
+<th>NAME1</th>
+<th>NAME2</th>
+<th>SHORT_NAME</th>
+<th>AMOUNT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0002</td>
+<td>共済会会員用登録料</td>
+<td>共済会会員用登録料</td>
+<td>共済会登録</td>
+<td>2000</td>
+</tr>
+<tr>
+<td>0004</td>
+<td>PC会員用月会費</td>
+<td>プライムクラブ会員月会費</td>
+<td>PC月会費</td>
+<td>4000</td>
+</tr>
+<tr>
+<td>0009</td>
+<td>PC会員初回月会費</td>
+<td>プライムクラブ会員初回月会費</td>
+<td>PC初回月会費</td>
+<td>4000</td>
+</tr>
+<tr>
+<td>8004</td>
+<td>変更手数料</td>
+<td>種別変更・変更手数料（KS→K）</td>
+<td>KS→K登録料</td>
+<td>2000</td>
+</tr>
+<tr>
+<td>8007</td>
+<td>変更手数料</td>
+<td>種別変更・変更手数料（PS→K）</td>
+<td>PS→K登録料</td>
+<td>2000</td>
+</tr>
+<tr>
+<td>8010</td>
+<td>変更手数料</td>
+<td>登録者変更・変更手数料（P）</td>
+<td>P手数料</td>
+<td>2000</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>ER図</p>
+<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_MEMBER ||--|{ COMMISSION_BATCH_SALES : ""
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_SALES {
+        verchar ORDER_ID PK
+        verchar MEMBER_ID
+    }
+</div></code></pre>
+</li>
+<li>
+<p>挿入テーブル: 原資繰越管理(COMMISSION_BATCH_CARRYOVER)</p>
+</li>
+<li>
+<p>挿入カラム</p>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CALC_START_DATE</td>
+<td>★実績開始年月(1:今月)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ORDER_ID</td>
+<td>COMMISSION_BATCH_SALES.ORDER_ID</td>
+</tr>
+<tr>
+<td>3</td>
+<td>MEMBER_ID</td>
+<td>COMMISSION_BATCH_MEMBER.MEMBER_ID</td>
+</tr>
+<tr>
+<td>4</td>
+<td>MEMBER_TYPE</td>
+<td>COMMISSION_BATCH_MEMBER.MEMBER_TYPE</td>
+</tr>
+<tr>
+<td>5</td>
+<td>AMOUNT</td>
+<td>COMMISSION_BATCH_SALES.AMOUNT</td>
+</tr>
+<tr>
+<td>6</td>
+<td>MEMBER_STATUS</td>
+<td>COMMISSION_BATCH_MEMBER.MEMBER_STATUS</td>
+</tr>
+<tr>
+<td>7</td>
+<td>CHEKCED_FLG</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>挿入条件</p>
+<ul>
+<li>販売価格
+<code>販売価格 = 4000 or 2000</code></li>
+<li>登録状態区分
+<code>登録状態区分 &lt;&gt; 0:正常 or 4:解約 or 5:失効</code></li>
+<li>入金日が実績開始日～実績終了日の期間内
+<code>★実績開始年月日(1:今月) ≦ 入金日 ≦ ★実績終了年月日(1:今月)</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>現タイトル更新<br>
+会員情報(MEMBER)の直近CM計算タイトル区分を更新する。</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    MEMBER ||--|{ COMMISSION : ""
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+    COMMISSION {
+        verchar MEMBER_ID PK
+        varchar TARGET_MONTH PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル: 会員情報(MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TITLE_LV</td>
+<td>COMMISSION.TITLE_LV</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>対象月
+<code>コミッション.対象月 = ★実績開始年月(1:今月)</code></li>
+<li>会員情報とコミッションでタイトルが異なる
+<code>会員情報.直近CM計算タイトル区分 &lt;&gt; コミッション.達成タイトル</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>最高タイトル更新<br>
+会員情報(MEMBER)の過去最高タイトルを更新する。</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    MEMBER ||--|{ COMMISSION : ""
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+    COMMISSION {
+        verchar MEMBER_ID PK
+        varchar TARGET_MONTH PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル: 会員情報(MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MAX_LV</td>
+<td>COMMISSION.MAX_LV</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>対象月
+<code>コミッション.対象月 = ★実績開始年月(1:今月)</code></li>
+<li>会員情報とコミッションの過去最高タイトルが異なる
+<code>会員情報.過去最高タイトル &lt;&gt; コミッション.過去最高タイトル</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+
+</body>
+</html>

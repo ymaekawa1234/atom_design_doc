@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>01_02_Helper_CreateTree.html</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="helpercreatetree">Helper_CreateTree</h1>
+<hr>
+<h2 id="a-id%22init%22init-%E3%83%98%E3%83%AB%E3%83%91%E3%83%BC%E5%88%9D%E6%9C%9F%E5%8C%96a"><a id="init">init() ヘルパー初期化</a></h2>
+<hr>
+<h2 id="a-id%22setpsp%22setpsp-%E8%87%AA%E5%B7%B1%E8%B3%BC%E5%85%A5%E9%A1%8D%E8%A8%88%E7%AE%97a"><a id="setpsp">setPsp() 自己購入額計算</a></h2>
+<ol>
+<li>ストアドプロシージャ <a href="./01_05_StoredProcedure.html#SETPSP">SETPSP()</a> を実行</li>
+</ol>
+<hr>
+<h2 id="a-id%22setpspprev%22setpspprev-%E8%87%AA%E5%B7%B1%E8%B3%BC%E5%85%A5%E9%A1%8D%E8%A8%88%E7%AE%97%E5%89%8D%E6%9C%88a"><a id="setpspprev">setPspPrev() 自己購入額計算(前月)</a></h2>
+<ol>
+<li>ストアドプロシージャ <a href="./01_05_StoredProcedure.html#setpsp_prev">SETPSP_PREV()</a> を実行</li>
+</ol>
+<hr>
+<h2 id="a-id%22setroundpoint%22setroundpoint-%E3%83%A9%E3%82%A6%E3%83%B3%E3%83%89%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E8%A8%AD%E5%AE%9Aa"><a id="setroundpoint">setRoundPoint() ラウンドポイント設定</a></h2>
+<pre class="hljs"><code><div>【概要】
+左右に有効会員がいる会員のコミッションポイントを「1:3の範囲の合計」で計算する。
+計算対象外の会員のコミッションポイントは 0 で更新する。
+</div></code></pre>
+<ol>
+<li>直下の左右に有効会員がいる会員を抽出
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    WK_TREE {
+        varchar MEMBER_ID PK
+        float LEFT_ACTIVE_PT_P        "左アクティブポイント P会員"
+        float RIGHT_ACTIVE_PT_P       "右アクティブポイント P会員"
+        float LEFT_ACTIVE_PT_K        "左アクティブポイント K会員"
+        float RIGHT_ACTIVE_PT_K       "右アクティブポイント K会員"
+        int   LEFT_RECRUITE_REAL_NUM  "左有効会員紹介人数"
+        int   RIGHT_RECRUITE_REAL_NUM "右有効会員紹介人数"
+        float COMMISSION_POINT        "コミッションポイント"
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_TREE</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>WK_TREE</td>
+<td>LEFT_ACTIVE_PT_P</td>
+<td>★左アクティブポイント P会員</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>WK_TREE</td>
+<td>RIGHT_ACTIVE_PT_P</td>
+<td>★右アクティブポイント P会員</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>WK_TREE</td>
+<td>LEFT_ACTIVE_PT_K</td>
+<td>★左アクティブポイント K会員</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>WK_TREE</td>
+<td>RIGHT_ACTIVE_PT_K</td>
+<td>★右アクティブポイント K会員</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>左有効会員紹介人数が 0 より上である。
+<code>LEFT_RECRUITE_REAL_NUM &gt; 0</code></li>
+<li>右有効会員紹介人数が 0 より上である。
+<code>RIGHT_RECRUITE_REAL_NUM &gt; 0</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>ラウンドポイント設定処理
+<ol>
+<li>左右の大小を比較
+★左アクティブポイント P会員と★左アクティブポイント K会員の合計値と
+★右アクティブポイント P会員と★右アクティブポイント K会員の合計値を
+比較し大きい方を判定する。</li>
+<li>1:3の範囲の判定
+大きい方が小さい方の 3 倍より大きい場合は、小さい方の 3 倍の値を大きい方の値とし大小の合計値を算出する。
+それ以外はの場合は大小の合計値を算出する。</li>
+<li>更新処理
+<ul>
+<li>更新テーブル: 組織図ワークテーブル(WK_TREE)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_POINT</td>
+<td>大小の合計値</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号 = ★会員番号
+<code>MEMBER_ID = ★会員番号</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>コミッションポイント補足処理
+コミッションポイントが未設定(Null)なら0に更新する。
+<ul>
+<li>更新テーブル: 組織図ワークテーブル(WK_TREE)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_POINT</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>コミッションポイントが未設定
+<code>COMMISSION_POINT = Null</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22downmemberb%22downmemberb-%E5%82%98%E4%B8%8B%E4%BA%BA%E6%95%B0%E8%A8%AD%E5%AE%9A-%E3%83%90%E3%82%A4%E3%83%8A%E3%83%AA%E3%83%BCa"><a id="downmember_b">downMember_b() 傘下人数設定 バイナリー</a></h2>
+<ol>
+<li>ストアドプロシージャ <a href="./01_05_StoredProcedure.html#updatesales">UPDATESALES()</a> を実行</li>
+<li><a href="#setroundpoint">ラウンドポイント設定</a>を実行<pre class="hljs"><code><div>setRoundPoint();
+</div></code></pre>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22downmemberbprev%22downmemberbprev-%E5%82%98%E4%B8%8B%E4%BA%BA%E6%95%B0%E8%A8%AD%E5%AE%9A-%E3%83%90%E3%82%A4%E3%83%8A%E3%83%AA%E3%83%BC%E5%89%8D%E6%9C%88a"><a id="downmember_b_prev">downMember_b_Prev() 傘下人数設定 バイナリー(前月)</a></h2>
+<ol>
+<li>ストアドプロシージャ <a href="./01_05_StoredProcedure.html#updatesales_prev">UPDATESALES_PREV()</a> を実行</li>
+<li><a href="#setroundpoint">ラウンドポイント設定</a>を実行<pre class="hljs"><code><div>setRoundPoint();
+</div></code></pre>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22statusupdate%22statusupdate-%E3%82%B9%E3%83%86%E3%83%BC%E3%82%BF%E3%82%B9%E6%9B%B4%E6%96%B0a"><a id="statusupdate">statusUpdate() ステータス更新</a></h2>
+<pre class="hljs"><code><div>【概要】
+- 新規紹介人数を一時テーブル上で計算し、組織図ワークテーブルへ反映する。
+    ※保存した値は使用されないため不要
+    新規紹介人数: 責任開始日が実績終了日(来月)の翌月と等しい会員。
+    e.g. 実行日:2025/04/01、実績終了日:2025/04/20 の場合、責任開始日:2025/05 が対象
+
+- 入金状況などを確認し未入金回数の計算を行う。
+    1:解約・失効後・責任開始日前
+    0:未入金なし
+    1:前月未入金
+    2:当月未入金
+    3:当月登録
+</div></code></pre>
+<ol>
+<li>
+<p>対象日付を抽出<br>
+コミッション計算月管理のレコードを抽出する。</p>
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>ACTUAL_START_DATE</td>
+<td>★実績開始年月日(2:来月)</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>ACTUAL_END_DATE</td>
+<td>★実績終了年月日(2:来月)</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>ACTUAL_START_MONTH</td>
+<td>★実績開始年月(2:来月)</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>ACTUAL_END_MONTH</td>
+<td>★実績終了年月(2:来月)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>管理IDが 2 である。
+<code>ID = 2</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>新規紹介人数を新規会員ワークテーブルに登録</p>
+<ol>
+<li>対象データ抽出
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    direction LR
+    WK_NEWDOWN ||--|{ WK_TREE : ""
+    WK_TREE }|--|{ COMMISSION_BATCH_TARGET : ""
+    WK_NEWDOWN {
+        varchar RECRUITER_ID PK
+        int     CNT             "新規会員人数"
+    }
+    WK_TREE {
+        verchar MEMBER_ID PK
+        varchar RECRUITER_ID
+    }
+    COMMISSION_BATCH_TARGET {
+        integer ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_TREE</td>
+<td>RECRUITER_ID</td>
+<td>★紹介者ID</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>WK_TREE</td>
+<td>COUNT(MEMBER_ID)</td>
+<td>★新規紹介人数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件<br>
+すべての条件を満たす
+<ul>
+<li>責任開始日の年が★実績終了年月日(2:来月)の翌月の年と等しい。
+<code>YEAR(START_DATE) = YEAR(ACTUAL_END_DATE + 1 MONTHS)</code></li>
+<li>責任開始日の月が★実績終了年月日(2:来月)の翌月の月と等しい。
+<code>MONTH(START_DATE) = MONTH(ACTUAL_END_DATE + 1 MONTHS)</code></li>
+<li>紹介者が Null ではない。
+<code>RECRUITER_ID &lt;&gt; NULL</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>データ登録
+<ul>
+<li>挿入テーブル: 新規会員ワークテーブル(WK_NEWDOWN)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>RECRUITER_ID</td>
+<td>★紹介者ID</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>CNT</td>
+<td>★新規紹介人数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>新規紹介人数を組織図ワークテーブルに登録</p>
+<pre class="hljs"><code><div>【概要】
+一時テーブルに保存された新規紹介人数を組織図ワークテーブルへ登録する。
+※ここで設定した後に参照されないため未使用
+</div></code></pre>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    WK_NEWDOWN ||--|| WK_TREE : ""
+    WK_NEWDOWN {
+        verchar RECRUITER_ID PK
+    }
+    WK_TREE {
+        verchar MEMBER_ID FK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル: 組織図ワークテーブル(WK_TREE)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>REMARKS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CNT_DOWN_NEW</td>
+<td>WK_NEWDOWN.CNT</td>
+<td>※未使用(以降参照なし)</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>WK_TREE に紐づく WK_NEWDOWN のレコードが等しい。
+<code>WK_TREE.MEMBER_ID = WK_NEWDOWN.RECRUITER_ID</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>前月未入金フラグ処理</p>
+<pre class="hljs"><code><div>【概要】
+前月期間中に請求中の伝票情報が存在する会員に前月未入金フラグを立てる。
+※返金伝票を考慮する。
+実行日:2025/04/01、実績期間:2025/02/21～2025/03/20 の場合、伝票月度:2025/03 が請求中が対象。
+</div></code></pre>
+<ol>
+<li>対象データの抽出
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    refund o|--|| SLIP : ""
+    refund["SLIP(返金)"] {
+        varchar REFUND_ORDER_ID PK
+        varchar MEMBER_ID
+    }
+    SLIP {
+        varchar ORDER_ID FK
+        varchar MEMBER_ID
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarkks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_TREE</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>WK_TREE</td>
+<td>NOT_PAYMENT_COUNT + 1</td>
+<td>★未入金回数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>伝票情報.伝票状態が0:請求中
+<code>SLIP.SLIP_STATUS = 0</code></li>
+<li>伝票情報.伝票月度 ≧ 実績開始年月日(1:今月)である。
+<code>SLIP.SLIP_MONTH &gt;= ACTUAL_START_DATE</code></li>
+<li>伝票情報.伝票月度 ≦ 実績終了年月日(1:今月)である。
+<code>SLIP.SLIP_MONTH &lt;= ACTUAL_END_DATE</code></li>
+<li>伝票情報.返金処理日が Null である。
+<code>SLIP.RETURN_PROCESSING_DATE = Null</code></li>
+<li>伝票情報.単価が 4000 または 2800 である。
+<code>SLIP.AMOUNT = 4000 or 2800</code></li>
+<li>組織図ワークテーブル.責任開始日 ≦ 実績終了年月日(1:今月)である。
+<code>WK_TREE.START_DATE &lt;= ACTUAL_END_DATE</code></li>
+<li>伝票情報.割当日が Null である。
+<code>SLIP.ASSIGN_DATE IS NULL</code></li>
+<li>伝票情報.会員番号が組織図ワークテーブル.会員番号と等しい。
+<code>SLIP.MEMBER_ID = WK_TREE.MEMBER_ID</code></li>
+<li>伝票情報(返金) の伝票ID が Null である。
+<code>REFUND.ORDER_ID IS NULL</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>データ登録
+<ul>
+<li>更新テーブル: 組織図ワークテーブル(WK_TREE)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>REMARKS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>NOREC1</td>
+<td>1:未入金</td>
+<td>※未使用(以降参照なし)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>NOT_PAYMENT_COUNT</td>
+<td>★未入金回数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号 = ★会員番号</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>当月未入金フラグ処理</p>
+<pre class="hljs"><code><div>【概要】
+当月期間中に請求中の伝票情報が存在する会員に当月未入金フラグを立てる。
+※返金伝票を考慮する。
+実行日:2025/04/01、実績期間:2025/03/21～2025/04/20 の場合、伝票月度:2025/04 が請求中が対象。
+</div></code></pre>
+<ol>
+<li>対象データの抽出
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    refund o|--|| SLIP : ""
+    refund["SLIP(返金)"] {
+        varchar REFUND_ORDER_ID PK
+        varchar MEMBER_ID
+    }
+    SLIP {
+        varchar ORDER_ID FK
+        varchar MEMBER_ID
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarkks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_TREE</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>WK_TREE</td>
+<td>NOT_PAYMENT_COUNT + 1</td>
+<td>★未入金回数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>伝票情報.伝票状態が0:請求中
+<code>SLIP.SLIP_STATUS = 0</code></li>
+<li>伝票情報.伝票月度 ≧ 実績開始年月日(2:来月)である。
+<code>SLIP.SLIP_MONTH &gt;= ACTUAL_START_DATE</code></li>
+<li>伝票情報.伝票月度 ≦ 実績終了年月日(2:来月)である。
+<code>SLIP.SLIP_MONTH &lt;= ACTUAL_END_DATE</code></li>
+<li>伝票情報.返金処理日が Null である。
+<code>SLIP.RETURN_PROCESSING_DATE = Null</code></li>
+<li>伝票情報.単価が 4000 または 2800 である。
+<code>SLIP.AMOUNT = 4000 or 2800</code></li>
+<li>組織図ワークテーブル.責任開始日 ≦ 実績終了年月日(2:来月)である。
+<code>WK_TREE.START_DATE &lt;= ACTUAL_END_DATE</code></li>
+<li>伝票情報.割当日が Null である。
+<code>SLIP.ASSIGN_DATE IS NULL</code></li>
+<li>伝票情報.会員番号が組織図ワークテーブル.会員番号と等しい。
+<code>SLIP.MEMBER_ID = WK_TREE.MEMBER_ID</code></li>
+<li>伝票情報(返金) の伝票ID が Null である。
+<code>REFUND.ORDER_ID IS NULL</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>データ登録
+<ul>
+<li>更新テーブル: 組織図ワークテーブル(WK_TREE)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>REMARKS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>NOREC2</td>
+<td>1:未入金</td>
+<td>※未使用(以降参照なし)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>NOT_PAYMENT_COUNT</td>
+<td>★未入金回数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号 = ★会員番号</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>解約/失効予定フラグ処理</p>
+<pre class="hljs"><code><div>【概要】
+正常・仮失効以外の会員の未入金回数に -1、解約/失効予定フラグを立てる。
+実行日:2025/04/01、実績期間:2025/03/21～2025/04/20
+- 失効・解約で退会日が開始より後(04/02~)の会員は除外。
+- 責任開始日が終了日以降(04/20~)の会員は除外。
+</div></code></pre>
+<ul>
+<li>更新テーブル: 組織図ワークテーブル(WK_TREE)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>WK_TREE</th>
+<th>Value</th>
+<th>REMARKS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>NOT_PAYMENT_COUNT</td>
+<td>-1</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>NOREC_1</td>
+<td>1</td>
+<td>※未使用(以降参照なし)</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件<br>
+いずれかの条件を満たす
+<ul>
+<li>登録状態区分が5:失効、且つ退会日が未設定または実績開始年月日(2:来月)以前である。
+<code>MEMBER_STATUS = 5 and (WITHDRAWAL_DATE = Null or WITHDRAWAL_DATE &lt;= ACTUAL_START_DATE)</code></li>
+<li>登録状態区分が解約、且つ退会日が未設定または実績開始年月日(2:来月)以前である。
+<code>MEMBER_STATUS = 4 and (WITHDRAWAL_DATE = Null or WITHDRAWAL_DATE &lt;= ACTUAL_START_DATE)</code></li>
+<li>登録状態区分が書類不備、クーリングオフ、取消、脱会のいずれかである。
+<code>MEMBER_STATUS = 1 or 2 or 3 or 6</code></li>
+<li>責任開始日が未設定、または責任開始日 ≧ 実績終了年月日(2:来月)である。
+<code>START_DATE = Null or START_DATE &gt;= ACTUAL_END_DATE</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>当月登録処理</p>
+<pre class="hljs"><code><div>【概要】
+責任開始日が実績期間内の正常の会員は未入金回数に3を設定する。
+</div></code></pre>
+<ul>
+<li>更新テーブル: 組織図ワークテーブル(WK_TREE)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>WK_TREE</th>
+<th>Value</th>
+<th>REMARKS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>NOT_PAYMENT_COUNT</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>NOREC3</td>
+<td>1</td>
+<td>※未使用(以降参照なし)</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>責任開始日 ≧ 実績開始年月日(2:来月)である。
+<code>START_DATE &gt;= ACTUAL_START_DATE</code></li>
+<li>責任開始日 ≦ 実績終了年月日(2:来月)である。
+<code>START_DATE &lt;= ACTUAL_END_DATE</code></li>
+<li>登録状態区分が0:正常である。
+<code>MEMBER_STATUS = 0</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22statusupdateprev%22statusupdateprev-%E3%82%B9%E3%83%86%E3%83%BC%E3%82%BF%E3%82%B9%E6%9B%B4%E6%96%B0%E5%89%8D%E6%9C%88a"><a id="statusupdateprev">statusUpdatePrev() ステータス更新(前月)</a></h2>
+<pre class="hljs"><code><div>【概要】
+「statusUpdate() ステータス更新」との差異は
+管理ID = 2 は 1、管理ID = 1 は 0 に置き換えるのみ。
+</div></code></pre>
+<hr>
+<h2 id="a-id%22downmember%22downmember-%E5%82%98%E4%B8%8B%E4%BA%BA%E6%95%B0%E8%A8%88%E7%AE%97a"><a id="downmember">downMember() 傘下人数計算</a></h2>
+<ol>
+<li>組織図ワークテーブルの件数確認
+<ol>
+<li>件数を抽出
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_TREE</td>
+<td>COUNT(*)</td>
+<td>★件数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>件数数確認<br>
+★件数が 0 と等しければ以降の処理をスキップする。</li>
+</ol>
+</li>
+<li>ストアドプロシージャ <a href="./01_05_StoredProcedure.html#downmember">DOWNMEMBER()</a> を実行</li>
+</ol>
+<hr>
+<h2 id="a-id%22calcchainidcommission100%22calcchainidcommission100-%E7%9B%B4%E4%B8%8A100pt%E8%A8%88%E7%AE%97%E5%87%A6%E7%90%86a"><a id="calcchainidcommission100">calcChainIdCommission100() 直上100PT計算処理</a></h2>
+<pre class="hljs"><code><div>【概要】
+コミッションポイントが100pt以上の直上会員の計算する。
+</div></code></pre>
+<ul>
+<li>Parameters
+<ul>
+<li>bool $isLastMonth ◎前月組織図の指定 = false</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>
+<p>直上者100PTの初期化</p>
+<ul>
+<li>更新テーブル: 組織図ワークテーブル(WK_TREE)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHAIN_ID_COM100PT</td>
+<td>Null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>コミッション計算月管理IDの決定処理</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">作成組織図</th>
+<th style="text-align:center">コミッション計算</th>
+<th style="text-align:center">管理ID</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">前月</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">0:先月</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">当月</td>
+<td style="text-align:center">済</td>
+<td style="text-align:center">1:今月</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">当月</td>
+<td style="text-align:center">未</td>
+<td style="text-align:center">0:先月</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>◎前月組織図の指定 = true
+先月組織図なので 管理ID = 0:先月 を使用する。</li>
+<li>◎前月組織図の指定 = false
+<ol>
+<li>当月組織図なので 管理ID = 1:今月 を使用する。</li>
+<li>但し実績開始年月(1:今月)のコミッションレコードが存在しない場合には
+未計算なので先々月 管理ID = 0:先月 を使用する。</li>
+</ol>
+<pre class="hljs"><code><div>当月組織図の場合は1:今月を基本とするが、コミッションが未計算の場合は0:先月を参照する。
+e.g. コミッション計算処理日を 2024/07/15 と仮定
+2024/07/19 組織図作成、2024/06 分のコミッション計算済 → 1:今月
+2024/07/03 組織図作成、2024/06 分のコミッション未計算 → 0:先月
+</div></code></pre>
+</li>
+</ol>
+</li>
+<li>
+<p>100PT会員の抽出
+コミッションポイントが 100 以上の会員を階層の深い順に抽出</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    WK_TREE ||--|| WK_TREE_ORDER : ""
+    WK_TREE ||--|| COMMISSION : ""
+    COMMISSION }|--|{ COMMISSION_BATCH_TARGET : ""
+    WK_TREE {
+        varchar MEMBER_ID PK
+    }
+    WK_TREE_ORDER {
+        varchar MEMBER_ID PK
+    }
+    COMMISSION {
+        integer TARGET_MONTH PK
+        varchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_TARGET {
+        integer ID PK
+        integer ACTUAL_START_MONTH
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_TREE</td>
+<td>MEMBER_ID</td>
+<td>★直上者ID</td>
+</tr>
+<tr>
+<td>2</td>
+<td>WK_TREE_ORDER</td>
+<td>FLOOR</td>
+<td>★階層</td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION</td>
+<td>ROUND_PT_LEFT_CALC + ROUND_PT_RIGHT_CALC</td>
+<td>★コミッションポイント</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>組織図ワークテーブルの登録状態区分が正常または仮失効である。
+<code>MEMBER_STATUS = 0 or 7</code></li>
+<li>左1:3計算後ポイントと右1:3計算後ポイントの合計 ≧ 100 である。
+<code>ROUND_PT_LEFT_CALC + ROUND_PT_RIGHT_CALC &gt;= 100</code></li>
+<li><s>管理IDが等しい。</s></li>
+<li>対象月が実績開始年月(管理ID)と等しい
+<code>COMMISSION.TARGET_MONTH = ACTUAL_START_MONTH(管理ID)</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>組織階層ワークテーブル</td>
+<td>階層</td>
+<td>降順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p>抽出した100PT会員をループ処理</p>
+<pre class="hljs"><code><div>【概要】
+階層処理
+★直上者IDを階層の起源とし、下層へ直上者で紐づく会員の直上者100PTを更新する。
+抽出時に直上者100PTが未設定の条件を付け、下層で既に更新済みの会員を除外している。
+</div></code></pre>
+<ol>
+<li>配下の会員を抽出
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    WK_TREE ||--|{ down : ""
+    WK_TREE {
+        verchar MEMBER_ID PK
+    }
+    down["WK_TREE(直下)"] {
+        verchar MEMBER_ID PK
+        verchar CHAIN_ID FK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_TREE</td>
+<td>MEMBER_ID</td>
+<td></td>
+<td>☆会員番号</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CHAIN_ID</td>
+<td>MEMBER_ID</td>
+<td></td>
+<td>直上者</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>組織図ワークテーブル(直下)の直上者が組織図ワークテーブルの会員番号と等しい。
+<code>r.MEMBER_ID = b.CHAIN_ID</code></li>
+<li>直上者100PTが未設定である。
+<code>CHAIN_ID_COM100PT IS NULL</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>更新処理
+<a href="#updatechainidcom100pt">直上100PT更新処理</a> を実行する。<pre class="hljs"><code><div>updateChainIdCom100pt(★直上者ID, ☆会員番号);
+</div></code></pre>
+</li>
+</ol>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22updatechainidcom100pt%22updatechainidcom100pt-%E7%9B%B4%E4%B8%8A100pt%E6%9B%B4%E6%96%B0%E5%87%A6%E7%90%86a"><a id="updatechainidcom100pt">updateChainIdCom100pt() 直上100PT更新処理</a></h2>
+<pre class="hljs"><code><div>【概要】
+更新対象の配列で指定された会員の CHAIN_ID_COM100PT を直上100PTで更新する。
+</div></code></pre>
+<ul>
+<li>Parameters
+<ul>
+<li>string $ChainIdCom100pt ◎直上100ptID</li>
+<li>array  $updaateMembers  ◎更新対象の配列</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>更新処理
+<ul>
+<li>更新テーブル: 組織図ワークテーブル(WK_TREE)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHAIN_ID_COM100PT</td>
+<td>◎直上100ptID</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号が☆会員番号と等しい。
+<code>MEMBER_ID = ◎更新対象の配列</code></li>
+<li>直上者100PTが Null である。
+<code>CHAIN_ID_COM100PT = Null</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+
+</body>
+</html>

@@ -1,0 +1,3417 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>02_15_setResult.html</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="a-id%22setresult%22setresult-%E7%B5%90%E6%9E%9C%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E8%A8%AD%E5%AE%9Aa"><a id="setResult">setResult() 結果テーブル設定</a></h1>
+<ol>
+<li>
+<p>初回登録料を追加</p>
+<ol>
+<li>対象データの抽出
+<ul>
+<li>
+<p>ER図</p>
+<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    MEMBER ||--|{ SLIP : ""
+    SLIP ||--|o refund : ""
+    MEMBER {
+        varchar MEMBER_ID PK
+    }
+    SLIP {
+        varchar ORDER_ID PK
+    }
+    refund["SLIP(返金)"] {
+        varchar ORDER_ID PK
+        varchar REFUND_ORDER_ID FK
+    }
+</div></code></pre>
+</li>
+<li>
+<p>抽出カラム</p>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>SLIP</td>
+<td>ORDER_ID</td>
+<td>★伝票ID</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>SLIP</td>
+<td>SLIP_STATUS</td>
+<td>★伝票状態</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>SLIP</td>
+<td>SLIP_MONTH</td>
+<td>★伝票月度</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>SLIP</td>
+<td>ITEM_ID</td>
+<td>★商品コード</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>SLIP</td>
+<td>AMOUNT</td>
+<td>★単価</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>SLIP</td>
+<td>*1</td>
+<td>★入金日</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>MEMBER</td>
+<td>MEMBER_NAME</td>
+<td>★氏名</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>SLIP</td>
+<td>QUANTITY</td>
+<td>★数量(口数)</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>SLIP</td>
+<td>SUM_AMOUNT</td>
+<td>★伝票金額</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>SLIP</td>
+<td>RETURN_PROCESSING_DATE</td>
+<td>★返金処理日</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>SLIP</td>
+<td>REFUND_TYPE</td>
+<td>★返金理由区分</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>*1 初回引落結果が 0 なら初回引落日、引落結果が 0 なら引落日(実入金日)、それ以外なら割当日を取得する。</p>
+</li>
+<li>
+<p>抽出条件</p>
+<ul>
+<li>返品処理されていない
+<code>伝票情報(返品).返金時元伝票 = Null</code></li>
+<li>商品コードがPC登録、共済会登録、新PC登録のいずれか
+<code>伝票情報.商品コード = 0001:PC登録 or 0002:共済会登録 or 0011:新PC登録</code></li>
+<li>責任開始日の年月が実績終了日(実質)の年月と等しい。
+<code>会員情報.責任開始日の年月 = 実績終了年月日(2:来月)の年月</code></li>
+</ul>
+</li>
+<li>
+<p>ソート条件</p>
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>データ登録
+抽出した対象データを登録する。
+<ul>
+<li>挿入テーブル: コミッション伝票情報(COMMISSION_BATCH_SALES)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER_ID</td>
+<td>会員番号</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>ORDER_ID</td>
+<td>受注番号</td>
+<td>★伝票ID</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>SLIP_STATUS</td>
+<td>伝票区分(伝票状態)</td>
+<td>★伝票状態</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>SLIP_MONTH</td>
+<td>処理月(伝票月度)</td>
+<td>★伝票月度</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>ITEM_ID</td>
+<td>商品コード</td>
+<td>★商品コード</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>AMOUNT</td>
+<td>販売価格</td>
+<td>★単価</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>DIRECT_DEBIT_DATE</td>
+<td>入金日</td>
+<td>★入金日</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>MEMBER_NAME</td>
+<td>会員氏名</td>
+<td>★氏名</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>QUANTITY</td>
+<td>数量</td>
+<td>★数量(口数)</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>SUM_AMOUNT</td>
+<td>販売価格合計</td>
+<td>★伝票金額</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>RETURN_PROCESSING_DATE</td>
+<td>キャンセル日(返金処理日)</td>
+<td>★返金処理日</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>REFUND_TYPE</td>
+<td>キャンセル区分(返金理由区分)</td>
+<td>★返金理由区分</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>PC会員 共済会員の口数取得(今回登録)</p>
+<ol>
+<li>口数データの抽出
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_MEMBER ||--|{ COMMISSION_BATCH_SALES : ""
+    COMMISSION_BATCH_MEMBER {
+        varchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_SALES {
+        varchar ORDER_ID PK
+        varchar MEMBER_ID FK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_SALES</td>
+<td>SUM(CASE WHEN WHOLESALE = 4000 THEN 1 ElSE 0 END)</td>
+<td>CNT_PC</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION_BATCH_SALES</td>
+<td>SUM(CASE WHEN WHOLESALE = 2800 THEN 1 ElSE 0 END)</td>
+<td>CNT_KY</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>販売価格
+<code>コミッション伝票情報.販売価格 = 4000 or 2800</code></li>
+<li>登録状態区分
+<code>コミッション会員情報.登録状態区分 = 0:正常 or 4:解約 or 5:失効</code></li>
+<li>伝票月度
+<code>実績開始年月日(1:今月) ≦ コミッション伝票情報.伝票月度 ≦ 実績終了年月日(1:今月)</code></li>
+<li>入金日
+<code>コミッション伝票情報.入金日 ≦ 実績終了年月日(1:今月)</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>算出処理
+<ul>
+<li>☆CNT_PC
+CNT_PCを代入する。</li>
+<li>☆CNT_KY
+CNT_KYを代入する。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>K-&gt;P、KS-&gt;PSへの変更手数料の明細数を抽出</p>
+<ol>
+<li>カウントデータの抽出
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_TARGET }|--|{ SLIP : ""
+    COMMISSION_BATCH_TARGET {
+        integer ID PK
+    }
+    SLIP {
+        verchar ORDER_ID PK
+        verchar MEMBER_ID
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SLIP</td>
+<td>COUNT(ORDER_ID)</td>
+<td>変更手数料明細数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>請求コードが 8002 または 8005 である。</li>
+<li>伝票状態が充当済である。</li>
+<li>伝票月度が実績開始日(実質)と実績終了日(実質)の範囲内である。</li>
+<li>管理IDが 1 である。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>算出処理
+<ul>
+<li>★P会員口数
+変更手数料明細数と☆CNT_PCを加算して代入する。</li>
+<li>★K会員口数
+変更手数料明細数と☆CNT_KYを加算して代入する。</li>
+<li>☆変更手数料明細数
+変更手数料明細数を代入する。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>売上額作成・月掛金</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_TARGET }|--|{ COMMISSION_BATCH_SALES : ""
+    COMMISSION_BATCH_SALES }|--|| COMMISSION_BATCH_MEMBER : ""
+    COMMISSION_BATCH_TARGET {
+        verchar ID PK
+    }
+    COMMISSION_BATCH_SALES {
+        verchar ORDER_ID PK
+        verchar MEMBER_ID
+    }
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_SALES</td>
+<td>AMOUNT</td>
+<td>販売価格</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION_BATCH_SALES</td>
+<td>SUM(SUM_AMOUNT)</td>
+<td>金額</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_BATCH_SALES</td>
+<td>COUNT(ORDER_ID)</td>
+<td>件数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>キャンセル日(返金処理日)が Null である。</li>
+<li>登録状態区分が正常、解約または失効である。</li>
+<li>処理月(伝票月度)が実績開始日(実質)と実績終了日(実質)の範囲内である。</li>
+<li>入金日 ≦ 実績終了日(実質)である。</li>
+<li>管理IDが 1 である。</li>
+<li>販売価格が 4000 または 2000 である。 *追加予定</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>算出処理
+<ul>
+<li>★P会員掛金件数
+販売価格が 4000 の件数に☆変更手数料明細数を加算して代入する。</li>
+<li>★P会員掛金金額
+販売価格が 4000 の金額に☆変更手数料明細数 × 4000 を加算して代入する。</li>
+<li>★K会員掛金件数
+販売価格が 2800 の件数に☆変更手数料明細数を加算して代入する。</li>
+<li>★K会員掛金金額
+販売価格が 2800 の金額に☆変更手数料明細数 × 2800 を加算して代入する。</li>
+<li>★売上合計件数
+上記で算出した★P会員掛金件数または★K会員掛金件数を加算する。</li>
+<li>★売上合計金額
+上記で算出した★P会員掛金金額または★K会員掛金金額を加算する。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>売上額作成・登録料</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_SALES }|--|{ COMMISSION_BATCH_TARGET : ""
+    COMMISSION_BATCH_SALES }|--|| COMMISSION_BATCH_MEMBER : ""
+    COMMISSION_BATCH_SALES {
+        verchar ORDER_ID PK
+        verchar MEMBER_ID
+    }
+    COMMISSION_BATCH_TARGET {
+        verchar ID PK
+    }
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_SALES</td>
+<td>AMOUNT</td>
+<td>販売価格</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION_BATCH_SALES</td>
+<td>SUM(SUM_AMOUNT)</td>
+<td>販売価格合計</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_BATCH_SALES</td>
+<td>COUNT(ORDER_ID)</td>
+<td>受注番号件数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>登録状態区分が正常、解約または失効である。</li>
+<li>入金日 ≦ 実績終了日(実質)である。</li>
+<li>管理IDが 2 である。</li>
+<li>商品コードが '0001'、'0002' または '0011' である。</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>算出処理
+<ul>
+<li>★P会員初回申込金件数<br>
+販売価格が 8000 または 10000 の受注番号件数を加算する。</li>
+<li>★P会員初回申込金金額<br>
+販売価格が 8000 または 10000 の販売価格合計を加算する。</li>
+<li>★K会員初回申込金件数<br>
+販売価格が 8000 または 10000 でない受注番号件数を加算する。</li>
+<li>★K会員初回申込金金額<br>
+販売価格が 8000 または 10000 でない販売価格合計を加算する。</li>
+<li>★売上合計件数<br>
+抽出した全レコードの受注番号件数を加算する。</li>
+<li>★売上合計金額<br>
+抽出した全レコードの販売価格合計を加算する。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>繰越消滅分</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    V_COMMISSION_NOW }|--|| MEMBER : ""
+    V_COMMISSION_NOW {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>SUM(DEPOSITS_RECEIVED)</td>
+<td>消滅金金額</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>V_COMMISSION_NOW</td>
+<td>COUNT(MEMBER_ID)</td>
+<td>消滅金件数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>前月繰越金(預り金)から税前相殺を差し引いた値が 0 でない。</li>
+<li>振込額が 0 である。</li>
+<li>翌月繰越金が 0 である。</li>
+<li>登録状態区分が解約または失効である。</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>算出処理
+<ul>
+<li>★消滅金件数
+抽出した消滅金件数を代入する。</li>
+<li>★消滅金金額
+抽出した消滅金金額を代入する。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>調整明細</p>
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_DETAIL</td>
+<td>COMMISSION_TYPE</td>
+<td>ボーナス区分</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION_DETAIL</td>
+<td>COUNT(MEMBER_ID)</td>
+<td>件数</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_DETAIL</td>
+<td>SUM(COMMISSION_AMOUNT)</td>
+<td>金額</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>ボーナス区分 ＜ 100 である。</li>
+<li>対象開始月がコミッション実績月</li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td>ボーナス区分</td>
+<td>昇順</td>
+<td>*追加予定</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+<ol>
+<li>
+<p>TYPECMBONUS.ini</p>
+<table>
+<thead>
+<tr>
+<th>ボーナス区分</th>
+<th>CMBONUSNOTE</th>
+<th>CMBTYPE</th>
+<th>CMBTYPEPNT</th>
+<th>CMBTYPEKEI</th>
+<th>CMBTYPECNT</th>
+<th>CMBINT</th>
+<th>CMBRATE</th>
+<th>CMBMONEY_PC</th>
+<th>CMBMONEY_KY</th>
+<th>CMBRULE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td>イクスパンドコミッション</td>
+<td>BONUS1</td>
+<td></td>
+<td>BONUSMONEY1</td>
+<td>1</td>
+<td>0</td>
+<td>0.00</td>
+<td>2000.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>200</td>
+<td>ダイレクトコミッション</td>
+<td>BONUS2</td>
+<td></td>
+<td>BONUSMONEY2</td>
+<td>2</td>
+<td>0</td>
+<td>0.00</td>
+<td>400.00</td>
+<td>200.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>300</td>
+<td>アシスタントコミッション</td>
+<td>BONUS3</td>
+<td></td>
+<td>BONUSMONEY3</td>
+<td>3</td>
+<td>0</td>
+<td>0.00</td>
+<td>2000.00</td>
+<td>1000.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>400</td>
+<td>エクスプラネータコミッション</td>
+<td>BONUS4</td>
+<td></td>
+<td>BONUSMONEY4</td>
+<td>4</td>
+<td>0</td>
+<td>0.00</td>
+<td>2000.00</td>
+<td>1000.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>500</td>
+<td>ラウンドコミッション</td>
+<td>BONUS5</td>
+<td></td>
+<td>BONUSMONEY5</td>
+<td>5</td>
+<td>0</td>
+<td>1.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>600</td>
+<td>ウィナーズコミッション</td>
+<td>BONUS6</td>
+<td></td>
+<td>BONUSMONEY6</td>
+<td>6</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>700</td>
+<td>ウィナーズ再配分</td>
+<td>BONUS7</td>
+<td></td>
+<td>BONUSMONEY7</td>
+<td>7</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>1</td>
+<td>ﾎﾞｰﾅｽ調整金</td>
+<td>BONUS_OFFSET</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>2</td>
+<td>調整費（源泉対象外）</td>
+<td>OFFSET</td>
+<td></td>
+<td></td>
+<td>2</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ボーナス返金</td>
+<td>PAYBACK</td>
+<td></td>
+<td></td>
+<td>3</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>4</td>
+<td>繰越金</td>
+<td>LASTPOOL</td>
+<td></td>
+<td></td>
+<td>4</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>5</td>
+<td>交通費</td>
+<td>ADJUST</td>
+<td></td>
+<td></td>
+<td>5</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>6</td>
+<td>宿泊費</td>
+<td>ADJUST</td>
+<td></td>
+<td></td>
+<td>6</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>7</td>
+<td>コンベンションなどのチケット代</td>
+<td>ADJUST</td>
+<td></td>
+<td></td>
+<td>7</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>8</td>
+<td>コミッションの調整金</td>
+<td>BONUS_ADJUST</td>
+<td></td>
+<td></td>
+<td>8</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>9</td>
+<td>宅配代</td>
+<td>ADJUST_EXEMPT</td>
+<td></td>
+<td></td>
+<td>9</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>10</td>
+<td>預かり金</td>
+<td>ADJUST_EXEMPT</td>
+<td></td>
+<td></td>
+<td>10</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>11</td>
+<td>キャンペーン</td>
+<td>BONUS_ADJUST_EXEMPT</td>
+<td></td>
+<td></td>
+<td>11</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>12</td>
+<td>支払い停止</td>
+<td>BONUS_ADJUST_EXEMPT</td>
+<td></td>
+<td></td>
+<td>12</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>13</td>
+<td>水販売手数料</td>
+<td>BONUS_ADJUST_EXEMPT</td>
+<td></td>
+<td></td>
+<td>13</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>14</td>
+<td>スピーカーコミッション</td>
+<td>BONUS_ADJUST</td>
+<td></td>
+<td></td>
+<td>14</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>15</td>
+<td>コミッション停止（自動継続停止）</td>
+<td>BONUS_ADJUST_EXEMPT</td>
+<td></td>
+<td></td>
+<td>15</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>16</td>
+<td>その他手数料</td>
+<td>BONUS_ADJUST_EXEMPT</td>
+<td></td>
+<td></td>
+<td>16</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>17</td>
+<td>セミナー講師料</td>
+<td>BONUS_ADJUST</td>
+<td></td>
+<td></td>
+<td>17</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>18</td>
+<td>会場補助</td>
+<td>ADJUST</td>
+<td></td>
+<td></td>
+<td>18</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>19</td>
+<td>立替金</td>
+<td>OFFSET_EXEMPT</td>
+<td></td>
+<td></td>
+<td>19</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>20</td>
+<td>預託金</td>
+<td>ADJUST_EXEMPT</td>
+<td></td>
+<td></td>
+<td>20</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>算出処理<br>
+TYPECMBONUS.ini のボーナス区分に該当する CMBTYPE の値により処理する。</p>
+<ul>
+<li>ADJUST                税後入金
+<ul>
+<li>★税後入金件数に件数を加算する。</li>
+<li>★税後入金金額に金額を加算する。</li>
+</ul>
+</li>
+<li>OFFSET                税後相殺
+<ul>
+<li>★税後相殺件数に件数を加算する。</li>
+<li>★税後相殺金額に金額を加算する。</li>
+</ul>
+</li>
+<li>BONUS_ADJUST          税前入金
+<ul>
+<li>★税前入金件数に件数を加算する。</li>
+<li>★税前入金金額に件数を加算する。</li>
+</ul>
+</li>
+<li>BONUS_OFFSET          税前相殺
+<ul>
+<li>★税前相殺件数に件数を加算する。</li>
+<li>★税前相殺金額に金額を加算する。</li>
+</ul>
+</li>
+<li>BONUS_ADJUST_EXEMPT   税前入金(非課税)
+<ul>
+<li>★税前入金(非課税)金額に件数を加算する。</li>
+<li>★税前入金(非課税)件数に金額を加算する。</li>
+</ul>
+</li>
+<li>ADJUST_EXEMPT         税後入金(非課税)
+<ul>
+<li>★税後入金(非課税)金額に件数を加算する。</li>
+<li>★税後入金(非課税)件数に金額を加算する。</li>
+</ul>
+</li>
+<li>BONUS_OFFSET_EXEMPT   税前相殺(非課税)
+<ul>
+<li>★税前相殺(非課税)金額に件数を加算する。</li>
+<li>★税前相殺(非課税)件数に金額を加算する。</li>
+</ul>
+</li>
+<li>OFFSET_EXEMPT         税後相殺(非課税)
+<ul>
+<li>★税後相殺(非課税)金額に件数を加算する。</li>
+<li>★税後相殺(非課税)件数に金額を加算する。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>各種件数・合計の算出</p>
+<ol>
+<li>コミッション支払額合計
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>SUM(SUBTOTAL_COMMISSION)</td>
+<td>コミッション支払額合計</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>源泉合計
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>SUM(WITHHOLDING_TAX)</td>
+<td>源泉合計</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>消費税金額合計
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>SUM(SALES_TAX_REDUCTION)</td>
+<td>消費税金額合計</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>前月繰越金(預り金)合計
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>SUM(DEPOSITS_RECEIVED)</td>
+<td>前月繰越金(預り金)合計</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>事務手数料合計
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>SUM(ADMINISTRATIVE_FEE)</td>
+<td>事務手数料合計</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>振込額合計
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>SUM(TRANSFER_AMOUNT)</td>
+<td>振込額合計</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>翌月繰越金合計
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>SUM(BALANCE_CARRIED_FORWARD)</td>
+<td>翌月繰越金合計</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>イクスパンドコミッション合計
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>SUM(EXPAND_COMMISSION)</td>
+<td>イクスパンドコミッション合計</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>ダイレクトコミッション合計
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>SUM(DIRECT_COMMISSION)</td>
+<td>ダイレクトコミッション合計</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>アシスタントコミッション合計
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>SUM(ASSISTANT_COMMISSION)</td>
+<td>アシスタントコミッション合計</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>エクスプラネーターコミッション合計
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>SUM(EXPLANATOR_COMMISSION)</td>
+<td>エクスプラネーターコミッション合計</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>ラウンドコミッション合計
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>SUM(ROUND_COMMISSION)</td>
+<td>ラウンドコミッション合計</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>ウィーナーズコミッション合計
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>SUM(WINNERS_COMMISSION)</td>
+<td>ウィーナーズコミッション合計</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>ウィーナーズ再配分合計
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>SUM(WINNERS_REDISTRIBUTION)</td>
+<td>ウィーナーズ再配分合計</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>事務手数料件数
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>COUNT(MEMBER_ID)</td>
+<td>事務手数料件数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>ADMINISTRATIVE_FEE &gt; 0</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>源泉件数
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>COUNT(MEMBER_ID)</td>
+<td>源泉件数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>WITHHOLDING_TAX &gt; 0</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>翌月繰越金件数
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>COUNT(MEMBER_ID)</td>
+<td>翌月繰越金件数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>BALANCE_CARRIED_FORWARD &lt;&gt; 0</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>コミッション支払額件数
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>COUNT(MEMBER_ID)</td>
+<td>コミッション支払額件数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>TOTAL_COMMISSION &gt; 0</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>プライム基金合計
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>SUM(PRIME_FUND)</td>
+<td>プライム基金合計</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>プライム基金件数
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>COUNT(MEMBER_ID)</td>
+<td>プライム基金件数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>PRIME_FUND &gt; 0</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>税前入金件数
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>COUNT(MEMBER_ID)</td>
+<td>税前入金件数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>DEPOSIT_BEFORE_TAX &gt; 0</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>税前相殺件数
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>COUNT(MEMBER_ID)</td>
+<td>税前相殺件数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>OFFSET_BEFORE_TAX &gt; 0</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>税後相殺件数
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>COUNT(MEMBER_ID)</td>
+<td>税後相殺件数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>OFFSET_AFTER_TAX &gt; 0</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>消費税件数
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>COUNT(MEMBER_ID)</td>
+<td>消費税件数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>SALES_TAX_REDUCTION &gt; 0</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>前月繰越金(預り金)件数
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>COUNT(MEMBER_ID)</td>
+<td>前月繰越金(預り金)件数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>DEPOSITS_RECEIVED &gt; 0</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>ウィーナーズコミッション件数
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>COUNT(MEMBER_ID)</td>
+<td>ウィーナーズコミッション件数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>ウィナーズ額が 0 を超える。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>振込額件数
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>COUNT(MEMBER_ID)</td>
+<td>振込額件数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>振込額が 0 を超える。</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p>ボーナス作成</p>
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_DETAIL</td>
+<td>COMMISSION_TYPE</td>
+<td>ボーナス区分</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION_DETAIL</td>
+<td>COUNT(MEMBER_ID)</td>
+<td>件数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>金額が 0 でない。</li>
+<li>対象開始月がコミッション実績月と等しい。</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>ボーナス区分 昇順 *追加予定</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>算出処理
+<ul>
+<li>★イクスパンド件数<br>
+ボーナス区分が 100 の件数を代入する。</li>
+<li>★アシスタント件数<br>
+ボーナス区分が 300 の件数を代入する。</li>
+<li>★エクスプラネーター件数<br>
+ボーナス区分が 400 の件数を代入する。</li>
+<li>★ダイレクト件数<br>
+ボーナス区分が 200 の件数を代入する。</li>
+<li>★ラウンド件数<br>
+ボーナス区分が 500 の件数を代入する。</li>
+<li>★ウィナーズ再配分件数<br>
+ボーナス区分が 700 の件数を代入する。</li>
+<li>★コミッション小計件数<br>
+★ウィナーズ件数、★イクスパンド件数、★アシスタント件数、★エクスプラネーター件数、★ダイレクト件数、★ラウンド件数、★ウィナーズ再配分件数の合計値を代入する。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>ウィナーズランク別</p>
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>TITLE_LV</td>
+<td>達成タイトル</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>V_COMMISSION_NOW</td>
+<td>SUM(WINNERS_COMMISSION)</td>
+<td>金額</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>V_COMMISSION_NOW</td>
+<td>COUNT(MEMBER_ID)</td>
+<td>件数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>ウィナーズ額が 0 でない。</li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td>達成タイトル</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+<ol>
+<li>算出処理
+<ul>
+<li>★ゴールド件数<br>
+達成タイトルが 2 の件数を代入する。</li>
+<li>★ゴールド金額<br>
+達成タイトルが 2 の金額を代入する。</li>
+<li>★ゴールド支払率<br>
+(達成タイトルが 2 の金額 ÷ ★売上合計金額) × 100 ※四捨五入し小数点2桁に丸める</li>
+<li>★プラチナ件数<br>
+達成タイトルが 3 の件数を代入する。</li>
+<li>★プラチナ金額<br>
+達成タイトルが 3 の金額を代入する。</li>
+<li>★プラチナ支払率<br>
+(達成タイトルが 3 の金額 ÷ ★売上合計金額) × 100 ※四捨五入し小数点2桁に丸める</li>
+<li>★エメラルドクラブ件数<br>
+達成タイトルが 4 の件数を代入する。</li>
+<li>★エメラルドクラブ金額<br>
+達成タイトルが 4 の金額を代入する。</li>
+<li>★エメラルドクラブ支払率<br>
+(達成タイトルが 4 の金額 ÷ ★売上合計金額) × 100 ※四捨五入し小数点2桁に丸める</li>
+<li>★ダイヤモンドクラブ件数<br>
+達成タイトルが 5 の件数を代入する。</li>
+<li>★ダイヤモンドクラブ金額<br>
+達成タイトルが 5 の金額を代入する。</li>
+<li>★ダイヤモンドクラブ支払率<br>
+(達成タイトルが 5 の金額 ÷ ★売上合計金額) × 100 ※四捨五入し小数点2桁に丸める</li>
+<li>★プライムダイヤモンドクラブ件数<br>
+達成タイトルが 6 の件数を代入する。</li>
+<li>★プライムダイヤモンドクラブ金額<br>
+達成タイトルが 6 の金額を代入する。</li>
+<li>★プライムダイヤモンドクラブ支払率<br>
+(達成タイトルが 6 の金額 ÷ ★売上合計金額) × 100 ※四捨五入し小数点2桁に丸める</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>ウィナーズランク別単価</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_DETAIL o|--|{ V_COMMISSION_NOW : ""
+    COMMISSION_DETAIL {
+        verchar MEMBER_ID PK
+        integer TARGET_MONTH PK
+    }
+    V_COMMISSION_NOW {
+        verchar ORDER_ID PK
+        integer TARGET_MONTH PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V_COMMISSION_NOW</td>
+<td>TITLE_LV</td>
+<td>達成タイトル</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION_DETAIL</td>
+<td>COMMISSION_TYPE</td>
+<td>ボーナス区分</td>
+<td>*削除予定</td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_DETAIL</td>
+<td>MAX(COMMISSION_AMOUNT)</td>
+<td>金額</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>ボーナス区分が 600 である。</li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td>達成タイトル</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+<ol>
+<li>算出処理
+<ul>
+<li>★ゴールド単価<br>
+達成タイトルが 2 の金額を代入する。</li>
+<li>★プラチナ単価<br>
+達成タイトルが 3 の金額を代入する。</li>
+<li>★エメラルド単価<br>
+達成タイトルが 4 の金額を代入する。</li>
+<li>★ダイヤモンド単価<br>
+達成タイトルが 5 の金額を代入する。</li>
+<li>★プライムダイヤモンド単価<br>
+達成タイトルが 6 の金額を代入する。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>DELETE COMMISSION_TOTAL</p>
+</li>
+<li>
+<p>COMMISSION_TOTAL DELETE INSERT</p>
+<ul>
+<li>挿入テーブル: コミッション合計(COMMISSION_TOTAL)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TARGET_MONTH</td>
+<td>対象開始月</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>P_MEMBER_NUMBER</td>
+<td>P会員口数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>K_MEMBER_NUMBER</td>
+<td>K会員口数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>ROUND_COEFFICIENT</td>
+<td>ラウンド係数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>P_APPLICATION_NUMBER</td>
+<td>P会員初回申込金件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>P_APPLICATION_AMOUNT</td>
+<td>P会員初回申込金金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>P_MONTHLY_NUMBER</td>
+<td>P会員掛金件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>P_MONTHLY_AMOUNT</td>
+<td>P会員掛金金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>K_APPLICATION_NUMBER</td>
+<td>K会員初回申込金件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>K_APPLICATION_AMOUNT</td>
+<td>K会員初回申込金金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>K_MONTHLY_NUMBER</td>
+<td>K会員掛金件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>K_MONTHLY_AMOUNT</td>
+<td>K会員掛金金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>TOTAL_SALES_NUMBER</td>
+<td>売上合計件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>TOTAL_SALES_AMOUNT</td>
+<td>売上合計金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>DISAPPEAR_MONEY_NUMBER</td>
+<td>消滅金件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>16</td>
+<td>DISAPPEAR_MONEY_AMOUNT</td>
+<td>消滅金金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td>DEPOSIT_AFTER_TAX_NUMBER</td>
+<td>税後入金件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>18</td>
+<td>DEPOSIT_AFTER_TAX_AMOUNT</td>
+<td>税後入金金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>19</td>
+<td>OFFSET_AFTER_TAX_NUMBER</td>
+<td>税後相殺件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>20</td>
+<td>OFFSET_AFTER_TAX_AMOUNT</td>
+<td>税後相殺金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>21</td>
+<td>DEPOSIT_BEFORE_TAX_NUMBER</td>
+<td>税前入金件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>22</td>
+<td>DEPOSIT_BEFORE_TAX_AMOUNT</td>
+<td>税前入金金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>23</td>
+<td>OFFSET_BEFORE_TAX_NUMBER</td>
+<td>税前相殺件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>24</td>
+<td>OFFSET_BEFORE_TAX_AMOUNT</td>
+<td>税前相殺金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>25</td>
+<td>DEPOSIT_BEFORE_TAX_EXEMPT_AMOUNT</td>
+<td>税前入金(非課税)金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>26</td>
+<td>DEPOSIT_BEFORE_TAX_EXEMPT_NUMBER</td>
+<td>税前入金(非課税)件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>27</td>
+<td>DEPOSIT_AFTER_TAX_EXEMPT_AMOUNT</td>
+<td>税後入金(非課税)金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>28</td>
+<td>DEPOSIT_AFTER_TAX_EXEMPT_NUMBER</td>
+<td>税後入金(非課税)件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>29</td>
+<td>OFFSET_BEFORE_TAX_EXEMPT_AMOUNT</td>
+<td>税前相殺(非課税)金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>30</td>
+<td>OFFSET_BEFORE_TAX_EXEMPT_NUMBER</td>
+<td>税前相殺(非課税)件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>31</td>
+<td>OFFSET_AFTER_TAX_EXEMPT_AMOUNT</td>
+<td>税後相殺(非課税)金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>32</td>
+<td>OFFSET_AFTER_TAX_EXEMPT_NUMBER</td>
+<td>税後相殺(非課税)件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>33</td>
+<td>TOTAL_SALES_TAX_AMOUNT</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>34</td>
+<td>TOTAL_SALES_TAX_NUMBER</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>35</td>
+<td>EXPAND_AMOUNT</td>
+<td>イクスパンド金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>36</td>
+<td>ASSISTANT_AMOUNT</td>
+<td>アシスタント金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>37</td>
+<td>EXPLANATOR_AMOUNT</td>
+<td>エクスプラネーター金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>38</td>
+<td>DIRECT_AMOUNT</td>
+<td>ダイレクト金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>39</td>
+<td>ROUND_AMOUNT</td>
+<td>ラウンド金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>40</td>
+<td>WINNERS_AMOUNT</td>
+<td>ウィナーズ金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>41</td>
+<td>WINNERS_REDISTRIBUTION_AMOUNT</td>
+<td>ウィナーズ再配分金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>42</td>
+<td>DEPOSITS_RECEIVED_NUMBER</td>
+<td>前月繰越件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>43</td>
+<td>DEPOSITS_RECEIVED_AMOUNT</td>
+<td>前月繰越金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>44</td>
+<td>ADJUSTMENT_TOTAL_NUMBER</td>
+<td>調整明細合計件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>45</td>
+<td>ADJUSTMENT_TOTAL_AMOUNT</td>
+<td>調整明細合計金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>46</td>
+<td>PRIME_FUND_NUMBER</td>
+<td>プライム基金件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>47</td>
+<td>PRIME_FUND_AMOUNT</td>
+<td>プライム基金金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>48</td>
+<td>FEE_NUMBER</td>
+<td>手数料件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>49</td>
+<td>FEE_AMOUNT</td>
+<td>手数料金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>50</td>
+<td>WITHHOLDING_TAX_NUMBER</td>
+<td>源泉件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>51</td>
+<td>WITHHOLDING_TAX_AMOUNT</td>
+<td>源泉金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>52</td>
+<td>BALANCE_CARRIED_FORWARD_NUMBER</td>
+<td>翌月繰越件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>53</td>
+<td>BALANCE_CARRIED_FORWARD_AMOUNT</td>
+<td>翌月繰越金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>54</td>
+<td>DIFFERENCE_TOTAL_NUMBER</td>
+<td>差引明細合計件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>55</td>
+<td>DIFFERENCE_TOTAL_AMOUNT</td>
+<td>差引明細合計金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>56</td>
+<td>PAYMENT_AMOUNT</td>
+<td>支払額金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>57</td>
+<td>COMMISSION_SUBTOTAL_NUMBER</td>
+<td>コミッション小計件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>58</td>
+<td>COMMISSION_SUBTOTAL_AMOUNT</td>
+<td>コミッション小計金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>59</td>
+<td>EXPAND_NUMBER</td>
+<td>イクスパンド件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>60</td>
+<td>ASSISTANT_NUMBER</td>
+<td>アシスタント件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>61</td>
+<td>EXPLANATOR_NUMBER</td>
+<td>エクスプラネーター件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>62</td>
+<td>DIRECT_NUMBER</td>
+<td>ダイレクト件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>63</td>
+<td>ROUND_NUMBER</td>
+<td>ラウンド件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>64</td>
+<td>WINNERS_NUMBER</td>
+<td>ウィナーズ件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>65</td>
+<td>WINNERS_REDISTRIBUTION_NUMBER</td>
+<td>ウィナーズ再配分件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>66</td>
+<td>GM_NUMBER</td>
+<td>ゴールド件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>67</td>
+<td>GM_AMOUNT</td>
+<td>ゴールド金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>68</td>
+<td>GM_RATE</td>
+<td>ゴールド支払率</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>69</td>
+<td>PM_NUMBER</td>
+<td>プラチナ件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>70</td>
+<td>PM_AMOUNT</td>
+<td>プラチナ金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>71</td>
+<td>PM_RATE</td>
+<td>プラチナ支払率</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>72</td>
+<td>ECM_NUMBER</td>
+<td>エメラルドクラブ件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>73</td>
+<td>ECM_AMOUNT</td>
+<td>エメラルドクラブ金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>74</td>
+<td>ECM_RATE</td>
+<td>エメラルドクラブ支払率</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>75</td>
+<td>DCM_NUMBER</td>
+<td>ダイヤモンドクラブ件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>76</td>
+<td>DCM_AMOUNT</td>
+<td>ダイヤモンドクラブ金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>77</td>
+<td>DCM_RATE</td>
+<td>ダイヤモンドクラブ支払率</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>78</td>
+<td>PDCM_NUMBER</td>
+<td>プライムダイヤモンドクラブ件数</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>79</td>
+<td>PDCM_AMOUNT</td>
+<td>プライムダイヤモンドクラブ金額</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>80</td>
+<td>PDCM_RATE</td>
+<td>プライムダイヤモンドクラブ支払率</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>81</td>
+<td>GM_UNIT_PRICE</td>
+<td>ゴールド単価</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>82</td>
+<td>PM_UNIT_PRICE</td>
+<td>プラチナ単価</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>83</td>
+<td>ECM_UNIT_PRICE</td>
+<td>エメラルド単価</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>84</td>
+<td>DCM_UNIT_PRICE</td>
+<td>ダイヤモンド単価</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>85</td>
+<td>PDCM_UNIT_PRICE</td>
+<td>プライムダイヤモンド単価</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>86</td>
+<td>PAYMENT_NUMBER</td>
+<td>支払額件数</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p><s>結果テーブルのボーナス作成</s>支払率の更新</p>
+<ol>
+<li>
+<p>抽出</p>
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_TOTAL</td>
+<td>TOTAL_SALES_AMOUNT</td>
+<td>売上合計金額</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION_TOTAL</td>
+<td>EXPAND_AMOUNT</td>
+<td>イクスパンド金額</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_TOTAL</td>
+<td>ASSISTANT_AMOUNT</td>
+<td>アシスタント金額</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>COMMISSION_TOTAL</td>
+<td>EXPLANATOR_AMOUNT</td>
+<td>エクスプラネーター金額</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>COMMISSION_TOTAL</td>
+<td>DIRECT_AMOUNT</td>
+<td>ダイレクト金額</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>COMMISSION_TOTAL</td>
+<td>ROUND_AMOUNT</td>
+<td>ラウンド金額</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>COMMISSION_TOTAL</td>
+<td>WINNERS_AMOUNT</td>
+<td>ウィナーズ金額</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>COMMISSION_TOTAL</td>
+<td>PAYMENT_NUMBER</td>
+<td>支払額件数</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>COMMISSION_TOTAL</td>
+<td>COMMISSION_SUBTOTAL_AMOUNT</td>
+<td>コミッション小計金額</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>COMMISSION_TOTAL</td>
+<td>WINNERS_REDISTRIBUTION_AMOUNT</td>
+<td>ウィナーズ再配分金額</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>対象開始月がコミッション実績月と等しい。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>支払率の算出<br>
+四捨五入し小数点2桁に丸める。</p>
+<ul>
+<li>イクスパンド支払率<br>
+(イクスパンド金額 ÷ 売上合計金額) × 100</li>
+<li>アシスタント支払率<br>
+(アシスタント金額 ÷ 売上合計金額) × 100</li>
+<li>エクスプラネーター支払率<br>
+(エクスプラネーター金額 ÷ 売上合計金額) × 100</li>
+<li>ダイレクト支払率<br>
+(ダイレクト金額 ÷ 売上合計金額) × 100</li>
+<li>ラウンド支払率<br>
+(ラウンド金額 ÷ 売上合計金額) × 100</li>
+<li>ウィナーズ支払率<br>
+(ウィナーズ金額 ÷ 売上合計金額) × 100</li>
+<li>ウィナーズ再配分支払率<br>
+(ウィナーズ再配分金額 ÷ 売上合計金額) × 100</li>
+<li>総支払率<br>
+(コミッション小計金額 ÷ 売上合計金額) × 100</li>
+</ul>
+</li>
+<li>
+<p>更新カラム</p>
+<ul>
+<li>更新テーブル: コミッション合計(COMMISSION_TOTAL)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>EXPAND_RATE</td>
+<td>イクスパンド支払率</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>ASSISTANT_RATE</td>
+<td>アシスタント支払率</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>EXPLANATOR_RATE</td>
+<td>エクスプラネーター支払率</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>DIRECT_RATE</td>
+<td>ダイレクト支払率</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>ROUND_RATE</td>
+<td>ラウンド支払率</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>WINNERS_RATE</td>
+<td>ウィナーズ支払率</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>WINNERS_REDISTRIBUTION_RATE</td>
+<td>ウィナーズ再配分支払率</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>TOTAL_RATE</td>
+<td>総支払率</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>対象開始月がコミッション実績月と等しい。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+
+</body>
+</html>

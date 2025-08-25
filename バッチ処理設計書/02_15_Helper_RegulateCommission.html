@@ -1,0 +1,4992 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>02_15_Helper_RegulateCommission.html</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="helperregulatecommission">Helper_RegulateCommission</h1>
+<hr>
+<h2 id="a-id%22init%22init-%E3%83%98%E3%83%AB%E3%83%91%E3%83%BC%E5%88%9D%E6%9C%9F%E5%8C%96a"><a id="init">init() ヘルパー初期化</a></h2>
+<hr>
+<h2 id="a-id%22regulatecommission%22regulatecommission-%E8%A8%88%E7%AE%97%E8%A3%9C%E5%8A%A9%E5%87%A6%E7%90%86a"><a id="regulateCommission">regulateCommission() 計算補助処理</a></h2>
+<ol>
+<li><a href="#setLasPool">繰越金設定</a></li>
+<li><a href="#setAdjust">調整金設定</a></li>
+<li><a href="./02_15_afterCalc.html#afterCalc">ボーナス集計処理</a></li>
+<li><a href="#winnersReCalc">ウィナーズ再配分(不払い分)</a></li>
+<li><a href="#deleteWinnersNoPayment">ウィナーズ不払者のコミッション明細を削除</a></li>
+<li><a href="#winnersRePayInit">ウィナーズ超過判定</a></li>
+<li><a href="#roundExceed">ラウンド超過判定</a></li>
+<li><a href="#winnersRePay">ウィナーズ再配分</a></li>
+<li><a href="#afterSet">ボーナス合計集計</a></li>
+<li><a href="#onlyServiceCommission">サだけの対応</a></li>
+<li><a href="#transferJudge">支払対象判定</a></li>
+<li><a href="#registerTransferFee">事務手数料計算</a></li>
+<li><a href="#registerExtinct">消滅金登録</a></li>
+<li><a href="#registerCarryover">繰越金登録</a></li>
+<li><a href="#calcPrimeFund">プライム基金計算</a></li>
+<li><a href="#calcGensen">源泉額算出</a></li>
+<li><a href="#updateAddressAndAccount">住所・口座の更新</a></li>
+<li><a href="#calcSalesTax">仕入税額控除</a></li>
+<li><a href="./02_15_setResult.html#setResult">結果テーブル設定</a></li>
+</ol>
+<hr>
+<h2 id="a-id%22setlaspool%22setlaspool-%E7%B9%B0%E8%B6%8A%E9%87%91%E8%A8%AD%E5%AE%9Aa"><a id="setLasPool">setLasPool() 繰越金設定</a></h2>
+<ol>
+<li>
+<p>前月繰越対象を抽出</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION ||--|o COMMISSION_BATCH_TARGET : ""
+    COMMISSION {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_TARGET {
+        integer ID PK
+        integer ACTUAL_START_MONTH
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION</td>
+<td>BALANCE_CARRIED_FORWARD</td>
+<td>★翌月繰越金</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>管理IDが 0 と等しいある。</li>
+<li>翌月繰越金が 0 でない。</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>メンバー毎に登録
+データ挿入</p>
+<ul>
+<li>挿入テーブル: コミッション明細(COMMISSION_DETAIL)</li>
+<li>挿入データ
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>TARGET_MONTH</td>
+<td>実績開始年月(1:今月)</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_TYPE</td>
+<td>4:</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>RESOURCE_POINT</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>COMMISSION_AMOUNT</td>
+<td>★翌月繰越金</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>BASE_MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22setadjust%22setadjust-%E8%AA%BF%E6%95%B4%E9%87%91%E8%A8%AD%E5%AE%9Aa"><a id="setAdjust">setAdjust() 調整金設定</a></h2>
+<p>調整金情報の取得
+不要な調整金を除外して取得する。
+3.ボーナス返金【95】    リリース当初よりロジックが存在しないため。
+4.繰越金【99】          前月繰越金(預り金) への計上を廃止し、何処へも算入しないよう指示。</p>
+<ol>
+<li>
+<p>調整金情報の抽出</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    ADJUSTMENT {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ADJUSTMENT</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>ADJUSTMENT</td>
+<td>ADJUSTMENT_TYPE</td>
+<td>★調整区分</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>ADJUSTMENT</td>
+<td>ADJUSTMENT_AMOUNT</td>
+<td>★調整金額</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>対象月が実績終了日(実質)の 19 日前の日と等しい。
+<code>対象月 = 実績終了年月日(1:今月) - 19日</code></li>
+<li>調整区分のボーナス返金と繰越金を除外する。
+<code>調整区分 &lt;&gt; 3:ボーナス返金 or 4:繰越金</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>メンバー毎に登録</p>
+<ul>
+<li>挿入テーブル: コミッション明細(COMMISSION_DETAIL)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>TARGET_MONTH</td>
+<td>実績開始年月(1:今月)</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_TYPE</td>
+<td>★調整区分</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>RESOURCE_POINT</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>COMMISSION_AMOUNT</td>
+<td>★調整金額</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>BASE_MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22checklastlv%22checklastlv-%E5%89%8D%E6%9C%88%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E3%82%92%E5%8F%96%E5%BE%97a"><a id="checkLastLv">checkLastLv() 前月タイトルを取得</a></h2>
+<ul>
+<li>Paramegers
+<ul>
+<li>string $member_id ★会員番号</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>データ抽出
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION</td>
+<td>TITLE_LV</td>
+<td>★達成タイトル</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>対象月
+<code>対象月 = 実績開始年月(0:先月)</code></li>
+<li>会員番号
+<code>会員番号 = ★会員番号</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>データ返却
+抽出した★達成タイトルを返却する。</li>
+</ol>
+<hr>
+<h2 id="a-id%22calctitlelv%22calctitlelv-%E7%9B%B4%E8%BF%91cm%E8%A8%88%E7%AE%97%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E5%8C%BA%E5%88%86%E3%81%AE%E6%9B%B4%E6%96%B0a"><a id="calcTitleLv">calcTitleLv() 直近CM計算タイトル区分の更新</a></h2>
+<p>※ラウンドコミッション発生の会員はボーナス集計処理(afterCalc())で更新される</p>
+<ol>
+<li>対象会員の抽出
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    MEMBER ||--|{ COMMISSION_DETAIL : ""
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_DETAIL {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td>★対象会員番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>ボーナス区分が 500 である。</li>
+<li>直近CM計算タイトル区分 ≧ G.M である。</li>
+<li>登録状態区分が正常である。</li>
+<li>コミッション明細の会員番号が Null である。</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>判定処理
+<ol>
+<li>コミッションポイントの抽出<br>
+組織図ワークテーブル(WK_TREE_PREV)からコミッションポイントを取得する。
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_TREE_PREV</td>
+<td>COMMISSION_POINT</td>
+<td>コミッションポイント</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>会員番号
+<code>会員番号 = ★対象会員番号</code></li>
+</ul>
+</li>
+</ol>
+</li>
+<li>周回数による通過ポイントの算出<br>
+通過ポイント = コミッションポイント ÷ 50 の結果の端数を切り捨てる。</li>
+<li>残りコミッションポイントによる通過ポイントの算出<br>
+コミッションポイントを 50 で除算し、余りの値が下表の残りコミッションポイントに該当する加算ポイントを通過ポイントに加算する。
+<table>
+<thead>
+<tr>
+<th>残りコミッションポイント</th>
+<th>加算ポイント</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>40 ~ 49</td>
+<td>15</td>
+</tr>
+<tr>
+<td>30 ~ 39</td>
+<td>12</td>
+</tr>
+<tr>
+<td>20 ~ 29</td>
+<td>9</td>
+</tr>
+<tr>
+<td>10 ~ 19</td>
+<td>6</td>
+</tr>
+<tr>
+<td>5 ~ 9</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>通過ポイントから新タイトルを決定
+<table>
+<thead>
+<tr>
+<th>通過ポイント</th>
+<th>タイトル</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2400 ~</td>
+<td>P.D.C.M</td>
+</tr>
+<tr>
+<td>1200 ~ 2399</td>
+<td>D.C.M</td>
+</tr>
+<tr>
+<td>400 ~ 1199</td>
+<td>E.C.M</td>
+</tr>
+<tr>
+<td>200 ~ 399</td>
+<td>P.M</td>
+</tr>
+<tr>
+<td>80 ~ 199</td>
+<td>G.M</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</li>
+<li>更新処理
+<ol>
+<li>更新テーブル</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TITLE_LV</td>
+<td>新タイトル</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>対象月がコミッション実績月と等しい。</li>
+<li>会員番号が対象会員番号と等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22winnersrecalc%22winnersrecalc-%E3%82%A6%E3%82%A3%E3%83%8A%E3%83%BC%E3%82%BA%E5%86%8D%E9%85%8D%E5%88%86%E4%B8%8D%E6%89%95%E3%81%84%E5%88%86a"><a id="winnersReCalc">winnersReCalc() ウィナーズ再配分(不払い分)</a></h2>
+<ol>
+<li>
+<p>ウィンナーズコミッション集計の抽出</p>
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION</td>
+<td>TITLE_LV</td>
+<td>★タイトル</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION</td>
+<td>WINNERS_COMMISSION</td>
+<td>★ウィナーズ額合計</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION</td>
+<td>COUNT(TITLE_LV)</td>
+<td>★タイトル人数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>達成タイトルがメンバー以外
+<code>達成タイトル &lt;&gt; 1: M（ﾒﾝﾊﾞｰ）</code></li>
+<li>ウィナーズコミッションが発生している
+<code>ウィナーズ額 ≧ 0</code></li>
+<li>対象月がコミッション実績月と等しい。
+<code>対象月 = 実績開始年月(1:今月)</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION</td>
+<td>TITLE_LV</td>
+<td>昇順</td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION</td>
+<td>WINNERS_COMMISSION</td>
+<td>降順</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出データサンプル
+<table>
+<thead>
+<tr>
+<th>★タイトル</th>
+<th>★ウィナーズ額合計</th>
+<th>★タイトル人数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>38536</td>
+<td>504</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>104</td>
+</tr>
+<tr>
+<td>3</td>
+<td>101867</td>
+<td>172</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>25</td>
+</tr>
+<tr>
+<td>4</td>
+<td>132189</td>
+<td>120</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0</td>
+<td>10</td>
+</tr>
+<tr>
+<td>5</td>
+<td>429615</td>
+<td>33</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>319142</td>
+<td>27</td>
+</tr>
+<tr>
+<td>6</td>
+<td>261876</td>
+<td>1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p>ランク毎の変数を作成<br>
+タイトル毎に以下を算出する。</p>
+<ol>
+<li>発生人数 ($reCalcCnt)<br>
+条件: <code>★ウィナーズ額合計 &gt; 0</code>
+<code>◎発生人数 = ★タイトル人数</code></li>
+<li>不払人数 ($reCalcNoCnt)<br>
+条件: <code>★ウィナーズ額合計 = 0</code>
+<code>◎不払人数 = ★タイトル人数</code></li>
+<li>発生金額 ($reCalcMoney)<br>
+条件: <code>★ウィナーズ額合計 &gt; 0</code>
+<code>◎発生金額 = ★ウィナーズ額合計</code></li>
+<li>不払金額 ($reCalcPerMoney)<br>
+◎発生金額 ÷ ◎発生人数により1人あたりのウィナーズ金額を算出し、◎不払人数を掛けることで不払の合計金額を算出する。
+条件: <code>★ウィナーズ額合計 = 0</code>
+<code>◎不払金額 = ◎発生金額 ÷ ◎発生人数 × ◎不払人数</code>
+※端数を切り捨て</li>
+</ol>
+</li>
+<li>
+<p>ウィナーズ再配分対象者の抽出</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION ||--|{ COMMISSION_DETAIL : ""
+    COMMISSION_DETAIL ||--|| COMMISSION_BATCH_MEMBER : ""
+    COMMISSION {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_DETAIL {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_DETAIL</td>
+<td>TARGET_MONTH</td>
+<td>☆コミッション実績月</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION_DETAIL</td>
+<td>MEMBER_ID</td>
+<td>☆会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION</td>
+<td>MEMBER_NAME</td>
+<td>☆氏名</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>COMMISSION_DETAIL</td>
+<td>COMMISSION_AMOUNT</td>
+<td>☆金額</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>COMMISSION</td>
+<td>TITLE_LV</td>
+<td>☆達成タイトル</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>COMMISSION</td>
+<td>WINNERS_COMMISSION</td>
+<td>☆ウィナーズ額</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>COMMISSION_DETAIL</td>
+<td>COMMISSION_TYPE</td>
+<td>☆ボーナス区分</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>WCM_NOPAYMENT_FLG</td>
+<td>☆ウィナーズ支払不可フラグ</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>ウィナーズコミッションが発生(1円以上)している
+<code>コミッション結果.ウィナーズ額 &gt; 0</code></li>
+<li>ボーナス区分がウィナーズコミッション
+<code>コミッション明細.ボーナス区分 = 600:ウィナーズコミッション</code></li>
+<li>ウィナーズ支払不可フラグが 0 である。
+<code>コミッション会員情報.ウィナーズ支払不可フラグ = 0:許可</code></li>
+<li>対象開始月
+<code>コミッション明細.対象開始月 = 実績開始年月(1:今月)</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION</td>
+<td>TITLE_LV</td>
+<td>降順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p>挿入処理
+コミッション登録する。</p>
+<ul>
+<li>更新テーブル: コミッション明細(COMMISSION_DETAIL)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER_ID</td>
+<td>☆会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>TARGET_MONTH</td>
+<td>実績開始年月(1:今月)</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_TYPE</td>
+<td>700:ウィナーズ再配分</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>RESOURCE_POINT</td>
+<td>◎発生金額</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>RATE</td>
+<td>◎不払人数 ÷ ◎発生人数</td>
+<td>小数点第3位を四捨五入</td>
+</tr>
+<tr>
+<td>6</td>
+<td>COMMISSION_AMOUNT</td>
+<td>◎不払金額</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>BASE_MEMBER_ID</td>
+<td>☆会員番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員情報 = ☆会員情報</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>更新処理</p>
+<ul>
+<li>更新テーブル: コミッション結果(COMMISSION)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION</td>
+<td>WINNERS_REDISTRIBUTION</td>
+<td>◎ウィナーズ再配分額</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号
+<code>会員番号 = ☆会員番号</code></li>
+<li>対象月
+<code>対象月 = 実績開始年月(1:今月)</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22deletewinnersnopayment%22deletewinnersnopayment-%E3%82%A6%E3%82%A3%E3%83%8A%E3%83%BC%E3%82%BA%E4%B8%8D%E6%89%95%E8%80%85%E3%81%AE%E3%82%B3%E3%83%9F%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E6%98%8E%E7%B4%B0%E3%82%92%E5%89%8A%E9%99%A4a"><a id="deleteWinnersNoPayment">deleteWinnersNoPayment() ウィナーズ不払者のコミッション明細を削除</a></h2>
+<p>ウィナーズのコミッション明細が存在しているが
+コミッション結果テーブルのウィナーズ額が0円なら明細を削除する。
+winnersReCalc() で実施していた処理を関数化してログ出力するよう変更</p>
+<ol>
+<li>対象会員の抽出
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION ||--|{ COMMISSION_DETAIL : ""
+    COMMISSION {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_DETAIL {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_DETAIL</td>
+<td>TARGET_MONTH</td>
+<td>★対象開始月</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION_DETAIL</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_DETAIL</td>
+<td>INPUT_ID</td>
+<td>★入力番号</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>COMMISSION_DETAIL</td>
+<td>INPUT_DATE</td>
+<td>★入力日</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>COMMISSION_DETAIL</td>
+<td>COMMISSION_TYPE</td>
+<td>★ボーナス区分</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>COMMISSION_DETAIL</td>
+<td>RESOURCE_POINT</td>
+<td>★対象売上</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>COMMISSION_DETAIL</td>
+<td>RATE</td>
+<td>★権利</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>COMMISSION_DETAIL</td>
+<td>COMMISSION_AMOUNT</td>
+<td>★金額</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>COMMISSION_DETAIL</td>
+<td>BASE_MEMBER_ID</td>
+<td>★受注番号、会員番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>ウィナーズが未発生
+<code>コミッション結果.ウィナーズ額 = 0</code></li>
+<li>対象月がコミッション実績月と等しい。
+<code>コミッション結果.対象月 = 実績開始年月(1:今月)</code></li>
+<li>ボーナス区分が 600 である。
+<code>コミッション明細.ボーナス区分 = 600:ウィナーズコミッション</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_DETAIL</td>
+<td>MEMBER_ID</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>レコード削除<br>
+レコードを物理削除する。
+<ul>
+<li>削除テーブル: コミッション明細(COMMISSION_DETAIL)</li>
+<li>削除条件
+<ul>
+<li>会員番号
+<code>会員番号 = ★会員番号</code></li>
+<li>対象開始月
+<code>対象開始月 = 実績開始年月(1:今月)</code></li>
+<li>ボーナス区分
+<code>ボーナス区分 = 600:ウィナーズコミッション</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22winnersrepayinit%22winnersrepayinit-%E3%82%A6%E3%82%A3%E3%83%8A%E3%83%BC%E3%82%BA%E8%B6%85%E9%81%8E%E5%88%A4%E5%AE%9Aa"><a id="winnersRePayInit">winnersRePayInit() ウィナーズ超過判定</a></h2>
+<ol>
+<li>ウィナーズ超過者抽出
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION</td>
+<td>TARGET_MONTH</td>
+<td>★対象月</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION</td>
+<td>ROUND_COMMISSION</td>
+<td>★ラウンド額</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>COMMISSION</td>
+<td>WINNERS_COMMISSION</td>
+<td>★ウィナーズ額</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>COMMISSION</td>
+<td>WINNERS_REDISTRIBUTION</td>
+<td>★ウィナーズ再配分額</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>対象月
+<code>対象月 = 実績開始年月(1:今月)</code></li>
+<li>ラウンド額、ウィナーズ額、ウィナーズ再配分の合計が500万以上
+<code>ラウンド額 + ウィナーズ額 + ウィナーズ再配分 ≧ 5000000</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION</td>
+<td>会員番号</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>超過金額の算出<br>
+◎超過金額 = ラウンド額、ウィナーズ額、ウィナーズ再配分額の合計値から 5000000 を減算した値を代入する。</li>
+<li>ウィナーズ超過金の更新<br>
+ラウンド ≧ 500万ならウィナーズ・ウィナーズ再配分の全額を超過金に設定。<br>
+500万未満ならラウンド・ウィナーズ・ウィナーズ再配分の合計から500万を<br>
+差し引いた額を超過金に設定。
+<ul>
+<li>ラウンド額 ≧ 5000000 の場合<br>
+ウィナーズ超過金にウィナーズ額、ウィナーズ再配分額を加算する。</li>
+<li>ラウンド額 &lt; 5000000 の場合<br>
+ウィナーズ超過金に超過金額を加算する。</li>
+</ul>
+<pre class="hljs"><code><div>例1) ラウンド額 510万、ウィナーズ額 20万、ウィナーズ再配分額 10万、超過金 40万の場合、
+ラウンド額が500万以上なので、ウィナーズ額とウィナーズ再配分額の全額、計30万が超過金額に回る。
+※超過金の残り10万はラウンドコミッション超過判定で10万減額される。
+
+例2) ラウンド額 400万、ウィナーズ額 60万、ウィナーズ再配分額 60万の場合、
+合計530万から上限500万を差引いた20万が超過金額に回る。
+</div></code></pre>
+</li>
+<li>更新ウィナーズ額の算出<br>
+ウィナーズ額とウィナーズ再配分額の合計値が超過金額より少なければウィナーズ再配分のマイナス値、<br>
+多ければウィナーズから超過金額を引いた額を新ウィナーズ金額とする。
+<ul>
+<li>ウィナーズ額とウィナーズ再配分額の合計 &lt; 超過金額 の場合<br>
+ウィナーズ再配分額に -1 を積算した値を代入する。</li>
+<li>ウィナーズ額とウィナーズ再配分額の合計 ≧ 超過金額の場合<br>
+ウィナーズ額から超過金額を減算した値を代入する。</li>
+</ul>
+<pre class="hljs"><code><div>例1) ラウンド 510万、ウィナーズ額 20万、ウィナーズ再配分額 10万、超過金額 40万の場合、
+超過金額(40万)よりウィナーズ &amp; 再配分額(30万)の方が小さいので
+ウィナーズ再配分額のマイナス値 (-10万) でウィナーズ額を更新する。
+※実質30万の減額だが、ラウンドコミッション超過判定で10万が超過金へ回るため最終的に40万の減額となる
+
+例2) ラウンド 495万、ウィナーズ額 10万、ウィナーズ再配分額 15万、超過金額 20万の場合、
+超過金額よりもウィナーズ &amp; 再配分額が多いので
+ウィナーズ額から超過金を差引いた -10万でウィナーズ額を更新する。
+</div></code></pre>
+</li>
+<li>更新処理
+<ul>
+<li>更新テーブル: コミッション(COMMISSION)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WINNERS_COMMISSION</td>
+<td>◎更新ウィナーズ額</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号が★会員番号と等しい。</li>
+<li>対象開始月がコミッション実績月と等しい。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22roundexceed%22roundexceed-%E3%83%A9%E3%82%A6%E3%83%B3%E3%83%89%E3%82%B3%E3%83%9F%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E8%B6%85%E9%81%8E%E5%88%A4%E5%AE%9Aa"><a id="roundExceed">roundExceed() ラウンドコミッション超過判定</a></h2>
+<ol>
+<li>
+<p>ラウンド超過会員の抽出抽出</p>
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION</td>
+<td>TARGET_MONTH</td>
+<td>★対象月</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION</td>
+<td>ROUND_COMMISSION</td>
+<td>★ラウンド額</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>ラウンド額が 5000000 を超える。</li>
+<li>対象月がコミッション実績月と等しい。</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>500 万を超える分を管理テーブルに登録する</p>
+<ul>
+<li>挿入テーブル: ラウンドコミッション超過額管理(COMMISSION_ROUND_EXCEED)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TARGET_MONTH</td>
+<td>★対象月</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>EXCEED_MONEY</td>
+<td>★ラウンド額 - 5000000</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p>ラウンド額の更新
+ラウンド額を上限の 500 万に更新する。</p>
+<ul>
+<li>更新テーブル: コミッション(COMMISSION)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ROUND_COMMISSION</td>
+<td>5000000</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22winnersrepay%22winnersrepay-%E3%82%A6%E3%82%A3%E3%83%8A%E3%83%BC%E3%82%BA%E5%86%8D%E9%85%8D%E5%88%86a"><a id="winnersRePay">winnersRePay() ウィナーズ再配分</a></h2>
+<ol>
+<li>
+<p><a href="#winnersRePayMember">ウィナーズ再配分の対象者を抽出</a></p>
+<ul>
+<li>抽出データ内容
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>★会員番号</td>
+</tr>
+<tr>
+<td>2</td>
+<td>★ラウンド額</td>
+</tr>
+<tr>
+<td>3</td>
+<td>★ウィナーズ額</td>
+</tr>
+<tr>
+<td>4</td>
+<td>★ウィナーズ再配分額</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p>再配分金額の算出
+◎ウィナーズ超過金を対象者数で割り、端数を切り捨てた値を1人あたりの再配分金額に代入する。</p>
+<pre class="hljs"><code><div>◎再配分金額 = ◎ウィナーズ超過金 ÷ 対象者人数
+※端数切り捨て
+</div></code></pre>
+</li>
+<li>
+<p>再配分金額を確定してウィナーズ超過金から減額する<br>
+再配分金額を足して500万を超える場合は500万になるように金額を調整。<br>
+超えない場合はそのまま配分する。</p>
+<ol>
+<li>計算処理
+<ul>
+<li>★ラウンド額、★ウィナーズ額、★ウィナーズ再配分額、◎再配分金額の合計が 500 万を超える場合。
+<ul>
+<li>500 万から★ラウンド額、★ウィナーズ額、★ウィナーズ再配分額を減算して再配分金額を算出。</li>
+<li>★ウィナーズ再配分額に★ウィナーズ再配分額と再配分金額の合計値に設定する。</li>
+<li>◎ウィナーズ超過金から再配分金額を減算する。</li>
+</ul>
+<pre class="hljs"><code><div>例) ラウンド額 150万、ウィナーズ額 150万、ウィナーズ再配分額 150万、再配分金額 100万、合計 550万の場合
+→ この会員の再配分上限額　500万 - ラウンド額 - ウィナーズ額 - ウィナーズ再配分額 = 50万
+→ 新たな★ウィナーズ再配分額として再配分上限額を加算する　150万 + 50万 = 200万
+→ 超過金からこの会員に再配分した金額を減額する
+</div></code></pre>
+</li>
+<li>ラウンド額、ウィナーズ額、ウィナーズ再配分額、再配分金額の合計が 500 万未満の場合。
+<ul>
+<li>ウィナーズ再配分額にウィナーズ再配分額と再配分金額の合計値に設定する。</li>
+<li>ウィナーズ超過金から再配分金額を減算する。</li>
+</ul>
+<pre class="hljs"><code><div>例) ラウンド額 100万、ウィナーズ額 100万、ウィナーズ再配分額 200万、再配分金額 100万、合計 500万の場合
+→ 新たな★ウィナーズ再配分額として再配分金額を加算する　200万 + 100万 = 300万
+→ 超過金からこの会員に再配分した金額を減額する
+</div></code></pre>
+</li>
+</ul>
+</li>
+<li>コミッションの更新
+<ul>
+<li>更新テーブル: コミッション(COMMISSION)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WINNERS_REDISTRIBUTION</td>
+<td>ウィナーズ再配分額</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号が★会員番号と等しい。
+<code>MEMBER_ID = ★会員番号</code></li>
+<li>対象開始月がコミッション実績月と等しい。
+<code>TARGET_MONTH = ☆実績開始年月(1:今月)</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>コミッション明細の更新
+<ul>
+<li>更新テーブル: コミッション明細(COMMISSION_DETAIL)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_AMOUNT</td>
+<td>ウィナーズ再配分額</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号が★会員番号と等しい。
+<code>MEMBER_ID = ★会員番号</code></li>
+<li>対象開始月がコミッション実績月と等しい。
+<code>TARGET_MONTH = ☆実績開始年月(1:今月)</code></li>
+<li>ボーナス区分がウィナーズ再配分である。
+<code>COMMISSION_TYPE = 700:ウィナーズ再配分</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>ウィナーズ再配分対象者の再取得<br>
+人数が少なくなれば再配分を再実施する。
+※人数が減らない場合として、全員上限に達している場合や対象者が存在しない(0のまま)などが考えられる。</p>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22winnersrepaymember%22winnersrepaymember-%E3%82%A6%E3%82%A3%E3%83%8A%E3%83%BC%E3%82%BA%E5%86%8D%E9%85%8D%E5%88%86%E5%AF%BE%E8%B1%A1%E8%80%85%E6%8A%BD%E5%87%BAa"><a id="winnersRePayMember">winnersRePayMember() ウィナーズ再配分対象者抽出</a></h2>
+<ol>
+<li>ウィナーズ再配分の対象者を抽出
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION o|--|{ COMMISSION_BATCH_MEMBER : ""
+    COMMISSION {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_MEMBER {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION</td>
+<td>ROUND_COMMISSION</td>
+<td>★ラウンド額</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION</td>
+<td>WINNERS_COMMISSION</td>
+<td>★ウィナーズ額</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>COMMISSION</td>
+<td>WINNERS_REDISTRIBUTION</td>
+<td>★ウィナーズ再配分額</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>達成タイトルが 6 である。</li>
+<li>ラウンド額、ウィナーズ額、ウィナーズ再配分額の合計が 5000000 未満である。</li>
+<li>ウィナーズ額が 0 を超える。</li>
+<li>ウィナーズ支払不可フラグが 0 である。</li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td>会員番号</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>返却
+抽出したデータを配列の状態で返却する。</li>
+</ol>
+<hr>
+<h2 id="a-id%22calcprimefund%22calcprimefund-%E3%83%97%E3%83%A9%E3%82%A4%E3%83%A0%E5%9F%BA%E9%87%91%E8%A8%88%E7%AE%97a"><a id="calcPrimeFund">calcPrimeFund() プライム基金計算</a></h2>
+<ol>
+<li>
+<p>抽出</p>
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION</td>
+<td>PRIMARY_MEMBER_ID</td>
+<td>主契約者ID</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION</td>
+<td>SUM(TOTAL_COMMISSION)</td>
+<td>グループコミッション支払額</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>対象月がコミッション実績月と等しい。</li>
+<li>グループコミッション支払額 ≧ 50000 である。</li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td>主契約者ID</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p>金額の算出
+グループコミッション支払額の値により下表該当する金額を決定する。</p>
+<table>
+<thead>
+<tr>
+<th>グループコミッション支払額</th>
+<th>金額</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50,000 ~ 99,999</td>
+<td>300</td>
+</tr>
+<tr>
+<td>100,000 ~ 299,999</td>
+<td>500</td>
+</tr>
+<tr>
+<td>300,000 ~ 499,999</td>
+<td>1000</td>
+</tr>
+<tr>
+<td>500,000 ~ 999,999</td>
+<td>2000</td>
+</tr>
+<tr>
+<td>1000,000 ~ 2,999,999</td>
+<td>5000</td>
+</tr>
+<tr>
+<td>3000,000 ~ 4,999,999</td>
+<td>10000</td>
+</tr>
+<tr>
+<td>5000,000 ~ 999,999,999</td>
+<td>30000</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>更新</p>
+<ul>
+<li>更新テーブル: コミッション(COMMISSION)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TRANSFER_AMOUNT</td>
+<td>TRANSFER_AMOUNT - プライム基金</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>PRIME_FUND</td>
+<td>プライム基金</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>対象月がコミッション実績月と等しい。</li>
+<li>会員番号が主契約者IDである。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22calcgensen%22calcgensen-%E6%BA%90%E6%B3%89%E9%A1%8D%E7%AE%97%E5%87%BAa"><a id="calcGensen">calcGensen() 源泉額算出</a></h2>
+<ol>
+<li>対象抽出
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION</td>
+<td>PRIMARY_MEMBER_ID</td>
+<td>主契約者ID</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>主契約者である。</li>
+<li>登録区分が法人でない。</li>
+<li>対象月がコミッション実績月と等しい。</li>
+<li>V.GROUP_TOTAL_COMMISSION ≧ 120000 である。</li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION</td>
+<td>PRIMARY_MEMBER_ID</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>源泉の算出<br>
+源泉額が1円に満たない場合は対象外。
+<ul>
+<li>内消費税計算</li>
+<li>源泉対象額</li>
+<li>源泉</li>
+</ul>
+</li>
+<li>更新
+<ul>
+<li>更新テーブル: コミッション(COMMISSION)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TRANSFER_AMOUNT</td>
+<td>振込額 - 源泉</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>WITHHOLDING_TAX</td>
+<td>源泉</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号が主契約者IDと等しい。</li>
+<li>対象月がコミッション実績月と等しい。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22gettax%22gettax-%E6%B6%88%E8%B2%BB%E7%A8%8E%E9%87%91%E9%A1%8D%E8%A8%88%E7%AE%97a"><a id="getTax">getTax() 消費税金額計算</a></h2>
+<p><strong>※未使用</strong></p>
+<hr>
+<h2 id="a-id%22getdpfee%22getdpfee-%E4%BA%8B%E5%8B%99%E6%89%8B%E6%95%B0%E6%96%99%E8%A8%88%E7%AE%97a"><a id="getDpFee">getDpFee() 事務手数料計算</a></h2>
+<ul>
+<li>
+<p>Parameters</p>
+<ul>
+<li>integer $HAccountType ★振込先区分</li>
+<li>string  $HBankCode    ★銀行コード</li>
+<li>string  $HBranchCode  ★支店コード</li>
+<li>float   $Hmoney       ★金額</li>
+<li>float   $Online       ★明細発行区分</li>
+</ul>
+</li>
+<li>
+<p>手数料算出表</p>
+<table>
+<thead>
+<tr>
+<th>振込先区分</th>
+<th>★明細発行区分</th>
+<th>★銀行コード</th>
+<th>★支店コード</th>
+<th>★金額</th>
+<th>事務手数料</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1:銀行</td>
+<td>0:あり</td>
+<td>0001:みずほ銀行</td>
+<td>532:九段支</td>
+<td>30,000以上</td>
+<td>500</td>
+<td>メイン</td>
+</tr>
+<tr>
+<td></td>
+<td>0:あり</td>
+<td>0001:みずほ銀行</td>
+<td>532:九段支</td>
+<td>10,000以上</td>
+<td>500</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>0:あり</td>
+<td>0001:みずほ銀行</td>
+<td>532:九段支</td>
+<td>9,999以下</td>
+<td>500</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>0:あり</td>
+<td>0001:みずほ銀行</td>
+<td>-</td>
+<td>30,000以上</td>
+<td>500</td>
+<td>他店</td>
+</tr>
+<tr>
+<td></td>
+<td>0:あり</td>
+<td>0001:みずほ銀行</td>
+<td>-</td>
+<td>10,000以上</td>
+<td>500</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>0:あり</td>
+<td>0001:みずほ銀行</td>
+<td>-</td>
+<td>9,999以下</td>
+<td>500</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>0:あり</td>
+<td>-</td>
+<td>-</td>
+<td>30,000以上</td>
+<td>500</td>
+<td>他行</td>
+</tr>
+<tr>
+<td></td>
+<td>0:あり</td>
+<td>-</td>
+<td>-</td>
+<td>10,000以上</td>
+<td>500</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>0:あり</td>
+<td>-</td>
+<td>-</td>
+<td>9,999以下</td>
+<td>500</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>1:なし</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>300</td>
+<td></td>
+</tr>
+<tr>
+<td>2:ゆうちょ</td>
+<td>0:あり</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>500</td>
+<td>郵便</td>
+</tr>
+<tr>
+<td></td>
+<td>1:なし</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>300</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+<ol>
+<li>手数料算出表により事務手数料を取得して返却する。</li>
+</ol>
+<hr>
+<h2 id="a-id%22addextinctcustomermoney%22addextinctcustomermoney-%E6%B6%88%E6%BB%85%E9%87%91%E7%99%BB%E9%8C%B2a"><a id="addExtinctCustomerMoney">addExtinctCustomerMoney() 消滅金登録</a></h2>
+<ul>
+<li>Parameters
+<ul>
+<li>string  $memberId ★会員番号</li>
+<li>integer $typeid   ★消滅理由</li>
+<li>integer $money    ★消滅金</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>
+<p>登録</p>
+<ul>
+<li>挿入テーブル: ボーナス消滅者明細(COMMISSION_EXTINCT)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TARGET_MONTH</td>
+<td>実績開始年月(1:今月)</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>TARGET_MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>TARGET_TYPE</td>
+<td>★消滅理由</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>EXTINCT_CUSTOMER_MONEY</td>
+<td>★消滅金</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p>ログ</p>
+<table>
+<thead>
+<tr>
+<th>★消滅理由</th>
+<th>☆消滅理由詳細</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:AD情報不正</td>
+<td>ｱｼｽﾀﾝﾄﾃﾞｨﾚｸﾀｰ</td>
+</tr>
+<tr>
+<td>1:EP情報不正</td>
+<td>ｴｸｽﾌﾟﾗﾈｰﾀｰ</td>
+</tr>
+<tr>
+<td>2:解約のため繰越金消滅</td>
+<td>解約消滅</td>
+</tr>
+<tr>
+<td>3:失効のため繰越金消滅</td>
+<td>失効消滅</td>
+</tr>
+</tbody>
+</table>
+<p>ログメッセージ「会員ID:★会員番号 繰越分は消滅しました(☆消滅理由詳細)」</p>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22targetfee%22targetfee-%E3%83%9C%E3%83%BC%E3%83%8A%E3%82%B9%E5%90%88%E8%A8%88%E9%9B%86%E8%A8%88a"><a id="targetFee">targetFee() ボーナス合計集計</a></h2>
+<ul>
+<li>Parameters
+<ul>
+<li>string $GRID ★会員番号</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>会員毎の振込手数料情報ワークテーブル抽出
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_DPFEE</td>
+<td>MEMBER_ID</td>
+<td>☆会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>WK_DPFEE</td>
+<td>DPFEE</td>
+<td>☆振込手数料</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>会員番号 = ★会員番号</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>登録
+<ol>
+<li>抽出データにレコードがある場合は False を返す。</li>
+<li>レコードが存在しない場合は登録し True を返す。
+<ul>
+<li>挿入テーブル: 会員毎の振込手数料情報ワークテーブル(WK_DPFEE)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>DPFEE</td>
+<td>500</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22afterset%22afterset-%E3%83%9C%E3%83%BC%E3%83%8A%E3%82%B9%E5%90%88%E8%A8%88%E9%9B%86%E8%A8%88a"><a id="afterSet">afterSet() ボーナス合計集計</a></h2>
+<ol>
+<li>コミッション結果の更新
+<ol>
+<li>
+<p>コミッション支払額の算出<br>
+以下の値を加算する。</p>
+<ul>
+<li>イクスパンド額</li>
+<li>ダイレクト額</li>
+<li>アシスタント額</li>
+<li>エクスプラネーター額</li>
+<li>ラウンド額</li>
+<li>ウィナーズ額</li>
+<li>ウィナーズ再配分</li>
+</ul>
+</li>
+<li>
+<p>振込額の算出<br>
+コミッション支払額に以下の値を加算・減算する。</p>
+<ul>
+<li>加算
+<ul>
+<li>税前入金</li>
+<li>税前入金（非課税）</li>
+<li>税後入金</li>
+<li>税後入金（非課税）</li>
+<li>前月繰越金(預り金)</li>
+</ul>
+</li>
+<li>減算
+<ul>
+<li>税前相殺</li>
+<li>税前相殺（非課税）</li>
+<li>税後相殺</li>
+<li>税後相殺（非課税）</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>テーブルの更新</p>
+<ul>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TOTAL_COMMISSION</td>
+<td>コミッション支払額</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>SUBTOTAL_COMMISSION</td>
+<td>コミッション支払額</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>WITHHOLDING_TAX</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>PRIME_FUND</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>ADMINISTRATIVE_FEE</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>TRANSFER_AMOUNT</td>
+<td>振込額</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>BALANCE_CARRIED_FORWARD</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>対象月がコミッション実績月である。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>消費税相当減額</p>
+<ol>
+<li>
+<p>課税対象額の算出</p>
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION</td>
+<td>PRIMARY_MEMBER_ID</td>
+<td>親会員番号</td>
+<td>グループ化</td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION</td>
+<td>SUM(TOTAL_COMMISSION + DEPOSIT_BEFORE_TAX + DEPOSIT_AFTER_TAX)</td>
+<td>課税対象額</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>対象月がコミッション実績月と等しい。</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>消費税相当額の算出
+<ul>
+<li>消費税相当額 = 課税対象額 ÷ 11 × 0.2<br>
+※小数点以下を切り捨て。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>コミッション支払額の算出
+コミッション支払額 = コミッション支払額 - 消費税相当額</p>
+</li>
+<li>
+<p>SALES_TAX_REDUCTIONの算出
+SALES_TAX_REDUCTION = SALES_TAX_REDUCTION - 消費税相当額</p>
+</li>
+<li>
+<p>振込額の算出
+振込額 = 振込額 - 消費税相当額</p>
+</li>
+<li>
+<p>テーブル更新</p>
+<ul>
+<li>更新テーブル:</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TOTAL_COMMISSION</td>
+<td>コミッション支払額</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>SALES_TAX_REDUCTION</td>
+<td>SALES_TAX_REDUCTION</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>TRANSFER_AMOUNT</td>
+<td>振込額</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>対象月がコミッション実績月と等しい。</li>
+<li>会員番号が親会員番号と等しい。</li>
+<li>適格請求書発行事業者番号が Null である。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>発送費用の初期化</p>
+<ul>
+<li>更新テーブル: コミッション結果(COMMISSION)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ADMINISTRATIVE_FEE</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>TRANSFER_AMOUNT</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>達成タイトルが 9 と等しい。</li>
+<li>対象月がコミッション実績月と等しい。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>ボーナス合計集計</p>
+<ol>
+<li>
+<p>コミッション情報を取得</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION o|--|| COMMISSION_BATCH_MEMBER : ""
+    COMMISSION o|--|| MEMBER : ""
+    COMMISSION {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_MEMBER {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION</td>
+<td>TARGET_MONTH</td>
+<td>対象年月</td>
+<td>年 + '-' + 月の形式で取得する。<br>e.g. 20301201 → 2030-12</td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION</td>
+<td>EXPAND_COMMISSION</td>
+<td>イクスパンド額</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION</td>
+<td>DIRECT_COMMISSION</td>
+<td>ダイレクト額</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>COMMISSION</td>
+<td>ASSISTANT_COMMISSION</td>
+<td>アシスタント額</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>COMMISSION</td>
+<td>EXPLANATOR_COMMISSION</td>
+<td>エクスプラネーター額</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>COMMISSION</td>
+<td>ROUND_COMMISSION</td>
+<td>ラウンド額</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>COMMISSION</td>
+<td>WINNERS_COMMISSION</td>
+<td>ウィナーズ額</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>COMMISSION</td>
+<td>WINNERS_REDISTRIBUTION</td>
+<td>ウィナーズ再配分</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>COMMISSION</td>
+<td>DEPOSIT_BEFORE_TAX</td>
+<td>税前入金</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>COMMISSION</td>
+<td>OFFSET_BEFORE_TAX</td>
+<td>税前相殺</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>COMMISSION</td>
+<td>REGIST_TYPE</td>
+<td>登録区分</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>COMMISSION</td>
+<td>DEPOSIT_AFTER_TAX</td>
+<td>税後入金</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>COMMISSION</td>
+<td>OFFSET_AFTER_TAX</td>
+<td>税後相殺</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>COMMISSION</td>
+<td>DEPOSITS_RECEIVED</td>
+<td>前月繰越金(預り金)</td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>PAYEE_TYPE</td>
+<td>金融機関区分</td>
+<td></td>
+</tr>
+<tr>
+<td>16</td>
+<td>COMMISSION</td>
+<td>BANK_CODE</td>
+<td>銀行コード</td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td>COMMISSION</td>
+<td>BRANCH_CODE</td>
+<td>支店コード</td>
+<td></td>
+</tr>
+<tr>
+<td>18</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>PRIMARY_MEMBER_ID</td>
+<td>トレーナーID</td>
+<td></td>
+</tr>
+<tr>
+<td>19</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MEMBER_STATUS</td>
+<td>登録状態区分</td>
+<td></td>
+</tr>
+<tr>
+<td>20</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MEMBER_ID</td>
+<td>会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>21</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MEMBER_TYPE</td>
+<td>会員種別</td>
+<td></td>
+</tr>
+<tr>
+<td>22</td>
+<td>MEMBER</td>
+<td>WITHDRAWAL_DATE</td>
+<td>退会日</td>
+<td></td>
+</tr>
+<tr>
+<td>23</td>
+<td>COMMISSION</td>
+<td>ISSUE_DETAILS_TYPE</td>
+<td>明細発行区分</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>PRIMARY_MEMBER_ID</td>
+<td>昇順</td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MEMBER_TYPE</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p>コミッション支払額の算出<br>
+以下のコミッション額の合計値を設定する。</p>
+<ul>
+<li>イクスパンド額</li>
+<li>ダイレクト額</li>
+<li>アシスタント額</li>
+<li>エクスプラネーター額</li>
+<li>ラウンド額</li>
+<li>ウィナーズ額</li>
+<li>ウィナーズ再配分</li>
+</ul>
+</li>
+<li>
+<p>振込額の算出<br>
+コミッション支払額に以下の値を加減した値を設定する。</p>
+<ul>
+<li>税前入金を加算</li>
+<li>税前相殺を減算</li>
+<li>税後入金を加算</li>
+<li>税後相殺を減算</li>
+<li>前月繰越金(預り金)を加算</li>
+</ul>
+</li>
+<li>
+<p>事務手数料の算出</p>
+<ul>
+<li>
+<p>振込額 ≧ 2000 の場合は下表の該当する事務手数料を設定する。</p>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>金融機関区分</th>
+<th>明細発行区分</th>
+<th>銀行コード</th>
+<th>支店コード</th>
+<th>振込額</th>
+<th>事務手数料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1: 銀行</td>
+<td>0: 郵送</td>
+<td>0001</td>
+<td>532</td>
+<td>30000 以上</td>
+<td>500</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1: 銀行</td>
+<td>0: 郵送</td>
+<td>0001</td>
+<td>532</td>
+<td>10000 以上</td>
+<td>500</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1: 銀行</td>
+<td>0: 郵送</td>
+<td>0001</td>
+<td>532</td>
+<td>10000 未満</td>
+<td>500</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1: 銀行</td>
+<td>0: 郵送</td>
+<td>0001</td>
+<td>-</td>
+<td>30000 以上</td>
+<td>500</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1: 銀行</td>
+<td>0: 郵送</td>
+<td>0001</td>
+<td>-</td>
+<td>10000 以上</td>
+<td>500</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1: 銀行</td>
+<td>0: 郵送</td>
+<td>0001</td>
+<td>-</td>
+<td>10000 未満</td>
+<td>500</td>
+</tr>
+<tr>
+<td>7</td>
+<td>1: 銀行</td>
+<td>0: 郵送</td>
+<td>-</td>
+<td>-</td>
+<td>30000 以上</td>
+<td>500</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1: 銀行</td>
+<td>0: 郵送</td>
+<td>-</td>
+<td>-</td>
+<td>10000 以上</td>
+<td>500</td>
+</tr>
+<tr>
+<td>9</td>
+<td>1: 銀行</td>
+<td>0: 郵送</td>
+<td>-</td>
+<td>-</td>
+<td>10000 未満</td>
+<td>500</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1: 銀行</td>
+<td>1: オンライン</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>300</td>
+</tr>
+<tr>
+<td>11</td>
+<td>2: ゆうちょ</td>
+<td>0: 郵送</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>500</td>
+</tr>
+<tr>
+<td>12</td>
+<td>2: ゆうちょ</td>
+<td>1: オンライン</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>300</td>
+</tr>
+</tbody>
+</table>
+<p>※銀行の場合に銀行・支店コード・振込額により細分化されているが、実質 500 円を設定している。</p>
+</li>
+<li>
+<p>振込額が 2000 未満の場合</p>
+<ol>
+<li>退会者判定
+<ul>
+<li>登録状態区分が解約、且つ退会日の登録がある場合は退会者と判定。</li>
+<li>登録状態区分が失効、且つ退会日の登録がある場合、且つ退会日 ＜ 実績開始日(実質)(ID = 1)、且つ退会日 ≧ 2012/11/20 なら退会者と判定。</li>
+</ul>
+</li>
+<li>退会者の場合は手数料を差引いて 1 以上なら払出し、0 以下ならクリアする。</li>
+<li>退会者ではない場合
+<ol>
+<li>K会員で繰越がある場合は手数料を差引いて 1 以上なら払い出す。</li>
+<li>上記以外は繰越する。</li>
+</ol>
+</li>
+</ol>
+</li>
+</ul>
+</li>
+<li>
+<p>翌月繰越金の算出<br>
+条件を満たす場合は振込額を翌月繰越金に代入する。</p>
+<ol>
+<li>条件
+<ul>
+<li>振込額が 2000 以下、且つ退会者でない、且つ会員種別がK会員でない場合</li>
+<li>振込額が 2000 以下、且つ退会者でない、且つ会員種別がK会員、且つ振込額 ≧ 1、且つ主契約者、且つ振込額から事務手数料を差引いて 1 以上の場合</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>更新</p>
+<ul>
+<li>更新テーブル: (COMMISSION)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TOTAL_COMMISSION</td>
+<td>コミッション支払額</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>WITHHOLDING_TAX</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>PRIME_FUND</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>ADMINISTRATIVE_FEE</td>
+<td>事務手数料</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>TRANSFER_AMOUNT</td>
+<td>振込額 - 事務手数料</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>BALANCE_CARRIED_FORWARD</td>
+<td>翌月繰越金</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号が会員番号と等しい。</li>
+<li>対象月がコミッション実績月と等しい。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>繰越金の登録<br>
+翌月繰越金が 1 以上なら繰越金の登録をする。</p>
+<ul>
+<li>挿入テーブル: (COMMISSION_DETAIL)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER_ID</td>
+<td>会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>TARGET_MONTH</td>
+<td>対象月がコミッション実績月</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_TYPE</td>
+<td>800</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>BASE_MEMBER_ID</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>RESOURCE_POINT</td>
+<td>翌月繰越金</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>RATE</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>COMMISSION_AMOUNT</td>
+<td>翌月繰越金</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>発送費用の初期化</p>
+<ul>
+<li>更新テーブル: (COMMISSION)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ADMINISTRATIVE_FEE</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>TRANSFER_AMOUNT</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>達成タイトルが 9　である。</li>
+<li>対象月がコミッション実績月と等しい。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22transferjudge%22transferjudge-%E6%94%AF%E6%89%95%E5%AF%BE%E8%B1%A1%E5%88%A4%E5%AE%9Aa"><a id="transferJudge">transferJudge() 支払対象判定</a></h2>
+<ol>
+<li>
+<p>フラグ概要</p>
+<table>
+<thead>
+<tr>
+<th>フラグ</th>
+<th>概要</th>
+<th>支払</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>振込なし</td>
+<td>×</td>
+</tr>
+<tr>
+<td>1</td>
+<td>グループで2,000円以上</td>
+<td>○</td>
+</tr>
+<tr>
+<td>2</td>
+<td>主契約者が退会</td>
+<td>○ 強制</td>
+</tr>
+<tr>
+<td>4</td>
+<td>主契約者が失効</td>
+<td>○ 強制</td>
+</tr>
+<tr>
+<td>8</td>
+<td>サービス受領者が退会</td>
+<td>○ 強制</td>
+</tr>
+<tr>
+<td>16</td>
+<td>サービス受領者が失効</td>
+<td>○ 強制</td>
+</tr>
+<tr>
+<td>32</td>
+<td>K会員で繰越ありは手数料除いて￥0円以上</td>
+<td>○</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>コミッション明細をリセット<br>
+コミッション明細からレコードを物理削除する。</p>
+<ul>
+<li>削除テーブル: コミッション明細(COMMISSION_DETAIL)</li>
+<li>削除条件
+<ul>
+<li>対象開始月がコミッション実績月と等しい。</li>
+<li>ボーナス区分が 800 と等しい。</li>
+<li>権利が 1 と等しい。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>振込判定フラグをリセット</p>
+<ul>
+<li>更新テーブル: コミッション(COMMISSION)を更新する。</li>
+<li>更新カラム<br>
+Update COMMISSION
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TRANSFER_FLAG</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>グループで2,000円を超えていれば支払</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION ||--|| V_CALC_ADMINISTRATIVE_FEE : ""
+    COMMISSION {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+    V_CALC_ADMINISTRATIVE_FEE {
+        verchar MEMBER_ID PK
+        integer TARGET_MONTH PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル: コミッション(COMMISSION)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TRANSFER_FLAG</td>
+<td>1</td>
+<td>BITOR()</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>グループ振込額 ≧ 2000 である。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>主契約者が退会は強制支払</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION ||--|| COMMISSION_BATCH_MEMBER : ""
+    COMMISSION_BATCH_MEMBER ||--|| MEMBER : ""
+    COMMISSION {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル: コミッション(COMMISSION)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TRANSFER_FLAG</td>
+<td>2</td>
+<td>BITOR()</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>振込判定フラグが 0 と等しい。</li>
+<li>対象月がコミッション実績月と等しい。</li>
+<li>親会員番号が以下すべての条件を満たす。
+<ul>
+<li>コミッション会員情報の登録状態区分が解約と等しい。</li>
+<li>会員情報の退会日が Null でない。</li>
+<li>会員情報の退会日 ≧ 2018/01/01 である。</li>
+<li>コミッション会員情報の会員番号がトレーナーIDと等しい。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>サービス受領者が退会は強制支払</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION ||--|| COMMISSION_BATCH_MEMBER : ""
+    COMMISSION_BATCH_MEMBER ||--|| MEMBER : ""
+    COMMISSION {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル: コミッション(COMMISSION)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TRANSFER_FLAG</td>
+<td>8</td>
+<td>BITOR()</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>振込判定フラグが 0 と等しい。</li>
+<li>対象月がコミッション実績月と等しい。</li>
+<li>会員番号が以下すべての条件を満たす。
+<ul>
+<li>コミッション会員情報の登録状態区分が解約と等しい。</li>
+<li>会員情報の退会日が Null でない。</li>
+<li>会員情報の退会日 ≧ 2018/01/01 である。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>主契約者が失効は強制支払</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION ||--|| COMMISSION_BATCH_MEMBER : ""
+    COMMISSION_BATCH_MEMBER ||--|| MEMBER : ""
+    COMMISSION {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル: コミッション(COMMISSION)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TRANSFER_FLAG</td>
+<td>4</td>
+<td>BITOR()</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>振込判定フラグが 0 と等しい。</li>
+<li>対象月がコミッション実績月と等しい。</li>
+<li>親会員番号が以下すべての条件を満たす。
+<ul>
+<li>コミッション会員情報の登録状態区分が失効と等しい。</li>
+<li>会員情報の退会日が Null でない。</li>
+<li>会員情報の退会日 ＜ 実績開始日(実質)である。</li>
+<li>会員情報の退会日 ≧ 2018/01/01 である。</li>
+<li>コミッション会員情報の会員番号がトレーナーIDと等しい。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>サービス受領者が失効は強制支払</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION ||--|| COMMISSION_BATCH_MEMBER : ""
+    COMMISSION_BATCH_MEMBER ||--|| MEMBER : ""
+    COMMISSION {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル: コミッション(COMMISSION)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TRANSFER_FLAG</td>
+<td>16</td>
+<td>BITOR()</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>振込判定フラグが 0 と等しい。</li>
+<li>対象月がコミッション実績月と等しい。</li>
+<li>コミッション会員情報の登録状態区分が失効と等しい。</li>
+<li>会員情報の退会日が Null でない。</li>
+<li>会員情報の退会日 ＜ 実績開始日(実質)である。</li>
+<li>会員情報の退会日 ≧ 2018/01/01 である。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>K会員で繰越ありは手数料除いて￥0円以上なら支払</p>
+<ul>
+<li>更新テーブル: コミッション(COMMISSION)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TRANSFER_FLAG</td>
+<td>32</td>
+<td>BITOR()</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>振込判定フラグが 0 と等しい。</li>
+<li>対象月がコミッション実績月と等しい。</li>
+<li>登録区分がK会員と等しい。</li>
+<li><strong>グループ</strong>のイクスパンド額、ダイレクト額、アシスタント額、エクスプラネーター額、<br>
+ラウンド額、ウィナーズ額、ウィナーズ再配分、税前入金、税後入金、
+前月繰越金(預り金)の合計値から税前相殺、税後相殺の合計値を減算した値 ＞ 0 である。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22registerextinct%22registerextinct-%E6%B6%88%E6%BB%85%E9%87%91%E7%99%BB%E9%8C%B2a"><a id="registerExtinct">registerExtinct() 消滅金登録</a></h2>
+<p>主契約者の解約・失効による強制支払の対象で事務手数料￥0 (振込額 - 事務手数料 = ￥0以下)は繰越せずに消滅金として登録する。</p>
+<ol>
+<li>
+<p>対象抽出</p>
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>物理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION</td>
+<td>MEMBER_ID</td>
+<td>会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION</td>
+<td>TRANSFER_FLAG</td>
+<td>振込判定フラグ</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION</td>
+<td>TRANSFER_AMOUNT</td>
+<td>振込額</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>対象月 = ?</li>
+<li>事務手数料が 0 である。</li>
+<li>主契約者である。</li>
+<li>BITAND(振込判定フラグ, 6) &lt;&gt; 0</li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td>会員番号</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p>対象資格の判定</p>
+</li>
+<li>
+<p>登録・更新</p>
+<ul>
+<li>更新テーブル: ボーナス消滅者明細(COMMISSION_EXTINCT)
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TARGET_MONTH</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER_ID</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>TARGET_MEMBER_ID</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>TARGET_TYPE</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>EXTINCT_CUSTOMER_MONEY</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+<ol>
+<li>更新
+<ul>
+<li>更新テーブル: ()</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION</td>
+<td>TOTAL_COMMISSION</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td>TRANSFER_AMOUNT</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td>BALANCE_CARRIED_FORWARD</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>TARGET_MONTH = ?</li>
+<li>MEMBER_ID = ?</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22registercarryover%22registercarryover-%E7%B9%B0%E8%B6%8A%E9%87%91%E7%99%BB%E9%8C%B2a"><a id="registerCarryover">registerCarryover() 繰越金登録</a></h2>
+<p>振込額が￥1以上で振込判定が振込なし[0]、サ退会[8]、サ失効[16]は繰越金処理をする</p>
+<ol>
+<li>対象会員の抽出
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION ||--|| parent : ""
+    COMMISSION {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+        verchar PRIMARY_MEMBER_ID
+    }
+    parent["COMMISSION"] {
+        integer TARGET_MONTH PK
+        verchar PRIMARY_MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION</td>
+<td>MEMBER_ID</td>
+<td>会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION</td>
+<td>PRIMARY_MEMBER_ID</td>
+<td>親会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION</td>
+<td>TOTAL_COMMISSION + DEPOSIT_BEFORE_TAX - OFFSET_BEFORE_TAX + DEPOSIT_AFTER_TAX - OFFSET_AFTER_TAX + DEPOSITS_RECEIVED</td>
+<td>コミッション金額</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>COMMISSION</td>
+<td>TRANSFER_FLAG</td>
+<td>振込判定フラグ</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>COMMISSION(主契約者)</td>
+<td>TRANSFER_FLAG</td>
+<td>主契約者振込判定フラグ</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>COMMISSION(主契約者)</td>
+<td>ADMINISTRATIVE_FEE</td>
+<td>主契約者事務手数料</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>コミッション結果の対象月がコミッション実績月と等しい。</li>
+<li>コミッション結果の振込額が 0 でない。</li>
+<li>コミッション結果の振込判定フラグの 1、2、4 ビットのビット演算 が 0 である。</li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td>会員番号</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>判定処理
+<ul>
+<li>振込なしは繰越対象<br>
+振込判定フラグが 0 と等しい場合は繰越対象に True を設定する。</li>
+<li>サだけ解約・失効で主が支払なしなら主に繰越対象<br>
+振込判定フラグが 8 または 16 で主契約者振込判定フラグが 0 なら繰越対象に True を設定する。
+また発生元会員番号に親会員番号を設定する。</li>
+<li>K会員なので振込だが、事務手数料が0円なので繰越対象<br>
+振込判定フラグが 32 で主契約者振込判定フラグが 0 なら繰越対象に True を設定する。</li>
+</ul>
+</li>
+<li>更新・挿入処理<br>
+繰越判定フラグが True なら更新・挿入処理を行う。
+<ol>
+<li>更新処理
+<ul>
+<li>更新テーブル: コミッション(COMMISSION)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WITHHOLDING_TAX</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>PRIME_FUND</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>ADMINISTRATIVE_FEE</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>TRANSFER_AMOUNT</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>BALANCE_CARRIED_FORWARD</td>
+<td>TOTAL_COMMISSION + DEPOSIT_BEFORE_TAX - OFFSET_BEFORE_TAX + DEPOSIT_AFTER_TAX - OFFSET_AFTER_TAX + DEPOSITS_RECEIVED</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>対象月がコミッション実績月と等しい。</li>
+<li>会員番号が会員番号と等しい。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>挿入
+<ul>
+<li>挿入テーブル: コミッション明細(COMMISSION_DETAIL)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TARGET_MONTH</td>
+<td>コミッション実績月</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER_ID</td>
+<td>発生元会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_TYPE</td>
+<td>800</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>RESOURCE_POINT</td>
+<td>コミッション金額</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>RATE</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>COMMISSION_AMOUNT</td>
+<td>コミッション金額</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>BASE_MEMBER_ID</td>
+<td>発生元会員番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22registertransferfee%22registertransferfee-%E4%BA%8B%E5%8B%99%E6%89%8B%E6%95%B0%E6%96%99%E8%A8%88%E7%AE%97a"><a id="registerTransferFee">registerTransferFee() 事務手数料計算</a></h2>
+<ol>
+<li>
+<p>銀行・ゆうちょ</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION ||--|| V_CALC_ADMINISTRATIVE_FEE : ""
+    COMMISSION {
+        verchar MEMBER_ID PK
+    }
+    V_CALC_ADMINISTRATIVE_FEE {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル: コミッション(COMMISSION)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ADMINISTRATIVE_FEE</td>
+<td>500</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>明細発行区分が 0 である。</li>
+<li>グループ振込額が 500 を超える。</li>
+<li>主契約者である。</li>
+<li>振込判定フラグが 0 でない。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>明細発行区分 =1(WEBのみ)</p>
+<ul>
+<li>更新テーブル: コミッション(COMMISSION)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ADMINISTRATIVE_FEE</td>
+<td>300</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>明細発行区分が 1 である。</li>
+<li>グループ振込額が 300 を超える。</li>
+<li>主契約者である。</li>
+<li>振込判定フラグが 0 でない。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>振込額の更新<br>
+振込額から事務手数料を差し引いた値で振込額を更新する。</p>
+<ul>
+<li>更新テーブル: コミッション(COMMISSION)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TRANSFER_AMOUNT</td>
+<td>振込額 - 事務手数料</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>対象月が実績開始(月単位)と等しい。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22onlyservicecommission%22onlyservicecommission-%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E5%8F%97%E9%A0%98%E8%80%85%E3%81%97%E3%81%8Bcommission%E3%83%AC%E3%82%B3%E3%83%BC%E3%83%89%E3%81%8C%E3%81%AA%E3%81%84%E5%A0%B4%E5%90%88%E3%81%AB%E4%B8%BB%E5%A5%91%E7%B4%84%E8%80%85%E3%81%AE%E3%83%AC%E3%82%B3%E3%83%BC%E3%83%89%E3%82%92%E4%BD%9C%E3%82%8Ba"><a id="onlyServiceCommission">onlyServiceCommission() サービス受領者しかCOMMISSIONレコードがない場合に主契約者のレコードを作る</a></h2>
+<ol>
+<li>サービス受領者しかCOMMISSIONレコードがない場合に主契約者のレコードを作る
+<ul>
+<li>挿入テーブル: コミッション(COMMISSION)</li>
+<li>挿入カラム<br>
+Insert COMMISSION
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TARGET_MONTH</td>
+<td>COMMISSION.TARGET_MONTH</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER_ID</td>
+<td>COMMISSION.PRIMARY_MEMBER_ID</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>PRIMARY_MEMBER_ID</td>
+<td>COMMISSION.PRIMARY_MEMBER_ID</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>MEMBER_NAME</td>
+<td>COMMISSION_BATCH_MEMBER.MEMBER_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>MEMBER_KANA</td>
+<td>COMMISSION_BATCH_MEMBER.MEMBER_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>REGIST_TYPE</td>
+<td>COMMISSION_BATCH_MEMBER.REGIST_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>REGIST_DATE</td>
+<td>COMMISSION_BATCH_MEMBER.REGIST_DATE</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>MEMBER_TYPE</td>
+<td>COMMISSION_BATCH_MEMBER.MEMBER_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>CHAIN_ID</td>
+<td>COMMISSION_BATCH_MEMBER.CHAIN_ID</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>CHAIN_LINE</td>
+<td>COMMISSION_BATCH_MEMBER.CHAIN_LINE</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>RECRUITER_ID</td>
+<td>COMMISSION_BATCH_MEMBER.RECRUITER_ID</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>TITLE_LV</td>
+<td>COMMISSION_BATCH_MEMBER.TITLE_LV</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>MAX_LV</td>
+<td>COMMISSION_BATCH_MEMBER.MAX_LV</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>ISSUE_DETAILS_TYPE</td>
+<td>MEMBER.ONLINE_SLIP_FLG</td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>COMMISSION_PAYMENT_DATE</td>
+<td>COMMISSION_BATCH_TARTET.COMMISSION_PAYMENT_DATE</td>
+<td>ID = 1</td>
+</tr>
+<tr>
+<td>16</td>
+<td>EXPAND_NUM</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td>DIRECT_P_NUM</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>18</td>
+<td>DIRECT_K_NUM</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>19</td>
+<td>ASSISTANT_P_NUM</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>20</td>
+<td>ASSISTANT_K_NUM</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>21</td>
+<td>EXPLANATOR_P_NUM</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>22</td>
+<td>LEFT_NEW_NUM</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>23</td>
+<td>RIGHT_NEW_NUM</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>24</td>
+<td>ROUND_PT_TOTAL</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>25</td>
+<td>ROUND_PT_LEFT</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>26</td>
+<td>ROUND_PT_RIGHT</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>27</td>
+<td>ROUND_LAPS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>28</td>
+<td>ROUND_PT_REMAINED</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>29</td>
+<td>ROUND_PT_LEFT_CALC</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>30</td>
+<td>ROUND_PT_RIGHT_CALC</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>31</td>
+<td>LEFT_ACTIVE_PT_P</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>32</td>
+<td>RIGHT_ACTIVE_PT_P</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>33</td>
+<td>LEFT_ACTIVE_PT_K</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>34</td>
+<td>RIGHT_ACTIVE_PT_K</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>35</td>
+<td>LEFT_REAL_PT_P</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>36</td>
+<td>RIGHT_REAL_PT_P</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>37</td>
+<td>LEFT_REAL_PT_K</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>38</td>
+<td>RIGHT_REAL_PT_K</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>39</td>
+<td>RECRUIT_LEFT</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>40</td>
+<td>RECRUIT_LEFT_ACTIVE</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>41</td>
+<td>RECRUIT_RIGHT</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>42</td>
+<td>RECRUIT_RIGHT_ACTIVE</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>43</td>
+<td>BANK_CODE</td>
+<td>COMMISSION_BATCH_MEMBER.BANK_CODE</td>
+<td></td>
+</tr>
+<tr>
+<td>44</td>
+<td>BANK_KANA</td>
+<td>COMMISSION_BATCH_MEMBER.BANK_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>45</td>
+<td>BANK_NAME</td>
+<td>COMMISSION_BATCH_MEMBER.BANK_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>46</td>
+<td>BRANCH_CODE</td>
+<td>COMMISSION_BATCH_MEMBER.BRANCH_CODE</td>
+<td></td>
+</tr>
+<tr>
+<td>47</td>
+<td>BRANCH_KANA</td>
+<td>COMMISSION_BATCH_MEMBER.BRANCH_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>48</td>
+<td>BRANCH_NAME</td>
+<td>COMMISSION_BATCH_MEMBER.BRANCH_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>49</td>
+<td>ACCOUNT_TYPE</td>
+<td>COMMISSION_BATCH_MEMBER.ACCOUNT_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>50</td>
+<td>ACCOUNT_NUMBER</td>
+<td>COMMISSION_BATCH_MEMBER.ACCOUNT_NUMBER</td>
+<td></td>
+</tr>
+<tr>
+<td>51</td>
+<td>ACCOUNT_KANA</td>
+<td>COMMISSION_BATCH_MEMBER.ACCOUNT_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>52</td>
+<td>ZIP_CODE</td>
+<td>COMMISSION_BATCH_MEMBER.ZIP_CODE</td>
+<td></td>
+</tr>
+<tr>
+<td>53</td>
+<td>PREF_NAME</td>
+<td>COMMISSION_BATCH_MEMBER.PREF_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>54</td>
+<td>CITY_NAME</td>
+<td>COMMISSION_BATCH_MEMBER.CITY_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>55</td>
+<td>ADDRESS_NAME</td>
+<td>COMMISSION_BATCH_MEMBER.ADDRESS_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>56</td>
+<td>BUILD_NAME</td>
+<td>COMMISSION_BATCH_MEMBER.BUILD_NAME</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22updateaddressandaccount%22updateaddressandaccount-%E4%BD%8F%E6%89%80%E3%83%BB%E5%8F%A3%E5%BA%A7%E3%81%AE%E6%9B%B4%E6%96%B0a"><a id="updateAddressAndAccount">updateAddressAndAccount() 住所・口座の更新</a></h2>
+<p>コミッション計算ワークテーブル作成処理(月末頃)から住所・口座が変更されている場合に最新の情報を反映する。</p>
+<ol>
+<li>
+<p>対象会員の抽出</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_MEMBER ||--|| MEMBER : ""
+    MEMBER ||-- |o APPLY_LIST : ""
+    COMMISSION_BATCH_MEMBER ||--|o COMMISSION : ""
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+        integer TARGET_MONTH
+    }
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+    COMMISSION {
+        verchar MEMBER_ID PK
+        integer TARGET_MONTH PK
+    }
+    APPLY_LIST {
+        integer APPLY_ID PK
+        varchar MEMBER_ID FK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER</td>
+<td>BANK_CODE</td>
+<td>★銀行コード</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>MEMBER</td>
+<td>BANK_KANA</td>
+<td>★銀行名カナ</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>MEMBER</td>
+<td>BANK_NAME</td>
+<td>★銀行名</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>MEMBER</td>
+<td>BRANCH_CODE</td>
+<td>★支店コード</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>MEMBER</td>
+<td>BRANCH_KANA</td>
+<td>★支店名カナ</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>MEMBER</td>
+<td>BRANCH_NAME</td>
+<td>★支店名</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>MEMBER</td>
+<td>ACCOUNT_TYPE</td>
+<td>★口座区分</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>MEMBER</td>
+<td>ACCOUNT_NUMBER</td>
+<td>★口座番号</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>MEMBER</td>
+<td>ACCOUNT_KANA</td>
+<td>★口座名義フリガナ</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>MEMBER</td>
+<td>ZIP_CODE</td>
+<td>★郵便番号</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>MEMBER</td>
+<td>PREF_NAME</td>
+<td>★都道府県</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>MEMBER</td>
+<td>CITY_NAME</td>
+<td>★市区町村</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>MEMBER</td>
+<td>ADDRESS_NAME</td>
+<td>★住所</td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>MEMBER</td>
+<td>BUILD_NAME</td>
+<td>★建物名</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>申請区分
+<code>各種申出一覧.申請区分 = 3:登録者変更</code></li>
+<li>状態
+<code>各種申出一覧.状態 = 4:反映済 or 7:即時適用</code></li>
+<li>ワーク作成後に処理されたもの
+<code>各種申出一覧.変更日 &gt; コミッション会員情報.入力日</code></li>
+<li>ワーク作成後に会員情報が更新されている
+<code>コミッション会員情報.入力日 &lt; 会員情報.変更日</code></li>
+<li>以下のいずれかを満たす
+<ul>
+<li>登録者変更がある場合はワーク作成前ならOK
+<code>コミッション会員情報.入力日 &gt; 各種申出一覧.変更日</code></li>
+<li>登録者変更したことがない
+<code>各種申出一覧.申出ID = Null</code></li>
+</ul>
+</li>
+<li>以下のいずれかを満たす
+<ul>
+<li>銀行コードが異なる
+<code>コミッション会員情報.銀行コード &lt;&gt; 会員情報.銀行コード</code></li>
+<li>銀行名カナが異なる
+<code>コミッション会員情報.銀行名カナ &lt;&gt; 会員情報.銀行名カナ</code></li>
+<li>銀行名が異なる
+<code>コミッション会員情報.銀行名 &lt;&gt; 会員情報.銀行名</code></li>
+<li>支店コードが異なる
+<code>コミッション会員情報.支店コード &lt;&gt; 会員情報.支店コード</code></li>
+<li>支店名カナが異なる
+<code>コミッション会員情報.支店名カナ &lt;&gt; 会員情報.支店名カナ</code></li>
+<li>支店名が異なる
+<code>コミッション会員情報.支店名 &lt;&gt; 会員情報.支店名</code></li>
+<li>口座区分が異なる
+<code>コミッション会員情報.口座区分 &lt;&gt; 会員情報.口座区分</code></li>
+<li>口座番号が異なる
+<code>コミッション会員情報.口座番号 &lt;&gt; 会員情報.口座番号</code></li>
+<li>口座名義フリガナが異なる
+<code>コミッション会員情報.口座名義フリガナ &lt;&gt; 会員情報.口座名義フリガナ</code></li>
+<li>郵便番号が異なる
+<code>コミッション会員情報.郵便番号 &lt;&gt; 会員情報.郵便番号</code></li>
+<li>都道府県が異なる
+<code>コミッション会員情報.都道府県 &lt;&gt; 会員情報.都道府県</code></li>
+<li>市区町村が異なる
+<code>コミッション会員情報.市区町村 &lt;&gt; 会員情報.市区町村</code></li>
+<li>住所が異なる
+<code>コミッション会員情報.住所 &lt;&gt; 会員情報.住所</code></li>
+<li>建物名が異なる
+<code>コミッション会員情報.建物名 &lt;&gt; 会員情報.建物名</code></li>
+</ul>
+</li>
+<li>人が変わってないことの保険
+<code>コミッション会員情報.会員氏名 = 会員情報.氏名</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>コミッション会員情報</td>
+<td>会員番号</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p>会員情報の更新</p>
+<ul>
+<li>更新テーブル: コミッション(COMMISSION)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>BANK_CODE</td>
+<td>★銀行コード</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>BANK_KANA</td>
+<td>★銀行名カナ</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>BANK_NAME</td>
+<td>★銀行名</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>BRANCH_CODE</td>
+<td>★支店コード</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>BRANCH_KANA</td>
+<td>★支店名カナ</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>BRANCH_NAME</td>
+<td>★支店名</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>ACCOUNT_TYPE</td>
+<td>★口座区分</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>ACCOUNT_NUMBER</td>
+<td>★口座番号</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>ACCOUNT_KANA</td>
+<td>★口座名義フリガナ</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>ZIP_CODE</td>
+<td>★郵便番号</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>PREF_NAME</td>
+<td>★都道府県</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>CITY_NAME</td>
+<td>★市区町村</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>ADDRESS_NAME</td>
+<td>★住所</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>BUILD_NAME</td>
+<td>★建物名</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>対象月
+<code>対象月 = 実績開始年月(1:今月)</code></li>
+<li>会員番号
+<code>会員番号 = ★会員番号</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22calcsalestax%22calcsalestax-%E3%82%A4%E3%83%B3%E3%83%9C%E3%82%A4%E3%82%B9%E5%88%B6%E5%BA%A6%E5%AF%BE%E5%BF%9Ca"><a id="calcSalesTax">calcSalesTax() インボイス制度対応</a></h2>
+<hr>
+<h2 id="a-id%22fileputcontents%22fileputcontents-%E3%83%AD%E3%82%B0%E5%87%BA%E5%8A%9Ba"><a id="_file_put_contents">_file_put_contents() ログ出力</a></h2>
+
+</body>
+</html>

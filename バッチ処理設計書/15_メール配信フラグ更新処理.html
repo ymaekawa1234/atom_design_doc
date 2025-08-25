@@ -1,0 +1,2440 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>15_メール配信フラグ更新処理.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="%E3%83%A1%E3%83%BC%E3%83%AB%E9%85%8D%E4%BF%A1%E3%83%95%E3%83%A9%E3%82%B0%E6%9B%B4%E6%96%B0%E5%87%A6%E7%90%86">メール配信フラグ更新処理</h1>
+<ol>
+<li>配配メールへ更新処理</li>
+<li>メール配信フラグ停止処理</li>
+</ol>
+<hr>
+<h2 id="a-id%22init%22init-%E3%83%98%E3%83%AB%E3%83%91%E3%83%BC%E5%88%9D%E6%9C%9F%E5%8C%96a"><a id="init">init() ヘルパー初期化</a></h2>
+<ol>
+<li>バッチログヘルパ(Helper_BatchLog)をインスタンス化</li>
+</ol>
+<hr>
+<h2 id="a-id%22haihaiupdate%22haihaiupdate-%E9%85%8D%E9%85%8D%E3%83%A1%E3%83%BC%E3%83%AB%E3%81%B8%E6%9B%B4%E6%96%B0%E5%87%A6%E7%90%86a"><a id="haihaiUpdate">haihaiUpdate( 配配メールへ更新処理)</a></h2>
+<p>出力フォルダ: /data/temp/bulk_email/
+日付: 処理日の前日の日付を「YYYYMMDD」形式で使用
+拡張子: csv</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">ID</th>
+<th>ファイル名</th>
+<th>概要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td>deleteUpdate+日付</td>
+<td>退会者更新パターン（別の人へ更新）(配信する)</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td>delete+日付</td>
+<td>退会者削除パターン</td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td>insertMove+日付</td>
+<td>会員登録者配信するパターン</td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td>insertStop+日付</td>
+<td>会員登録者配信しないパターン</td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td>changeUpdate+日付</td>
+<td>メールアドレス変更更新パターン（別の人へ更新）(配信する)</td>
+</tr>
+<tr>
+<td style="text-align:center">6</td>
+<td>changeDelete+日付</td>
+<td>メールアドレス変更削除パターン</td>
+</tr>
+<tr>
+<td style="text-align:center">7</td>
+<td>changeInsert+日付</td>
+<td>メールアドレス変更登録パターン(配信する)</td>
+</tr>
+<tr>
+<td style="text-align:center">8</td>
+<td>prefUpdate+日付</td>
+<td>都道府県更新パターン(配信する)</td>
+</tr>
+<tr>
+<td style="text-align:center">9</td>
+<td>titleUpdate+日付</td>
+<td>タイトル更新パターン(配信する)</td>
+</tr>
+<tr>
+<td style="text-align:center">10</td>
+<td>updateStop+日付</td>
+<td>メール配信フラグ変更配信しないパターン</td>
+</tr>
+<tr>
+<td style="text-align:center">11</td>
+<td>updateMove+日付</td>
+<td>メール配信フラグ変更配信するパターン</td>
+</tr>
+<tr>
+<td style="text-align:center">12</td>
+<td>deleteUpdateStop+日付</td>
+<td>退会者更新パターン（別の人へ更新）(配信しない)</td>
+</tr>
+<tr>
+<td style="text-align:center">13</td>
+<td>changeUpdateStop+日付</td>
+<td>メールアドレス変更更新パターン（別の人へ更新）(配信しない)</td>
+</tr>
+<tr>
+<td style="text-align:center">14</td>
+<td>changeInsertStop+日付</td>
+<td>メールアドレス変更登録パターン(配信しない)</td>
+</tr>
+<tr>
+<td style="text-align:center">15</td>
+<td>prefUpdateStop+日付</td>
+<td>都道府県更新パターン(配信しない)</td>
+</tr>
+<tr>
+<td style="text-align:center">16</td>
+<td>titleUpdateStop+日付</td>
+<td>タイトル更新パターン(配信しない)</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>
+<p>退会者処理</p>
+<ol>
+<li>前日の退会者取得
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    CHANGE_HISTORY ||--|| MEMBER : ""
+    CHANGE_HISTORY {
+        integer INPUT_ID PK
+    }
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHANGE_HISTORY</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER</td>
+<td>EMAIL_MOBILE</td>
+<td>★メールアドレス</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>MEMBER</td>
+<td>TITLE_LV</td>
+<td>★タイトル区分</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>MEMBER</td>
+<td>MEMBER_TYPE</td>
+<td>★会員種別区分</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>MEMBER</td>
+<td>REGIST_TYPE</td>
+<td>★登録区分</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>MEMBER</td>
+<td>PREF_CODE</td>
+<td>★都道府県コード</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>MEMBER</td>
+<td>START_DATE</td>
+<td>★責任開始日</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>MEMBER</td>
+<td>MEMBER_NAME</td>
+<td>★氏名</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>MEMBER</td>
+<td>BIRTHDAY</td>
+<td>★生年月日</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>MEMBER</td>
+<td>MAGAZINE_FLG</td>
+<td>★メールマガジンフラグ</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>変更テーブル名が会員情報
+<code>CHANGE_HISTORY.TABLE_NAME = MEMBER</code></li>
+<li>変更カラム名が登録状態区分
+<code>CHANGE_HISTORY.FIELD_NAME = MEMBER_STATUS</code></li>
+<li>変更後データがクーリングオフ、取消、解約、失効または脱会のいずれか
+<code>CHANGE_HISTORY.NEW_CONTENT = 2:クーリングオフ or 3:取消 or 4:解約 or 5:失効 or 6:脱会</code></li>
+<li>入力日付が前日0時以降
+<code>CHANGE_HISTORY.INPUT_DATE ≧ 前日</code></li>
+<li>入力日付が当日0時より前
+<code>CHANGE_HISTORY.INPUT_DATE &lt; 当日</code></li>
+<li>メールアドレスが設定済
+<code>MEMBER.EMAIL_MOBILE IS NOT NULL</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHANGE_HISTORY</td>
+<td>MEMBER_ID</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>データ処理
+<ol>
+<li>メールアドレス重複チェック
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td>☆会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER</td>
+<td>TITLE_LV</td>
+<td>☆タイトル区分</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>登録状態区分が0:正常または7:仮失効
+<code>MEMBER_STATUS = 0 or 7</code></li>
+<li>メールアドレスが★メールアドレスと等しい
+<code>'EMAIL_MOBILE = ★メールアドレス</code></li>
+<li>会員番号が★会員番号と異なる
+<code>MEMBER_ID != ★会員番号</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>TITLE_LV</td>
+<td>降順</td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>判定処理
+以下チェック・フローによりCSV作成用配列に会員データを設定する。
+<ul>
+<li>タイトル・会員IDチェック
+タイトルおよび会員IDが低い場合は更新が必要。
+メールアドレス重複データの1番目のデータを比較し、
+☆タイトル区分 ≦ ★タイトル区分 且つ ☆会員番号 &gt; ★会員番号</li>
+<li>Flowchart<pre><code class="language-mermaid"><div class="mermaid">    flowchart
+        A{重複}
+        A -->|あり| B{タイトル・会員IDチェック}
+        B -->|低い| BA["1.退会者更新(配信有)"]
+        B -->|高い| BB[削除or更新 不要]
+        A -->|なし| C{メールマガジンフラグ}
+        C -->|1:受信する| D[2.退会者削除]
+        C -->|0:受信しない| E["12.退会者更新(配信無)"]
+</div></code></pre>
+</li>
+</ul>
+</li>
+<li>CSV作成
+<a href="#_createCsv">CSVファイル作成</a>により以下ファイル作成を行う。
+<ul>
+<li>1.退会者更新(配信有)</li>
+<li>2.退会者削除</li>
+<li>12.退会者更新(配信無)</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p>新規登録者処理</p>
+<ol>
+<li>前日の新規会員登録者取得
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER</td>
+<td>EMAIL_MOBILE</td>
+<td>★メールアドレス</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>MEMBER</td>
+<td>REGIST_DATE</td>
+<td>★登録日</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>MEMBER</td>
+<td>MAGAZINE_LFG</td>
+<td>★メールマガジンフラグ</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>登録状態区分が0:正常または7:仮失効
+<code>MEMBER_STATUS = 0 or 7</code></li>
+<li>登録日が前日0時以降
+<code>REGIST_DATE ≧ 前日</code></li>
+<li>登録日が当日0時より前
+<code>REGIST_DATE &lt; 当日</code></li>
+<li>メールアドレスが設定済
+<code>EMAIL_MOBILE IS NOT NULL</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>データ処理
+<ol>
+<li>メールアドレス重複チェック
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td>☆会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER</td>
+<td>REGIST_DATE</td>
+<td>☆登録日</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>登録状態区分が0:正常または7:仮失効
+<code>MEMBER_STATUS = 0 or 7</code></li>
+<li>メールアドレスが★メールアドレスと等しい
+<code>'EMAIL_MOBILE = ★メールアドレス</code></li>
+<li>会員番号が★会員番号と異なる
+<code>MEMBER_ID != ★会員番号</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>TITLE_LV</td>
+<td>降順</td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>判定処理
+以下チェック・フローによりCSV作成用配列に会員データを設定する。
+<ul>
+<li>既存会員存在チェック
+前日 &gt; ☆登録日 の場合はログ出力して次の会員処理へ
+ログ: <code>既存会員存在：☆会員番号</code></li>
+<li>同日既存会員存在チェック
+☆登録日 = ★登録日 且つ ☆会員番号 &lt; ★会員番号</li>
+<li>Flowchart<pre><code class="language-mermaid"><div class="mermaid">    flowchart
+        A{重複}
+        A -->|あり| B{既存会員存在チェック}
+        B -->|存在する| BA[不要]
+        B -->|存在しない| BB{同日既存会員存在チェック}
+        BB -->|存在する| BBB[不要]
+        BB -->|存在しない| C
+        A -->|なし| C{メールマガジンフラグ}
+        C -->|1:受信する| D[3.会員登録者配信する]
+        C -->|0:受信しない| E[4.会員登録者配信しない]
+</div></code></pre>
+</li>
+</ul>
+</li>
+<li>CSV作成
+<a href="#_createCsv">CSVファイル作成</a>により以下ファイル作成を行う。
+<ul>
+<li>3.会員登録者配信する</li>
+<li>4.会員登録者配信しない</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p>メールアドレス変更者処理</p>
+<ol>
+<li>メールアドレス変更者取得
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    CHANGE_HISTORY ||--|| MEMBER : ""
+    CHANGE_HISTORY {
+        integer INPUT_ID PK
+    }
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHANGE_HISTORY</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>CHANGE_HISTORY</td>
+<td>OLD_CONTENT</td>
+<td>★変更前データ</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>CHANGE_HISTORY</td>
+<td>NEW_CONTENT</td>
+<td>★変更後データ</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>CHANGE_HISTORY</td>
+<td>INPUT_DATE</td>
+<td>★入力日付</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>MEMBER</td>
+<td>EMAIL_MOBILE</td>
+<td>★メールアドレス</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>MEMBER</td>
+<td>TITLE_LV</td>
+<td>★タイトル区分</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>MEMBER</td>
+<td>MEMBER_TYPE</td>
+<td>★会員種別区分</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>MEMBER</td>
+<td>REGIST_TYPE</td>
+<td>★登録区分</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>MEMBER</td>
+<td>PREF_CODE</td>
+<td>★都道府県コード</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>MEMBER</td>
+<td>START_DATE</td>
+<td>★責任開始日</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>MEMBER</td>
+<td>MEMBER_NAME</td>
+<td>★氏名</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>MEMBER</td>
+<td>BIRTHDAY</td>
+<td>★生年月日</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>MEMBER</td>
+<td>MAGAZINE_FLG</td>
+<td>★メールマガジンフラグ</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>変更テーブル名が会員情報
+<code>CHANGE_HISTORY.TABLE_NAME = MEMBER</code></li>
+<li>変更カラム名がメールアドレス
+<code>CHANGE_HISTORY.FIELD_NAME = EMAIL_MOBILE</code></li>
+<li>入力日付が前日0時以降
+<code>CHANGE_HISTORY.INPUT_DATE ≧ 前日</code></li>
+<li>入力日付が当日0時より前
+<code>CHANGE_HISTORY.INPUT_DATE &lt; 当日</code>&gt;</li>
+<li>登録状態区分が0:正常 または 7:仮失効
+<code>MEMBER.MEMBER_STATUS = 0 or 7 </code></li>
+<li>メールアドレスが設定済み
+<code>MEMBER.EMAIL_MOBILE IS NOT NULL</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHANGE_HISTORY</td>
+<td>INPUT_DATE</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>データ処理
+<ol>
+<li>★変更前データが空でない場合
+<ol>
+<li>メールアドレス重複チェック
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td>☆会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER</td>
+<td>TITLE_LV</td>
+<td>☆タイトル区分</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>登録状態区分が0:正常または7:仮失効
+<code>MEMBER_STATUS = 0 or 7</code></li>
+<li>メールアドレスが★変更前データと等しい
+<code>'EMAIL_MOBILE = ★変更前データ</code></li>
+<li>会員番号が★会員番号と異なる
+<code>MEMBER_ID != ★会員番号</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>TITLE_LV</td>
+<td>降順</td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>判定処理
+<ul>
+<li>タイトル・会員IDチェック
+タイトルおよび会員IDが低い場合は更新が必要。
+メールアドレス重複データの1番目のデータを比較し、
+☆タイトル区分 ≦ ★タイトル区分 且つ ☆会員番号 &gt; ★会員番号</li>
+<li>Flowchart<pre><code class="language-mermaid"><div class="mermaid">    flowchart
+        A{重複}
+        A -->|なし| C[6.メールアドレス変更削除]
+        A -->|あり| D{タイトル・会員IDチェック}
+        D -->|高い| E[不要]
+        D -->|低い| F{メールマガジンフラグ}
+        F -->|1:受信する| G[5.メールアドレス変更更新(配信有)]
+        F -->|0:受信しない| H[13.メールアドレス変更更新(配信無)]
+</div></code></pre>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>★変更後データが空でない場合
+<ol>
+<li>メールアドレス重複チェック
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td>☆会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER</td>
+<td>TITLE_LV</td>
+<td>☆タイトル区分</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>登録状態区分が0:正常または7:仮失効
+<code>MEMBER_STATUS = 0 or 7</code></li>
+<li>メールアドレスが★変更後データと等しい
+<code>'EMAIL_MOBILE = ★変更後データ</code></li>
+<li>会員番号が★会員番号と異なる
+<code>MEMBER_ID != ★会員番号</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>TITLE_LV</td>
+<td>降順</td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>判定処理
+<ul>
+<li>Flowchart<pre><code class="language-mermaid"><div class="mermaid">    flowchart
+        A{重複}
+        A -->|なし| C[不要]
+        A -->|あり| F{メールマガジンフラグ}
+        F -->|1:受信する| G[7.メールアドレス変更登録(配信有)]
+        F -->|0:受信しない| H[14.メールアドレス変更登録(配信無)]
+</div></code></pre>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>CSV作成
+<a href="#_createCsv">CSVファイル作成</a>により以下ファイル作成を行う。
+<ul>
+<li>5.メールアドレス変更更新(配信有)</li>
+<li>13.メールアドレス変更更新(配信無)</li>
+<li>6.メールアドレス変更削除</li>
+<li>7.メールアドレス変更登録(配信有)</li>
+<li>14.メールアドレス変更登録(配信無)</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p>都道府県更新処理</p>
+<ol>
+<li>都道府県更新の会員取得
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    CHANGE_HISTORY ||--|| MEMBER : ""
+    CHANGE_HISTORY {
+        integer INPUT_ID PK
+    }
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHANGE_HISTORY</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER</td>
+<td>EMAIL_MOBILE</td>
+<td>★メールアドレス</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>MEMBER</td>
+<td>TITLE_LV</td>
+<td>★タイトル区分</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>MEMBER</td>
+<td>MEMBER_TYPE</td>
+<td>★会員種別区分</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>MEMBER</td>
+<td>REGIST_TYPE</td>
+<td>★登録区分</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>MEMBER</td>
+<td>PREF_CODE</td>
+<td>★都道府県コード</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>MEMBER</td>
+<td>START_DATE</td>
+<td>★責任開始日</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>MEMBER</td>
+<td>MEMBER_NAME</td>
+<td>★氏名</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>MEMBER</td>
+<td>BIRTHDAY</td>
+<td>★生年月日</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>MEMBER</td>
+<td>MAGAZINE_FLG</td>
+<td>★メールマガジンフラグ</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>変更テーブル名が会員情報
+<code>CHANGE_HISTORY.TABLE_NAME = MEMBER</code></li>
+<li>変更カラム名が都道府県コード
+<code>CHANGE_HISTORY.FIELD_NAME = PREF_CODE</code></li>
+<li>入力日付が前日0時以降
+<code>CHANGE_HISTORY.INPUT_DATE ≧ 前日</code></li>
+<li>入力日付が当日0時より前
+<code>CHANGE_HISTORY.INPUT_DATE &lt; 当日</code></li>
+<li>登録状態区分が0:正常または7:仮失効
+<code>MEMBER.MEMBER_STATUS = 0 or 7</code></li>
+<li>メールアドレスが設定済
+<code>MEMBER.EMAIL_MOBILE IS NOT NULL</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHANGE_HISTORY</td>
+<td>INPUT_DATE</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>データ処理
+<ol>
+<li>判定処理
+<ul>
+<li>Flowchart<pre><code class="language-mermaid"><div class="mermaid">    flowchart
+        A{メールマガジンフラグ}
+        A -->|1:受信する| B[8.都道府県更新]
+        A -->|0:受信しない| C["15.都道府県更新"]
+</div></code></pre>
+</li>
+</ul>
+</li>
+<li>CSV作成
+<a href="#_createCsv">CSVファイル作成</a>により以下ファイル作成を行う。
+<ul>
+<li>8.都道府県更新(配信有)</li>
+<li>15.都道府県更新(配信無)</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p>タイトル更新処理
+※前日にコミッションバッチが実行された際のみ実施</p>
+<ol>
+<li>バッチログデータの取得
+最終実施されたコミッション計算バッチログのレコード取得
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>BATCH_LOG</td>
+<td>EDIT_DATE</td>
+<td>★更新日</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>バッチ名がコミッション計算処理
+<code>BATCH_NAME = 'CalcComission'</code></li>
+<li>状態が3:完了
+<code>BATCH_STATUS = 3</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>BATCH_LOG</td>
+<td>INPUT_ID</td>
+<td>降順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>バッチ確認実行確認
+★更新日と前日の日付が等しい場合のみ処理を行う</li>
+<li>タイトル更新の会員取得
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    MEMBER ||--|| COMMISSION_BATCH_MEMBER : ""
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER</td>
+<td>EMAIL_MOBILE</td>
+<td>★メールアドレス</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>MEMBER</td>
+<td>TITLE_LV</td>
+<td>★タイトル区分</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>MEMBER</td>
+<td>MEMBER_TYPE</td>
+<td>★会員種別区分</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>MEMBER</td>
+<td>REGIST_TYPE</td>
+<td>★登録区分</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>MEMBER</td>
+<td>PREF_CODE</td>
+<td>★都道府県コード</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>MEMBER</td>
+<td>START_DATE</td>
+<td>★責任開始日</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>MEMBER</td>
+<td>MEMBER_NAME</td>
+<td>★氏名</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>MEMBER</td>
+<td>BIRTHDAY</td>
+<td>★生年月日</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>MEMBER</td>
+<td>MAGAZINE_FLG</td>
+<td>★メールマガジンフラグ</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>会員情報のタイトル区分と会員情報ワークのタイトル区分が異なる
+<code>MEMBER.TITLE_LV != COMMISSION_BATCH_MEMBER.TITLE_LV</code></li>
+<li>登録状態区分が0:正常 または 7:仮失効
+<code>MEMBER.MEMBER_STATUS = 0 or 7</code></li>
+<li>メールアドレスが設定済
+<code>MEMBER.EMAIL_MOBILE IS NOT NULL</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>データ処理
+<ol>
+<li>判定処理
+<ul>
+<li>Flowchart<pre><code class="language-mermaid"><div class="mermaid">    flowchart
+        A{メールマガジンフラグ}
+        A -->|1:受信する| D["9.タイトル更新(配信有)"]
+        A -->|0:受信しない| E["16.タイトル更新(配信無)"]
+</div></code></pre>
+</li>
+</ul>
+</li>
+<li>CSV作成
+<a href="#_createCsv">CSVファイル作成</a>により以下ファイル作成を行う。
+<ul>
+<li>9.タイトル更新(配信有)</li>
+<li>16.タイトル更新(配信無)</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p>メール配信フラグ更新処理</p>
+<ol>
+<li>メール配信フラグ更新の会員取得
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    CHANGE_HISTORY ||--|| MEMBER : ""
+    CHANGE_HISTORY {
+        integer INPUT_ID PK
+    }
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHANGE_HISTORY</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER</td>
+<td>EMAIL_MOBILE</td>
+<td>★メールアドレス</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>MEMBER</td>
+<td>TITLE_LV</td>
+<td>★タイトル区分</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>MEMBER</td>
+<td>MEMBER_TYPE</td>
+<td>★会員種別区分</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>MEMBER</td>
+<td>REGIST_TYPE</td>
+<td>★登録区分</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>MEMBER</td>
+<td>PREF_CODE</td>
+<td>★都道府県コード</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>MEMBER</td>
+<td>START_DATE</td>
+<td>★責任開始日</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>MEMBER</td>
+<td>MEMBER_NAME</td>
+<td>★氏名</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>MEMBER</td>
+<td>BIRTHDAY</td>
+<td>★生年月日</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>MEMBER</td>
+<td>MAGAZINE_FLG</td>
+<td>★メールマガジンフラグ</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>変更テーブル名が会員情報
+<code>CHANGE_HISTORY.TABLE_NAME = MEMBER</code></li>
+<li>変更カラム名がメールアドレス
+<code>CHANGE_HISTORY.FIELD_NAME = MAGAZINE_FLG</code></li>
+<li>入力日付が前日0時以降
+<code>CHANGE_HISTORY.INPUT_DATE ≧ 前日</code></li>
+<li>入力日付が当日0時より前
+<code>CHANGE_HISTORY.INPUT_DATE &lt; 当日</code></li>
+<li>登録状態区分が0:正常または7:仮失効
+<code>MEMBER.MEMBER_STATUS = 0 or 7</code></li>
+<li>メールアドレスが設定済
+<code>MEMBER.EMAIL_MOBILE IS NOT NULL</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHANGE_HISTORY</td>
+<td>INPUT_DATE</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>データ処理
+<ol>
+<li>判定処理
+<ul>
+<li>Flowchart<pre><code class="language-mermaid"><div class="mermaid">    flowchart
+        A{メールマガジンフラグ}
+        A -->|1:受信する| D["11.メール配信フラグ変更配信する"]
+        A -->|0:受信しない| E["10.メール配信フラグ変更配信しない"]
+</div></code></pre>
+</li>
+</ul>
+</li>
+<li>CSV作成
+<a href="#_createCsv">CSVファイル作成</a>により以下ファイル作成を行う。
+<ul>
+<li>10.メール配信フラグ変更配信しない</li>
+<li>11.メール配信フラグ変更配信する</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p>API連携処理
+以下処理順で<a href="#_sendHaiHaiMailApi">CSV処理</a>を行う。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">処理順</th>
+<th style="text-align:center">ID</th>
+<th style="text-align:center">処理形式</th>
+<th>Option</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">0</td>
+<td>ALL</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">1</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">0</td>
+<td>ALL</td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">2</td>
+<td>ALL</td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">0</td>
+<td>ALL</td>
+</tr>
+<tr>
+<td style="text-align:center">6</td>
+<td style="text-align:center">6</td>
+<td style="text-align:center">1</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">7</td>
+<td style="text-align:center">7</td>
+<td style="text-align:center">0</td>
+<td>ALL</td>
+</tr>
+<tr>
+<td style="text-align:center">8</td>
+<td style="text-align:center">8</td>
+<td style="text-align:center">0</td>
+<td>ALL</td>
+</tr>
+<tr>
+<td style="text-align:center">9</td>
+<td style="text-align:center">9</td>
+<td style="text-align:center">0</td>
+<td>ALL</td>
+</tr>
+<tr>
+<td style="text-align:center">10</td>
+<td style="text-align:center">12</td>
+<td style="text-align:center">0</td>
+<td>ALL</td>
+</tr>
+<tr>
+<td style="text-align:center">11</td>
+<td style="text-align:center">13</td>
+<td style="text-align:center">0</td>
+<td>ALL</td>
+</tr>
+<tr>
+<td style="text-align:center">12</td>
+<td style="text-align:center">14</td>
+<td style="text-align:center">2</td>
+<td>ALL</td>
+</tr>
+<tr>
+<td style="text-align:center">13</td>
+<td style="text-align:center">15</td>
+<td style="text-align:center">2</td>
+<td>ALL</td>
+</tr>
+<tr>
+<td style="text-align:center">14</td>
+<td style="text-align:center">16</td>
+<td style="text-align:center">2</td>
+<td>ALL</td>
+</tr>
+<tr>
+<td style="text-align:center">15</td>
+<td style="text-align:center">10</td>
+<td style="text-align:center">2</td>
+<td>ALL</td>
+</tr>
+<tr>
+<td style="text-align:center">16</td>
+<td style="text-align:center">11</td>
+<td style="text-align:center">5</td>
+<td>ALL</td>
+</tr>
+</tbody>
+</table>
+<p>※同日処理の懸念で？メール配信フラグ変更パターンを最後に？</p>
+<ul>
+<li>処理形式
+<ul>
+<li>0: 登録(登録更新グループ毎に登録しなければならない)</li>
+<li>1: 削除(グループを設定しない場合はDBから削除される)</li>
+<li>2: 停止(登録更新可能、グループ毎に停止しなければならない)</li>
+<li>3: 禁止</li>
+<li>5: 可能（メール配信フラグ変更する時に使用、グループ毎にやる必要あり）</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22magazinestopupdate%22magazinestopupdate-%E9%85%8D%E9%85%8D%E3%83%A1%E3%83%BC%E3%83%AB%E5%81%B4%E3%81%AE%E9%85%8D%E4%BF%A1%E5%81%9C%E6%AD%A2%E5%87%A6%E7%90%86a"><a id="magazineStopUpdate">magazineStopUpdate() 配配メール側の配信停止処理</a></h2>
+<ol>
+<li>配配メール側の配信停止者取得
+一覧を <a href="#stoplist-%E9%85%8D%E4%BF%A1%E5%81%9C%E6%AD%A2%E7%A6%81%E6%AD%A2%E9%A1%A7%E5%AE%A2%E4%B8%80%E8%A6%A7%E5%8F%96%E5%BE%97api%E7%B5%90%E6%9E%9C%E5%8F%96%E5%BE%97%E9%85%8D%E4%BF%A1%E5%81%9C%E6%AD%A2%E3%81%AE%E3%81%BF">配信停止／禁止顧客一覧取得API結果取得（配信停止のみ）</a> により取得する。</li>
+<li>一覧をループ処理
+<ol>
+<li>メールアドレスチェック
+メールアドレスの形式が正規表現に該当するかチェックを行う
+正規表現: <code>/^([a-z0-9\+_\-\(\)]+)(\.[a-z0-9\+_\-]+)*@([a-z0-9\-]+\.)+[a-z]{2,8}$/iD</code>
+<ul>
+<li>該当する場合
+<ol>
+<li>【配配メール用】メールアドレスで会員情報を取得
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>登録状態が正常または仮失効
+<code>MEMBER_STATUS IN (0:正常, 7:仮失効)</code></li>
+<li>会員情報.メールのすべての文字を小文字に変換した文字列とリストのメールアドレスが等しい
+<code>LOWER(EMAIL_MOBILE) = メールアドレス</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>TITLE_LV</td>
+<td>降順</td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>【配配メール用】メール配信フラグをなしに変更
+<ul>
+<li>更新テーブル: MEMBER(会員情報)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MAGAZINE_FLG</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>EDIT_DATE</td>
+<td>処理日時</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>EDIT_STAFF_ID</td>
+<td>system</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号が★会員番号と等しい
+<code>MEMBER_ID = ★会員番号</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>該当しない場合
+処理なし</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22createcsv%22createcsv-csv%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E4%BD%9C%E6%88%90a"><a id="_createCsv">_createCsv() CSVファイル作成</a></h2>
+<ul>
+<li>Parameters
+<ul>
+<li>string $csvFilePath ★ファイルパス</li>
+<li>array $members      ★会員情報</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>ファイル出力
+<ul>
+<li>出力先: ★ファイルパス</li>
+<li>ヘッダ情報
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>ヘッダ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>メールアドレス</td>
+</tr>
+<tr>
+<td>2</td>
+<td>タイトル</td>
+</tr>
+<tr>
+<td>3</td>
+<td>会員種別</td>
+</tr>
+<tr>
+<td>4</td>
+<td>登録区分</td>
+</tr>
+<tr>
+<td>5</td>
+<td>都道府県</td>
+</tr>
+<tr>
+<td>6</td>
+<td>年齢</td>
+</tr>
+<tr>
+<td>7</td>
+<td>利用開始日</td>
+</tr>
+<tr>
+<td>8</td>
+<td>名前</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+<ol>
+<li>メールアドレス
+★会員情報.email_mobile を出力する。</li>
+<li>タイトル
+★会員情報.title_lv が 1:M なら 'Member'、それ以外はコード名に変換して出力する。
+<code>1 =&gt; Member, 6 =&gt; PDCM</code></li>
+<li>会員種別
+★会員情報.member_type をコード名に変換して出力する。
+<code>3 =&gt; PS</code></li>
+<li>登録区分
+★会員情報.regist_type をコード名に変換して出力する。
+<code>3 =&gt; 個人事業主</code></li>
+<li>都道府県
+★会員情報.pref_code をコード名へ変換し、「都・府・県」を削除して出力する。
+<code>1 =&gt; 北海道, 13 =&gt; 東京</code></li>
+<li>年齢
+★会員情報.birthday が空なら <code>0</code>、それ以外は処理時点の満年齢計算を出力する。</li>
+<li>利用開始日
+★会員情報.start_date が空なら '1980/11/20'、それ以外は YYYY/MM/DD 形式に変換して出力する。
+<code>'' =&gt; 1980/11/20, 2020-12-31 =&gt; 2020/12/31</code></li>
+<li>名前
+★会員情報.member_name を出力する。</li>
+</ol>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22stoplist%22stoplist-%E9%85%8D%E4%BF%A1%E5%81%9C%E6%AD%A2%EF%BC%8F%E7%A6%81%E6%AD%A2%E9%A1%A7%E5%AE%A2%E4%B8%80%E8%A6%A7%E5%8F%96%E5%BE%97api%E7%B5%90%E6%9E%9C%E5%8F%96%E5%BE%97%E9%85%8D%E4%BF%A1%E5%81%9C%E6%AD%A2%E3%81%AE%E3%81%BFa"><a id="stopList">stopList() 配信停止／禁止顧客一覧取得API結果取得（配信停止のみ）</a></h2>
+<ol>
+<li>リクエストURL
+https://ドメイン/アカウント/api/v1/cnlban/get
+<ul>
+<li>ドメイン: b190.hm-f.jp</li>
+<li>アカウント: PUo8fJ</li>
+</ul>
+</li>
+<li>API用のパラメータを指定
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>項目名</th>
+<th>パラメータ名</th>
+<th>設定値</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>type</td>
+<td>データタイプ</td>
+<td>'cancel'</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>リクエストを送信しレスポンスを受信する
+接続に失敗した場合はログ出力し、ユーザーレベルのエラーを生成し、NULL を返却して終了する。
+<code>配信停止一覧取得APIの接続に失敗しました。errorNo : [ error_code ]  errorMessage : [ error_message ]</code>
+ユーザーレベルエラー: 配信停止一覧取得APIの接続に失敗しました。, 256</li>
+<li>レスポンスの確認
+<ol>
+<li>レスポンスコードが「200」の場合ログ出力する。
+<code>CSV処理に成功しました</code></li>
+<li>レスポンスコードが「200」以外の場合ログ出力し終了する。
+<code>CSV処理に失敗しました</code></li>
+</ol>
+</li>
+<li>結果出力
+<ul>
+<li>取得に失敗した場合
+<ol>
+<li>ログ出力
+<code>配信停止一覧取得API処理に失敗しました</code></li>
+<li>ユーザーレベルエラーの発生させる
+<ul>
+<li>message: JSONデータ</li>
+<li>error_level: 256</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>取得に成功した場合
+<ol>
+<li>ログ出力
+<code>配信停止一覧取得API処理に成功しました</code></li>
+<li>データ形成
+先頭行に「メールアドレス」という文言があるため2行目以降のデータから<br>
+改行コード「\r\n, \r, \n」を削除して配信停止データ配列を生成する。</li>
+</ol>
+</li>
+</ul>
+</li>
+<li>データ返却
+配信停止データを返却する</li>
+</ol>
+<hr>
+<h2 id="a-id%22sendhaihaimailapi%22sendhaihaimailapi-csv%E5%87%A6%E7%90%86a"><a id="_sendHaiHaiMailApi">_sendHaiHaiMailApi() CSV処理</a></h2>
+<ul>
+<li>Parameters
+<ul>
+<li>string $path   ★ファイルパス</li>
+<li>string $name   ★ファイル名</li>
+<li>string $type   ★処理タイプ</li>
+<li>string $option ★オプション</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>リクエストURL
+https://ドメイン/アカウント/api/v1/custcsv/import
+<ul>
+<li>ドメイン: b190.hm-f.jp</li>
+<li>アカウント: PUo8fJ</li>
+</ul>
+</li>
+<li>API用のパラメータを指定
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>項目名</th>
+<th>パラメータ名</th>
+<th>設定値</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>import_type</td>
+<td>処理形式</td>
+<td>★処理タイプ</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>is_overwrite</td>
+<td>上書きフラグ</td>
+<td>'1'</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>overwrite_type</td>
+<td>上書き形式</td>
+<td>'1'</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>is_synchronize</td>
+<td>配信状態変更フラグ</td>
+<td>'0'</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>report_option</td>
+<td>レポートメールオプション</td>
+<td>'2'</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>login_id</td>
+<td>ログインID</td>
+<td>'mittanino'</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>gid</td>
+<td>配信グループID</td>
+<td>'1' *1</td>
+<td>*1 ★タイプが 1:削除 以外の場合のみ設定する。</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>CSVファイルチェック
+ファイルの内容を全て文字列に読み込み、結果が FALSE の場合はログ出力して終了する。
+<code>CSVファイルなし</code></li>
+<li>リクエストを送信しレスポンスを受信する</li>
+<li>レスポンスの確認
+<ol>
+<li>レスポンスコードが「200」の場合ログ出力する。
+<code>CSV処理に成功しました</code></li>
+<li>レスポンスコードが「200」以外の場合ログ出力し終了する。
+<code>CSV処理に失敗しました</code></li>
+</ol>
+</li>
+<li>オプション処理
+★オプションが「ALL」の場合のみ処理を行う。
+<ol>
+<li>
+<p>API用のパラメータを指定</p>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>項目名</th>
+<th>パラメータ名</th>
+<th>設定値</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>import_type</td>
+<td>処理形式</td>
+<td>★処理タイプ</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>is_overwrite</td>
+<td>上書きフラグ</td>
+<td>'1'</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>overwrite_type</td>
+<td>上書き形式</td>
+<td>'1'</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>is_synchronize</td>
+<td>配信状態変更フラグ</td>
+<td>'0'</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>report_option</td>
+<td>レポートメールオプション</td>
+<td>'2'</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>login_id</td>
+<td>ログインID</td>
+<td>'mittanino'</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>gid</td>
+<td>配信グループID</td>
+<td>'2'</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>リクエストを送信しレスポンスを受信する</p>
+</li>
+<li>
+<p>レスポンスの確認</p>
+</li>
+<li>
+<p>レスポンスコードが「200」の場合ログ出力する。
+<code>CSV処理に成功しました（グループ２）</code></p>
+</li>
+<li>
+<p>レスポンスコードが「200」以外の場合ログ出力し終了する。
+<code>CSV処理に失敗しました（グループ２）</code></p>
+</li>
+<li>
+<p>API用のパラメータを指定</p>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>項目名</th>
+<th>パラメータ名</th>
+<th>設定値</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>import_type</td>
+<td>処理形式</td>
+<td>★処理タイプ</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>is_overwrite</td>
+<td>上書きフラグ</td>
+<td>'1'</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>overwrite_type</td>
+<td>上書き形式</td>
+<td>'1'</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>is_synchronize</td>
+<td>配信状態変更フラグ</td>
+<td>'0'</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>report_option</td>
+<td>レポートメールオプション</td>
+<td>'2'</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>login_id</td>
+<td>ログインID</td>
+<td>'mittanino'</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>gid</td>
+<td>配信グループID</td>
+<td>'3'</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>リクエストを送信しレスポンスを受信する</p>
+</li>
+<li>
+<p>レスポンスの確認</p>
+</li>
+<li>
+<p>レスポンスコードが「200」の場合ログ出力する。
+<code>CSV処理に成功しました（グループ３）</code></p>
+</li>
+<li>
+<p>レスポンスコードが「200」以外の場合ログ出力し終了する。
+<code>CSV処理に失敗しました（グループ３）</code></p>
+</li>
+</ol>
+</li>
+</ol>
+
+</body>
+</html>

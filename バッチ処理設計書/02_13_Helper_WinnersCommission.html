@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>02_13_Helper_WinnersCommission.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="helperwinnerscommission">Helper_WinnersCommission</h1>
+<hr>
+<h2 id="a-id%22init%22init-%E3%83%98%E3%83%AB%E3%83%91%E3%83%BC%E5%88%9D%E6%9C%9F%E5%8C%96a"><a id="init">init() ヘルパー初期化</a></h2>
+<hr>
+<h2 id="a-id%22decideattendanceflg%22decideattendanceflg-%E5%87%BA%E6%AC%A0%E3%83%95%E3%83%A9%E3%82%B0%E3%82%92%E6%B1%BA%E5%AE%9Aa"><a id="decideAttendanceFlg">decideAttendanceFlg() 出欠フラグを決定</a></h2>
+<ol>
+<li>WS支払設定のレコード取得
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>PAYMENT_WS</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>PAYMENT_WS</td>
+<td>ELEARNING_TYPE</td>
+<td>★e-Learning区分</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>PAYMENT_WS</td>
+<td>CONFERENCE_TYPE</td>
+<td>★会議区分</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>PAYMENT_WS</td>
+<td>CONDITIONS_TYPE</td>
+<td>★条件区分</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>出欠フラグが欠席
+<code>ATTENDANCE_FLG = 0</code></li>
+</ul>
+</li>
+<li>ソート条件</li>
+</ul>
+</li>
+<li>出欠フラグ処理
+<ol>
+<li>以下条件に該当する場合は出欠フラグの更新を行わない
+<ul>
+<li>★e-Learning区分が「あり」でなければ除外(= 1:未取込、3:なし を除外)
+<code>ELEARNING_TYPE &lt;&gt; 2:あり</code></li>
+<li>★会議区分が「欠席」は除外(= 1:出席、2:未開催 を除外)
+<code>CONFERENCE_TYPE = 0:欠席</code></li>
+<li>★条件区分が「あり」でなければ除外(= 1:未取込、3:なし を除外)
+<code>CONDITIONS_TYPE &lt;&gt; 2:あり</code></li>
+</ul>
+</li>
+<li>更新
+<ul>
+<li>更新テーブル: PAYMENT_WS(WS支払設定)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ATTENDANCE_FLG</td>
+<td>1:出席</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+会員番号が★会員番号
+<code>MEMBER_ID = ★会員番号</code></li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22decideconditionstype%22decideconditionstype-ws%E6%94%AF%E6%89%95%E8%A8%AD%E5%AE%9A%E3%81%AE%E6%9D%A1%E4%BB%B6%E5%8C%BA%E5%88%86%E3%82%92%E6%B1%BA%E5%AE%9Aa"><a id="decideConditionsType">decideConditionsType() WS支払設定の条件区分を決定</a></h2>
+<ol>
+<li>WS支払設定のレコード取得
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    PAYMENT_WS ||--|o COMMISSION_BATCH_MEMBER : ""
+    PAYMENT_WS {
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>PAYMENT_WS</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>PAYMENT_WS</td>
+<td>TITLE_LV</td>
+<td>★タイトル</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MEMBER_TYPE</td>
+<td>★会員種別</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>PRIMARY_MEMBER_ID</td>
+<td>★主契約者ID</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>対象月が実績開始月(今月)
+<code>TARGET_MONTH = 実績開始月(今月)</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>WS支払設定レコード毎に確認を実施する
+取得したレコードをループ処理する。
+<ol>
+<li>チェックフラグの初期化
+★チェックフラグ = FALSE</li>
+<li>PDCMは条件３がないのでOK
+★タイトルが6:PDCMなら★チェックフラグに TRUE を設定</li>
+<li>コミッション実績の確認
+★チェックフラグが FALSE の場合のみ実施する。
+<ol>
+<li>コミッション実績を取得
+★コミッション実績 = <a href="#_getCommissionPerformance">コミッション実績チェック</a></li>
+<li>金額確認
+★コミッション実績が1円以上なら★チェックフラグに TRUE を設定</li>
+</ol>
+</li>
+<li>オープンスケジュールの開催実績の確認
+★チェックフラグが FALSE の場合のみ実施する。
+<ol>
+<li>
+<p>開始日と終了日の決定
+★開始日 = 実績終了日(今月) の2ヵ月前に1日加算した日付
+<code>実績終了日(今月)が 2025/05/25 の場合 2025/02/26 となる</code></p>
+<p>★終了日 = 実績終了日(今月)の23:59:59
+<code>実績終了日(今月)が 2025/05/25 の場合 2025/05/25 23:59:59</code></p>
+</li>
+<li>
+<p>チェック対象会員番号をループして処理</p>
+<ol>
+<li>
+<p>セミナー検索API問い合わせ</p>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>項目名</th>
+<th>ID</th>
+<th>設定値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>セミナー開催日時</td>
+<td>seminar_start_datetime</td>
+<td>★開始日</td>
+</tr>
+<tr>
+<td>2</td>
+<td>セミナー終了日時</td>
+<td>seminar_end_datetime</td>
+<td>★終了日</td>
+</tr>
+<tr>
+<td>3</td>
+<td>セミナー種類ID</td>
+<td>seminar_category_id</td>
+<td>2:PBS, 3:BE, 4:BT, 5:BS</td>
+</tr>
+<tr>
+<td>4</td>
+<td>主催者ID</td>
+<td>organizer_id</td>
+<td>会員番号</td>
+</tr>
+<tr>
+<td>5</td>
+<td>講師ID</td>
+<td>lecturer_id</td>
+<td>会員番号</td>
+</tr>
+<tr>
+<td>6</td>
+<td>セミナーステータス</td>
+<td>seminar_status</td>
+<td>34:開催済</td>
+</tr>
+</tbody>
+</table>
+<p>API詳細は「セミナー検索API仕様書」を参照</p>
+</li>
+<li>
+<p>結果確認
+APIの返却値の結果(status) が TRUE で、セミナーリストが空でなければ開催実績があると判断し
+★チェックフラグに TRUE を設定する。</p>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>新型コロナウィルス緩和対応
+実績開始月(今月)が2020/03～2030/11の期間は★チェックフラグに TRUE を設定する</li>
+<li>更新
+<ul>
+<li>更新テーブル: PAYMENT_WS(WS支払設定)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CONDITIONS_TYPE</td>
+<td>*1</td>
+<td>*1 ★チェックフラグ = TRUE なら 2:あり、FALSE なら 3:なし</td>
+</tr>
+<tr>
+<td>2</td>
+<td>EDIT_STAFF_ID</td>
+<td>'system'</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号が★会員番号と等しい</li>
+<li>対象月が実績開始月(今月)と等しい</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22getcommissionperformance%22getcommissionperformance-%E3%82%B3%E3%83%9F%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E5%AE%9F%E7%B8%BE%E3%83%81%E3%82%A7%E3%83%83%E3%82%AFa"><a id="_getCommissionPerformance">_getCommissionPerformance() コミッション実績チェック</a></h2>
+<ol>
+<li>EXP/AD/EPコミッションの実績対象期間
+★実績対象期間 = 実績開始月(今月)とその前月、前々月の3か月</li>
+<li>コミッション金額の抽出
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_DETAIL ||--|o COMMISSION_BATCH_MEMBER : ""
+    COMMISSION_DETAIL {
+        verchar MEMBER_ID PK
+        integer TARGET_MONTH PK
+    }
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_DETAIL</td>
+<td>SUM(COMMISSION_AMOUNT)</td>
+<td>☆金額合計</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>対象開始月が★実績対象期間に該当</li>
+<li>ボーナス区分がイクスパンド、アシスタント、エクスプラネータ
+<code>COMMISSION_TYPE = 100 or 300 or 400</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>抽出した☆金額合計を返却</li>
+</ol>
+<hr>
+<h2 id="a-id%22getspeakerseminar%22getspeakerseminar-%E3%82%B9%E3%83%94%E3%83%BC%E3%82%AB%E3%83%BC%E6%9D%A1%E4%BB%B6%E3%83%81%E3%82%A7%E3%83%83%E3%82%AFa"><a id="_getSpeakerSeminar">_getSpeakerSeminar() スピーカー条件チェック</a></h2>
+<p><strong>※未使用</strong></p>
+<hr>
+<h2 id="a-id%22getorganizedseminar%22getorganizedseminar-%E4%B8%BB%E5%82%AC%E8%80%85%E6%9D%A1%E4%BB%B6%E3%83%81%E3%82%A7%E3%83%83%E3%82%AFa"><a id="_getOrganizedSeminar">_getOrganizedSeminar() 主催者条件チェック</a></h2>
+<p><strong>※未使用</strong></p>
+<hr>
+<h2 id="a-id%22getold3contracts%22getold3contracts-%E6%97%A73%E5%8F%A3%E5%A5%91%E7%B4%84%E3%81%AE%E4%BC%9A%E5%93%A1%E7%95%AA%E5%8F%B7%E3%82%92%E9%85%8D%E5%88%97%E3%81%A7%E8%BF%94%E3%81%99a"><a id="_getOld3Contracts">_getOld3Contracts() 旧3口契約の会員番号を配列で返す</a></h2>
+<p><strong>※未使用</strong></p>
+<ul>
+<li>Parameters
+<ul>
+<li>string $memberId ★会員番号</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>名寄せ条件
+<ul>
+<li>氏名、代表者名、生年月日が同一</li>
+<li>対象は主契約者</li>
+<li>登録状態区分が正常または仮失効</li>
+</ul>
+</li>
+<li>旧3口契約の会員番号を抽出
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    MEMBER ||--|o primary : ""
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+    primary["MEMBER(主契約者)"] {
+        verchar MEMBER_ID PK
+        verchar PRIMARY_MEMBER_ID
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER(主契約者)</td>
+<td>MEMBER_ID</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>結合条件
+<ul>
+<li>登録区分が1:個人なら氏名、それ以外なら代表者名から全半角空白を削除し結合する</li>
+<li>生年月日が同一
+<code>会員.BIRTHDAY = 主契約者.BIRTHDAY</code></li>
+</ul>
+</li>
+<li>抽出条件
+<ul>
+<li>チェック対象が主契約者に限定
+<code>会員.MEMBER_ID = 会員.PRIMARY_MEMBER_ID</code></li>
+<li>名寄せ対象は主契約者に限定
+<code>MEMBER(主契約者).MEMBER_ID = MEMBER(主契約者).PRIMARY_MEMBER_ID</code></li>
+<li>主契約者の登録状態が正常または仮失効
+<code>MEMBER(主契約者).MEMBER_STATUS = 0:正常 or 7:仮失効</code></li>
+<li>会員の会員番号が★会員番号
+<code>会員.MEMBER_ID = ★会員番号</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>抽出したデータを配列で返却する</li>
+</ol>
+<hr>
+<h2 id="a-id%22fileputcontents%22fileputcontents-%E3%83%AD%E3%82%B0%E3%82%92%E5%87%BA%E5%8A%9B%E3%81%99%E3%82%8Ba"><a id="_file_put_contents">_file_put_contents() ログを出力する</a></h2>
+<ul>
+<li>Parameters
+<ul>
+<li>string $string ★出力文字</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>ログを出力する
+「/www/atom/logs/ComNkyosai.log」に★出力文字を追記する</li>
+</ol>
+
+</body>
+</html>

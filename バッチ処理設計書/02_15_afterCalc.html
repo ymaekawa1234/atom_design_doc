@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>02_15_afterCalc.html</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="a-id%22aftercalc%22aftercalc-%E3%83%9C%E3%83%BC%E3%83%8A%E3%82%B9%E9%9B%86%E8%A8%88%E5%87%A6%E7%90%86a"><a id="afterCalc">afterCalc() ボーナス集計処理</a></h1>
+<ol>
+<li>
+<p>コミッション結果の初期化<br>
+レコードを物理削除する。</p>
+<ul>
+<li>削除テーブル: コミッション結果(COMMISSION)</li>
+<li>削除条件
+<ul>
+<li>対象月
+<code>対象月 = 実績開始年月(1:今月)</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>当月のコミッション明細を抽出</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_DETAIL }|--|o COMMISSION_BATCH_MEMBER : ""
+    COMMISSION_BATCH_MEMBER ||--|o PAYMENT_WS : ""
+    COMMISSION_DETAIL }|--|| batch_member : ""
+    COMMISSION_DETAIL }|--|| MEMBER : ""
+    COMMISSION_DETAIL {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+        verchar BASE_MEMBER_ID
+    }
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+    PAYMENT_WS {
+        verchar MEMBER_ID PK
+    }
+    batch_member["COMMISSION_BATCH_MEMBER(BASE_MEMBER)"] {
+        verchar MEMBER_ID PK
+        integer TARGET_MONTH
+    }
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>CM_NOPAYMENT_FLG</td>
+<td>★コミッション支払不可フラグ</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>WCM_NOPAYMENT_FLG</td>
+<td>★ウィナーズ支払不可フラグ</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MAX_LV</td>
+<td>★過去最高タイトル</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MEMBER_NAME</td>
+<td>★会員氏名</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MEMBER_KANA</td>
+<td>★会員氏名カナ</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>REGIST_TYPE</td>
+<td>★登録区分</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>REGIST_DATE</td>
+<td>★登録日</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MEMBER_TYPE</td>
+<td>★会員種別</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>CHAIN_ID</td>
+<td>★直上者ID</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>CHAIN_LINE</td>
+<td>★ライン区分</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>RECRUITER_ID</td>
+<td>★紹介者ID</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>PRIMARY_MEMBER_ID</td>
+<td>★トレーナーID</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>WITHDRAWAL_DATE</td>
+<td>★退会日</td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>PAYEE_TYPE</td>
+<td>★金融機関区分</td>
+<td></td>
+</tr>
+<tr>
+<td>16</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>BANK_CODE</td>
+<td>★銀行コード</td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>BANK_KANA</td>
+<td>★銀行名カナ</td>
+<td></td>
+</tr>
+<tr>
+<td>18</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>BANK_NAME</td>
+<td>★銀行名</td>
+<td></td>
+</tr>
+<tr>
+<td>19</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>BRANCH_CODE</td>
+<td>★支店コード</td>
+<td></td>
+</tr>
+<tr>
+<td>20</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>BRANCH_KANA</td>
+<td>★支店名カナ</td>
+<td></td>
+</tr>
+<tr>
+<td>21</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>BRANCH_NAME</td>
+<td>★支店名</td>
+<td></td>
+</tr>
+<tr>
+<td>22</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>ACCOUNT_TYPE</td>
+<td>★口座区分</td>
+<td></td>
+</tr>
+<tr>
+<td>23</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>ACCOUNT_NUMBER</td>
+<td>★口座番号</td>
+<td></td>
+</tr>
+<tr>
+<td>24</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>ACCOUNT_KANA</td>
+<td>★口座名義フリガナ</td>
+<td></td>
+</tr>
+<tr>
+<td>25</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>AD_ID1</td>
+<td>★アシスタント1ID</td>
+<td></td>
+</tr>
+<tr>
+<td>26</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>AD_ID2</td>
+<td>★アシスタント2ID</td>
+<td></td>
+</tr>
+<tr>
+<td>27</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>EP_ID1</td>
+<td>★エクスプラネーター1ID</td>
+<td></td>
+</tr>
+<tr>
+<td>28</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>EP_ID2</td>
+<td>★エクスプラネーター2ID</td>
+<td></td>
+</tr>
+<tr>
+<td>29</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MEMBER_STATUS</td>
+<td>★登録状態区分</td>
+<td></td>
+</tr>
+<tr>
+<td>30</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>DEFICIENT_REASON</td>
+<td>★不備理由</td>
+<td></td>
+</tr>
+<tr>
+<td>31</td>
+<td>COMMISSION_DETAIL</td>
+<td>COMMISSION_TYPE</td>
+<td>★ボーナス区分</td>
+<td></td>
+</tr>
+<tr>
+<td>32</td>
+<td>COMMISSION_DETAIL</td>
+<td>RESOURCE_POINT</td>
+<td>★対象売上</td>
+<td></td>
+</tr>
+<tr>
+<td>33</td>
+<td>COMMISSION_DETAIL</td>
+<td>COMMISSION_AMOUNT</td>
+<td>★金額</td>
+<td></td>
+</tr>
+<tr>
+<td>34</td>
+<td>COMMISSION_DETAIL</td>
+<td>BASE_MEMBER_ID</td>
+<td>★発生元会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>35</td>
+<td>COMMISSION_BATCH_MEMBER(BASE_MEMBER)</td>
+<td>MEMBER_TYPE</td>
+<td>★発生元会員種別</td>
+<td></td>
+</tr>
+<tr>
+<td>36</td>
+<td>PAYMENT_WS</td>
+<td>*1</td>
+<td>★</td>
+<td>*1 PAYMENT_WS.ATTENDANCE_FLG が Null なら 0、それ以外はATTENDANCE_FLG</td>
+</tr>
+<tr>
+<td>37</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>ZIP_CODE</td>
+<td>★郵便番号</td>
+<td></td>
+</tr>
+<tr>
+<td>38</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>PREF_NAME</td>
+<td>★都道府県</td>
+<td></td>
+</tr>
+<tr>
+<td>39</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>CITY_NAME</td>
+<td>★市区町村</td>
+<td></td>
+</tr>
+<tr>
+<td>40</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>ADDRESS_NAME</td>
+<td>★住所</td>
+<td></td>
+</tr>
+<tr>
+<td>41</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>BUILD_NAME</td>
+<td>★建物名</td>
+<td></td>
+</tr>
+<tr>
+<td>42</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>BUSINESS_NUMBER</td>
+<td>★適格請求書発行事業者番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>コミッション明細.対象開始月 = 実績開始年月(1:今月)</li>
+<li>コミッション明細.対象開始月 = コミッション会員情報.対象開始月</li>
+<li>コミッション会員情報.会員番号 = WS支払設定.会員番号</li>
+<li>コミッション明細.対象開始月 = コミッション会員情報.対象開始月</li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>コミッション会員情報</td>
+<td>会員番号</td>
+<td>昇順</td>
+</tr>
+<tr>
+<td>2</td>
+<td>コミッション明細</td>
+<td>ボーナス区分</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p>コミッション明細ごとにループ
+★会員番号毎に集計を行う。</p>
+<ol>
+<li>
+<p>達成タイトル・最高タイトルを設定
+対象レコード: <code>★ボーナス区分 = 500:ラウンドコミッション</code>
+★ボーナス区分 = 500:ラウンドコミッション の場合に処理する。</p>
+<ol>
+<li>達成タイトル
+★対象売上の値によって下表から算出する。
+<table>
+<thead>
+<tr>
+<th>★対象売上</th>
+<th>◎達成タイトル</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2400 ~</td>
+<td>6:P.D.C.M（ﾌﾟﾗｲﾑﾀﾞｲﾔﾓﾝﾄﾞｸﾗﾌﾞﾒﾝﾊﾞｰ）</td>
+<td>120周</td>
+</tr>
+<tr>
+<td>1200 ~ 2399</td>
+<td>D.C.M（ﾀﾞｲﾔﾓﾝﾄﾞｸﾗﾌﾞﾒﾝﾊﾞｰ）</td>
+<td>60周</td>
+</tr>
+<tr>
+<td>400 ~ 1199</td>
+<td>E.C.M（ｴﾒﾗﾙﾄﾞｸﾗﾌﾞﾒﾝﾊﾞｰ）</td>
+<td>20周</td>
+</tr>
+<tr>
+<td>200 ~ 399</td>
+<td>P.M（ﾌﾟﾗﾁﾅﾒﾝﾊﾞｰ）</td>
+<td>10周</td>
+</tr>
+<tr>
+<td>80 ~ 199</td>
+<td>G.M（ｺﾞｰﾙﾄﾞﾒﾝﾊﾞｰ）</td>
+<td>4周</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>最高タイトル
+◎達成タイトル &gt; ★過去最高タイトル なら◎最高タイトルに◎達成タイトルを代入する。</li>
+</ol>
+</li>
+<li>
+<p>コミッション支払不可フラグの確認
+コミッション支払不可フラグが停止なら以降の処理をスキップし次の明細の処理へ。
+条件: <code>★コミッション支払不可フラグ = 1:停止</code></p>
+</li>
+<li>
+<p>ウィーナーズコミッション・ウィーナーズ再配分</p>
+<ul>
+<li>コミッション金額
+<ul>
+<li>ウィナーズ
+条件: <code>★ボーナス区分 = 600:ウィナーズコミッション</code>
+◎ウィナーズ額 = ★金額</li>
+<li>ウィナーズ再配分
+条件: <code>★ボーナス区分 = 700:ウィナーズ再配分</code>
+◎ウィナーズ再配分 = ★金額</li>
+</ul>
+</li>
+<li>不払い条件
+以下のいずれかの条件を満たす場合は不払い(金額 = 0)
+<ul>
+<li>ウィナーズコミッション受領条件
+<code>ウィナーズコミッション受領条件 = False</code>
+※今月GMになった・返り咲いた会員はウィナーズ支払対象とするため受領条件をスキップ</li>
+<li>ウィナーズ支払不可フラグ
+<code>★ウィナーズ支払不可フラグ = 1:停止</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>ウィーナーズコミッション・ウィーナーズ再配分以外
+明細レコードが複数存在するため各コミッションのコミッション金額と人数を集計する。</p>
+<ol>
+<li>ラウンドコミッション
+条件: <code>★ボーナス区分 = 500:ラウンドコミッション</code>
+◎ラウンド額 = ◎ラウンド額 + ★金額</li>
+<li>イクスパンド
+条件: <code>★ボーナス区分 = 100:イクスパンドコミッション</code>
+◎イクスパンド額 = ◎イクスパンド額 + ★金額
+◎イクスパンド人数 = ◎イクスパンド人数 + 1</li>
+<li>エクスプラネーター
+条件: <code>★ボーナス区分 = 400:エクスプラネータコミッション</code>
+◎エクスプラネーター額 = ◎エクスプラネーター額 + ★金額
+◎EP_P会員人数 = ◎EP_P会員人数 + 1</li>
+<li>ダイレクト
+条件: <code>★ボーナス区分 = 200:ダイレクトコミッション</code>
+◎ダイレクト額 = ◎ダイレクト額 + ★金額
+<ul>
+<li>P会員
+<code>★対象売上 = 4000 or 8000 or 10000</code>
+◎ダイレクト_P会員人数 = ◎ダイレクト_P会員人数 + 1</li>
+<li>K会員
+<code>★対象売上 &lt;&gt; 4000 or 8000 or 10000</code>
+◎ダイレクト_K会員人数 = ◎ダイレクト_K会員人数 + 1</li>
+</ul>
+</li>
+<li>アシスタント
+条件: <code>★ボーナス区分 = 300:アシスタントコミッション</code>
+◎アシスタント額 = ◎アシスタント額 + ★金額
+<ul>
+<li>P会員
+<code>★発生元会員種別 = 1:P会員</code>
+◎AD_P会員人数 = ◎AD_P会員人数 + 1</li>
+<li>K会員
+<code>★発生元会員種別 &lt;&gt; 1:P会員</code>
+◎AD_K会員人数 = ◎AD_K会員人数 + 1</li>
+</ul>
+</li>
+<li>税前相殺
+条件: <code>★ボーナス区分 = BONUS_OFFSET</code>
+◎税前相殺 = ◎税前相殺 + ★金額</li>
+<li>税後相殺
+条件: <code>★ボーナス区分 = OFFSET</code>
+◎税後相殺 = ◎税後相殺 + ★金額</li>
+<li>前月繰越金
+条件: <code>★ボーナス区分 = LASTPOOL</code>
+◎前月繰越金 = ◎前月繰越金 + ★金額</li>
+<li>税後入金
+条件: <code>★ボーナス区分 = ADJUST</code>
+◎税後入金 = ◎税後入金 + ★金額</li>
+<li>税前入金
+条件: <code>★ボーナス区分 = BONUS_ADJUST</code>
+◎税前入金 = ◎税前入金 + ★金額</li>
+<li>税前入金(非課税)
+条件: <code>★ボーナス区分 = BONUS_ADJUST_EXEMPT</code>
+◎税前入金(非課税) = ◎税前入金(非課税) + ★金額</li>
+<li>税後入金(非課税)
+条件: <code>★ボーナス区分 = ADJUST_EXEMPT</code>
+◎税後入金(非課税) = ◎税後入金(非課税) + ★金額</li>
+<li>税前相殺(非課税)
+条件: <code>★ボーナス区分 = BONUS_OFFSET_EXEMPT</code>
+◎税前相殺(非課税) = ◎税前相殺(非課税) + ★金額</li>
+<li>税後相殺(非課税)
+条件: <code>★ボーナス区分 = OFFSET_EXEMPT</code>
+◎税後相殺(非課税) = ◎税後相殺(非課税) + ★金額</li>
+</ol>
+</li>
+<li>
+<p>前月組織図情報を取得<br>
+組織図ワークテーブルからレコードを抽出する。</p>
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WK_TREE_PREV</td>
+<td>COMMISSION_POINT</td>
+<td>☆コミッションポイント</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>WK_TREE_PREV</td>
+<td>LEFT_RECRUITE_ACTIVE_NUM</td>
+<td>☆左アクティブ紹介人数</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>WK_TREE_PREV</td>
+<td>LEFT_RECRUITE_REAL_NUM</td>
+<td>☆左有効会員紹介人数</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>WK_TREE_PREV</td>
+<td>LEFT_RECRUITE_NEW_NUM</td>
+<td>☆左当月紹介人数</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>WK_TREE_PREV</td>
+<td>LEFT_NEW_NUM_K</td>
+<td>☆右新規人数(P会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>WK_TREE_PREV</td>
+<td>LEFT_NEW_NUM_P</td>
+<td>☆左新規人数(P会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>WK_TREE_PREV</td>
+<td>LEFT_NEW_PT_K</td>
+<td>☆右新規ポイント(P会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>WK_TREE_PREV</td>
+<td>LEFT_NEW_PT_P</td>
+<td>☆左新規ポイント(P会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>WK_TREE_PREV</td>
+<td>LEFT_REAL_NUM_K</td>
+<td>☆左有効会員人数(K会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>WK_TREE_PREV</td>
+<td>LEFT_REAL_NUM_P</td>
+<td>☆左有効会員人数(P会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>WK_TREE_PREV</td>
+<td>LEFT_REAL_PT_K</td>
+<td>☆左有効会員ポイント(K会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>WK_TREE_PREV</td>
+<td>LEFT_REAL_PT_P</td>
+<td>☆左有効会員ポイント(P会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>WK_TREE_PREV</td>
+<td>LEFT_ACTIVE_PT_K</td>
+<td>☆左アクティブ会員ポイント(K会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>WK_TREE_PREV</td>
+<td>LEFT_ACTIVE_PT_P</td>
+<td>☆左アクティブ会員ポイント(P会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>WK_TREE_PREV</td>
+<td>MEMBER_COUNT</td>
+<td>☆会員数</td>
+<td></td>
+</tr>
+<tr>
+<td>16</td>
+<td>WK_TREE_PREV</td>
+<td>RIGHT_RECRUITE_ACTIVE_NUM</td>
+<td>☆右アクティブ紹介人数</td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td>WK_TREE_PREV</td>
+<td>RIGHT_RECRUITE_REAL_NUM</td>
+<td>☆右有効会員紹介人数</td>
+<td></td>
+</tr>
+<tr>
+<td>18</td>
+<td>WK_TREE_PREV</td>
+<td>RIGHT_RECRUITE_NEW_NUM</td>
+<td>☆右当月紹介人数</td>
+<td></td>
+</tr>
+<tr>
+<td>19</td>
+<td>WK_TREE_PREV</td>
+<td>RIGHT_NEW_NUM_K</td>
+<td>☆右新規人数(K会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>20</td>
+<td>WK_TREE_PREV</td>
+<td>RIGHT_NEW_NUM_P</td>
+<td>☆左新規人数(K会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>21</td>
+<td>WK_TREE_PREV</td>
+<td>RIGHT_NEW_PT_K</td>
+<td>☆右新規ポイント(K会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>22</td>
+<td>WK_TREE_PREV</td>
+<td>RIGHT_NEW_PT_P</td>
+<td>☆左新規ポイント(K会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>23</td>
+<td>WK_TREE_PREV</td>
+<td>RIGHT_REAL_NUM_K</td>
+<td>☆右有効会員人数(K会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>24</td>
+<td>WK_TREE_PREV</td>
+<td>RIGHT_REAL_NUM_P</td>
+<td>☆右有効会員人数(P会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>25</td>
+<td>WK_TREE_PREV</td>
+<td>RIGHT_REAL_PT_K</td>
+<td>☆右有効会員ポイント(K会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>26</td>
+<td>WK_TREE_PREV</td>
+<td>RIGHT_REAL_PT_P</td>
+<td>☆右有効会員ポイント(P会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>27</td>
+<td>WK_TREE_PREV</td>
+<td>RIGHT_ACTIVE_PT_K</td>
+<td>☆右アクティブ会員ポイント(K会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>28</td>
+<td>WK_TREE_PREV</td>
+<td>RIGHT_ACTIVE_PT_P</td>
+<td>☆右アクティブ会員ポイント(P会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>29</td>
+<td>WK_TREE_PREV</td>
+<td>TREE_INDEX</td>
+<td>☆INDEX</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>会員番号</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>コミッションポイントを計算</p>
+<ul>
+<li>ラウンド左右総合計ポイント
+<code>☆ラウンド左右総合計ポイント = ラウンド左総ポイント + ラウンド右総ポイント</code></li>
+<li>ラウンド左総ポイント
+<code>☆ラウンド左総ポイント = 左アクティブ会員ポイント(K会員) + 左アクティブ会員ポイント(P会員)</code></li>
+<li>ラウンド右総ポイント
+<code>☆ラウンド右総ポイント = 右アクティブ会員ポイント(K会員) + 右アクティブ会員ポイント(P会員)</code></li>
+</ul>
+</li>
+<li>
+<p>左右1:3計算後ポイントの算出
+多いポイントは少ないポイントの3倍までのポイントを上限とする。
+※多いポイントが3倍に満たない場合は、実際に発生しているポイント。
+※多いポイントが3倍以上の場合は、少ないポイントの3倍までのポイント。</p>
+<p>ラウンド左総ポイント、ラウンド右総ポイントから以下算出する。</p>
+<ul>
+<li>☆左1:3計算後ポイント</li>
+<li>☆右1:3計算後ポイント</li>
+</ul>
+</li>
+<li>
+<p>コミッション結果の挿入<br>
+コミッション登録する。</p>
+<ul>
+<li>挿入テーブル: コミッション(COMMISSION)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TARGET_MONTH</td>
+<td>実績開始年月(1:今月)</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>PRIMARY_MEMBER_ID</td>
+<td>★トレーナーID</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>MEMBER_NAME</td>
+<td>★会員氏名</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>MEMBER_KANA</td>
+<td>★会員氏名カナ</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>REGIST_TYPE</td>
+<td>★登録区分</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>REGIST_DATE</td>
+<td>★登録日</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>MEMBER_TYPE</td>
+<td>★登録区分</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>CHAIN_ID</td>
+<td>★直上者ID</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>CHAIN_LINE</td>
+<td>★ライン区分</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>RECRUITER_ID</td>
+<td>★紹介者ID</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>TITLE_LV</td>
+<td>◎達成タイトル</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>MAX_LV</td>
+<td>◎最高タイトル</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>ISSUE_DETAILS_TYPE</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>COMMISSION_PAYMENT_DATE</td>
+<td>コミッション支払日(1:今月)</td>
+<td></td>
+</tr>
+<tr>
+<td>16</td>
+<td>EXPAND_COMMISSION</td>
+<td>◎イクスパンド額</td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td>DIRECT_COMMISSION</td>
+<td>◎ダイレクト額</td>
+<td></td>
+</tr>
+<tr>
+<td>18</td>
+<td>ASSISTANT_COMMISSION</td>
+<td>◎アシスタント額</td>
+<td></td>
+</tr>
+<tr>
+<td>19</td>
+<td>EXPLANATOR_COMMISSION</td>
+<td>◎エクスプラネーター額</td>
+<td></td>
+</tr>
+<tr>
+<td>20</td>
+<td>ROUND_COMMISSION</td>
+<td>◎ラウンド額</td>
+<td></td>
+</tr>
+<tr>
+<td>21</td>
+<td>WINNERS_COMMISSION</td>
+<td>◎ウィナーズ額</td>
+<td></td>
+</tr>
+<tr>
+<td>22</td>
+<td>WINNERS_REDISTRIBUTION</td>
+<td>◎ウィナーズ再配分</td>
+<td></td>
+</tr>
+<tr>
+<td>23</td>
+<td>OFFSET_BEFORE_TAX</td>
+<td>◎税前相殺</td>
+<td></td>
+</tr>
+<tr>
+<td>24</td>
+<td>OFFSET_AFTER_TAX</td>
+<td>◎税後相殺</td>
+<td></td>
+</tr>
+<tr>
+<td>25</td>
+<td>DEPOSITS_RECEIVED</td>
+<td>◎前月繰越金</td>
+<td></td>
+</tr>
+<tr>
+<td>26</td>
+<td>DEPOSIT_AFTER_TAX</td>
+<td>◎税後入金</td>
+<td></td>
+</tr>
+<tr>
+<td>27</td>
+<td>DEPOSIT_BEFORE_TAX</td>
+<td>◎税前入金</td>
+<td></td>
+</tr>
+<tr>
+<td>28</td>
+<td>EXPAND_NUM</td>
+<td>◎イクスパンド人数</td>
+<td></td>
+</tr>
+<tr>
+<td>29</td>
+<td>DIRECT_P_NUM</td>
+<td>◎ダイレクト_P会員人数</td>
+<td></td>
+</tr>
+<tr>
+<td>30</td>
+<td>DIRECT_K_NUM</td>
+<td>◎ダイレクト_K会員人数</td>
+<td></td>
+</tr>
+<tr>
+<td>31</td>
+<td>ASSISTANT_P_NUM</td>
+<td>◎AD_P会員人数</td>
+<td></td>
+</tr>
+<tr>
+<td>32</td>
+<td>ASSISTANT_K_NUM</td>
+<td>◎AD_K会員人数</td>
+<td></td>
+</tr>
+<tr>
+<td>33</td>
+<td>EXPLANATOR_P_NUM</td>
+<td>◎EP_P会員人数</td>
+<td></td>
+</tr>
+<tr>
+<td>34</td>
+<td>LEFT_NEW_NUM</td>
+<td>☆左当月紹介人数</td>
+<td></td>
+</tr>
+<tr>
+<td>35</td>
+<td>RIGHT_NEW_NUM</td>
+<td>☆右当月紹介人数</td>
+<td></td>
+</tr>
+<tr>
+<td>36</td>
+<td>ROUND_PT_TOTAL</td>
+<td>☆ラウンド左右総合計ポイント</td>
+<td></td>
+</tr>
+<tr>
+<td>37</td>
+<td>ROUND_PT_LEFT</td>
+<td>☆ラウンド左総ポイント</td>
+<td></td>
+</tr>
+<tr>
+<td>38</td>
+<td>ROUND_PT_RIGHT</td>
+<td>☆ラウンド右総ポイント</td>
+<td></td>
+</tr>
+<tr>
+<td>39</td>
+<td>ROUND_LAPS</td>
+<td>floor(☆コミッションポイント / 50)</td>
+<td></td>
+</tr>
+<tr>
+<td>40</td>
+<td>ROUND_PT_REMAINED</td>
+<td>☆コミッションポイント % 50</td>
+<td></td>
+</tr>
+<tr>
+<td>41</td>
+<td>ROUND_PT_LEFT_CALC</td>
+<td>☆左1:3計算後ポイント</td>
+<td></td>
+</tr>
+<tr>
+<td>42</td>
+<td>ROUND_PT_RIGHT_CALC</td>
+<td>☆右1:3計算後ポイント</td>
+<td></td>
+</tr>
+<tr>
+<td>43</td>
+<td>LEFT_ACTIVE_PT_P</td>
+<td>☆左アクティブ会員ポイント(P会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>44</td>
+<td>RIGHT_ACTIVE_PT_P</td>
+<td>☆右アクティブ会員ポイント(P会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>45</td>
+<td>LEFT_ACTIVE_PT_K</td>
+<td>☆左アクティブ会員ポイント(K会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>46</td>
+<td>RIGHT_ACTIVE_PT_K</td>
+<td>☆右アクティブ会員ポイント(K会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>47</td>
+<td>LEFT_REAL_PT_P</td>
+<td>☆左有効会員ポイント(P会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>48</td>
+<td>RIGHT_REAL_PT_P</td>
+<td>☆右有効会員ポイント(P会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>49</td>
+<td>LEFT_REAL_PT_K</td>
+<td>☆左有効会員ポイント(K会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>50</td>
+<td>RIGHT_REAL_PT_K</td>
+<td>☆右有効会員ポイント(K会員)</td>
+<td></td>
+</tr>
+<tr>
+<td>51</td>
+<td>RECRUIT_LEFT</td>
+<td>☆左有効会員紹介人数</td>
+<td></td>
+</tr>
+<tr>
+<td>52</td>
+<td>RECRUIT_LEFT_ACTIVE</td>
+<td>☆左アクティブ紹介人数</td>
+<td></td>
+</tr>
+<tr>
+<td>53</td>
+<td>RECRUIT_RIGHT</td>
+<td>☆右有効会員紹介人数</td>
+<td></td>
+</tr>
+<tr>
+<td>54</td>
+<td>RECRUIT_RIGHT_ACTIVE</td>
+<td>☆右アクティブ紹介人数</td>
+<td></td>
+</tr>
+<tr>
+<td>55</td>
+<td>BANK_CODE</td>
+<td>★銀行コード</td>
+<td></td>
+</tr>
+<tr>
+<td>56</td>
+<td>BANK_KANA</td>
+<td>★銀行名カナ</td>
+<td></td>
+</tr>
+<tr>
+<td>57</td>
+<td>BANK_NAME</td>
+<td>★銀行名</td>
+<td></td>
+</tr>
+<tr>
+<td>58</td>
+<td>BRANCH_CODE</td>
+<td>★支店コード</td>
+<td></td>
+</tr>
+<tr>
+<td>59</td>
+<td>BRANCH_KANA</td>
+<td>★支店名カナ</td>
+<td></td>
+</tr>
+<tr>
+<td>60</td>
+<td>BRANCH_NAME</td>
+<td>★支店名</td>
+<td></td>
+</tr>
+<tr>
+<td>61</td>
+<td>ACCOUNT_TYPE</td>
+<td>★口座区分</td>
+<td></td>
+</tr>
+<tr>
+<td>62</td>
+<td>ACCOUNT_NUMBER</td>
+<td>★口座番号</td>
+<td></td>
+</tr>
+<tr>
+<td>63</td>
+<td>ACCOUNT_KANA</td>
+<td>★口座名義フリガナ</td>
+<td></td>
+</tr>
+<tr>
+<td>64</td>
+<td>ZIP_CODE</td>
+<td>★郵便番号</td>
+<td></td>
+</tr>
+<tr>
+<td>65</td>
+<td>PREF_NAME</td>
+<td>★都道府県</td>
+<td></td>
+</tr>
+<tr>
+<td>66</td>
+<td>CITY_NAME</td>
+<td>★市区町村</td>
+<td></td>
+</tr>
+<tr>
+<td>67</td>
+<td>ADDRESS_NAME</td>
+<td>★住所</td>
+<td></td>
+</tr>
+<tr>
+<td>68</td>
+<td>BUILD_NAME</td>
+<td>★建物名</td>
+<td></td>
+</tr>
+<tr>
+<td>69</td>
+<td>BUSINESS_NUMBER</td>
+<td>★適格請求書発行事業者番号</td>
+<td></td>
+</tr>
+<tr>
+<td>70</td>
+<td>DEPOSIT_BEFORE_TAX_EXEMPT</td>
+<td>◎税前入金(非課税)</td>
+<td></td>
+</tr>
+<tr>
+<td>71</td>
+<td>DEPOSIT_AFTER_TAX_EXEMPT</td>
+<td>◎税後入金(非課税)</td>
+<td></td>
+</tr>
+<tr>
+<td>72</td>
+<td>OFFSET_BEFORE_TAX_EXEMPT</td>
+<td>◎税前相殺(非課税)</td>
+<td></td>
+</tr>
+<tr>
+<td>73</td>
+<td>OFFSET_AFTER_TAX_EXEMPT</td>
+<td>◎税後相殺(非課税)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>明細発行区分の更新<br>
+オンラインフラグ(明細発行区分)を更新する。</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION o|--|| COMMISSION_BATCH_MEMBER : ""
+    MEMBER ||--|| COMMISSION_BATCH_MEMBER : ""
+    COMMISSION {
+        integer TARGET_MONTH PK
+        varchar MEMBER_ID PK
+    }
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル: コミッション(COMMISSION)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION</td>
+<td>ISSUE_DETAILS_TYPE</td>
+<td>1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>コミッション結果の会員番号が会員情報の会員番号と等しい。</li>
+<li>コミッション会員情報の対象開始月がコミッション結果の対象月と等しい。</li>
+<li>以下のいずれかに該当する。
+<ul>
+<li>郵送なしフラグ(オンライン明細)が 1 である、且つ適用月(オンライン明細)が Null である、且つキャンセル月(オンライン明細)が Null である。</li>
+<li>適用月(オンライン明細)の1か月前の年月がキャンセル月(オンライン明細)の1か月前の年月に等しい、且つ郵送なしフラグ(オンライン明細)が 1 である。</li>
+<li>適用月(オンライン明細) が Null ではない、且つ以下のいずれかに該当する。
+<ul>
+<li>適用月(オンライン明細)の1か月前の年月 ≧ 対象開始月の1か月前の年月である。</li>
+<li>キャンセル月(オンライン明細)が Null である、且つ郵送なしフラグ(オンライン明細)が 1 である。</li>
+<li>キャンセル月(オンライン明細)の1か月前の年月が対象開始月以前である、且つ郵送なしフラグ(オンライン明細)が 1 である。</li>
+</ul>
+</li>
+<li>キャンセル月(オンライン明細)が Null ではない、且つキャンセル月(オンライン明細)の1か月前の年月が対象開始月の年月以前である、且つ郵送なしフラグ(オンライン明細)が 1 である、且つ適用月(オンライン明細)が Null である。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>郵送なしフラグ(オンライン明細)の更新<br>
+サービス受領者は主契約者と同じ郵送なしフラグ(オンライン明細)に更新する。</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    MEMBER ||--|| sub : ""
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+    sub["MEMBER(主契約者)"] {
+        verchar PRIMARY_MEMBER_ID
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル: 会員情報(MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>ONLINE_SLIP_FLG</td>
+<td>郵送なしフラグ(オンライン明細)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員情報(主契約者)の主契約者IDと会員情報の会員番号が等しい。</li>
+<li>会員情報(主契約者)の郵送なしフラグ(オンライン明細)と会員情報の郵送なしフラグ(オンライン明細)が異なる。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>過去最高タイトルの更新</p>
+<ul>
+<li>更新テーブル: コミッション(COMMISSION)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION</td>
+<td>MAX_LV</td>
+<td>6</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号
+<code>会員番号 = 000000001001</code></li>
+<li>対象月がコミッション実績月と等しい。
+<code>対象月 = 実績開始年月(1:今月)</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+
+</body>
+</html>

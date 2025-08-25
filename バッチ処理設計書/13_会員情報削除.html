@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>13_会員情報削除.html</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="%E8%A9%B3%E7%B4%B0%E8%A8%AD%E8%A8%88%E6%9B%B8%E4%BC%9A%E5%93%A1%E6%83%85%E5%A0%B1%E5%89%8A%E9%99%A4">【詳細設計書】会員情報削除</h1>
+<ol>
+<li>
+<p>会員情報削除対象者取得
+Helper_MemberDelete::getDeleteMemberList()</p>
+<ol>
+<li>
+<p>現在日から7年前の日付取得</p>
+<ul>
+<li>対象日付 = 処理日時の7年前の日付</li>
+<li>除外日付 = 処理日時の7年、1ヶ月、1日前の日付</li>
+</ul>
+</li>
+<li>
+<p>現在日から6カ月前の日付取得</p>
+<ul>
+<li>クーリングオフ対象6ヶ月前日付 = 処理日時の6ヶ月前</li>
+</ul>
+</li>
+<li>
+<p>登録状態区分が「退会日」から7年経過した会員情報を取得。
+Dao_MEMBER::getDeleteList()</p>
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>登録状態区分がクーリングオフ、取消、解約、または失効である。</li>
+<li>退会日が Null でない。</li>
+<li>退会日 ≦ 対象日付である。</li>
+<li>直上者IDが Null である。</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+<li>抽出した結果を対象者リスト(直上者なし)に追加する。</li>
+</ol>
+</li>
+<li>
+<p>退会日が空白の会員で、「初回入金日」「到着日」「消印日」「登録日」「サービス利用開始日」の中で最新の日付を退会日として扱う会員情報を取得。
+Dao_MEMBER::getMoreDeleteList()</p>
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>登録状態区分が書類不備、クーリングオフ、取消、解約、または失効である。</li>
+<li>退会日が Null である。</li>
+<li>直上者IDが Null である。</li>
+<li>責任開始日 ≦ 対象日付である、または責任開始日が Null の場合は 1900/01/01 ≦ 対象日付である。
+※責任開始日が Null の場合は実質的に条件を満たす。</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+<li>抽出した結果を対象者リスト(直上者なし)に追加する。</li>
+</ol>
+</li>
+<li>
+<p>登録状態区分が「クーリングオフ」「取消」の退会日から6カ月経過後の会員情報を取得。
+Dao_MEMBER::getHalfYearList()</p>
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>登録状態区分がクーリングオフ、または取消である。</li>
+<li>退会日 ≧ 対象日付である。</li>
+<li>退会日 ≦ クーリングオフ対象6ヶ月前日付である。</li>
+<li>直上者IDが Null である。</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+<li>抽出した結果を対象者リスト(直上者なし)に追加する。</li>
+</ol>
+</li>
+<li>
+<p>登録状態区分が「クーリングオフ」「取消」の退会日から6カ月経過後の会員情報を取得。(退会日が空白の会員で、「初回入金日」「到着日」「消印日」「登録日」「サービス利用開始日」の中で最新の日付を退会日として扱う)
+Dao_MEMBER::getMoreHalfYearList()</p>
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>登録状態区分がクーリングオフ、または取消である。</li>
+<li>退会日が Null である。</li>
+<li>直上者IDが Null である。</li>
+<li>責任開始日 ≦ クーリングオフ対象6ヶ月前日付である。</li>
+<li>責任開始日 ≧ 対象日付、または責任開始日が Null である。</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+<li>抽出した結果を対象者リスト(直上者なし)に追加する。</li>
+</ol>
+</li>
+<li>
+<p>同じIDが存在する可能性があるのでユニーク
+対象者リスト(直上者なし)配列から重複した値を削除する。</p>
+</li>
+<li>
+<p>登録状態区分が「退会日」から7年経過した会員情報を取得。
+Dao_MEMBER::getDeleteList()</p>
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>登録状態区分がクーリングオフ、取消、解約、または失効である。</li>
+<li>退会日が Null でない。</li>
+<li>退会日 ≦ 対象日付である。</li>
+<li>直上者IDが Null でない。</li>
+<li>退会日 ≦ 除外日付である。</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+<li>抽出した結果を対象者リスト(直上者あり)に追加する。</li>
+</ol>
+</li>
+<li>
+<p>退会日が空白の会員で、登録状態区分が「初回入金日」「到着日」「消印日」「登録日」「サービス利用開始日」の中で最新の日付を退会日として扱う会員情報を取得。
+Dao_MEMBER::getMoreDeleteList()</p>
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>MEMBER_STATUS in 書類不備、クーリングオフ、取消、解約、または失効である。</li>
+<li>退会日が Null である。</li>
+<li>直上者IDが Null でない。</li>
+<li>責任開始日 ≦ 対象日付である。</li>
+<li>責任開始日 ≧ 除外日付である。</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+<li>抽出した結果を対象者リスト(直上者あり)に追加する。</li>
+</ol>
+</li>
+<li>
+<p>登録状態区分が「クーリングオフ」「取消」の退会日から6カ月経過後の会員情報を取得。
+Dao_MEMBER::getHalfYearList()</p>
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>登録状態区分がクーリングオフ、または取消である。</li>
+<li>退会日 ≧ 対象日付である。</li>
+<li>退会日 ≦ クーリングオフ対象6ヶ月前日付である。</li>
+<li>直上者IDが Null でない。</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+<li>抽出した結果を対象者リスト(直上者あり)に追加する。</li>
+</ol>
+</li>
+<li>
+<p>登録状態区分が「クーリングオフ」「取消」の退会日から6カ月経過後の会員情報を取得。(退会日が空白の会員で、「初回入金日」「到着日」「消印日」「登録日」「サービス利用開始日」の中で最新の日付を退会日として扱う)
+Dao_MEMBER::getMoreHalfYearList()</p>
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>登録状態区分がクーリングオフ、または取消である。</li>
+<li>退会日が Null である。</li>
+<li>直上者IDが Null でない。</li>
+<li>責任開始日 ≦ クーリングオフ対象6ヶ月前日付である。</li>
+<li>責任開始日 ≧ 対象日付、または責任開始日が Null である。</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+<li>抽出した結果を対象者リスト(直上者あり)に追加する。</li>
+</ol>
+</li>
+<li>
+<p>同じIDが存在する可能性があるのでユニーク
+対象者リスト(直上者あり)配列から重複した値を削除する。</p>
+</li>
+</ol>
+</li>
+<li>
+<p>会員情報削除処理
+Helper_MemberDelete::deleteProcess(array 対象者リスト)</p>
+<ol>
+<li>直上者なし会員削除（組織付けされていない）
+<ol>
+<li>各種申出関連削除処理を行う</li>
+<li>セミナー関連削除処理を行う</li>
+<li>会員情報関連削除処理を行う</li>
+<li>会員情報削除(物理削除)処理を行う</li>
+<li>変更履歴削除処理を行う</li>
+</ol>
+</li>
+<li>直上者あり会員取得（組織付けされている）
+<ol>
+<li>各種申出関連削除処理を行う</li>
+<li>セミナー関連削除処理を行う</li>
+<li>会員情報関連削除処理を行う</li>
+<li>会員情報削除(更新)処理を行う</li>
+<li>変更履歴削除処理を行う</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p>各種申出関連削除処理
+Helper_MemberDelete::deleteApplyProcess(array 対象者リスト)</p>
+<ol>
+<li>各種申出一覧の抽出
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>APPLY_LIST</td>
+<td>APPLY_ID</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>会員番号が引数の対象者リストと等しい。</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>申出IDのみの配列作成処理
+抽出した各種申出一覧から申出IDのみの配列を生成する。<pre class="hljs"><code><div><span class="hljs-keyword">array</span>(N) [
+    [<span class="hljs-number">0</span>] =&gt; 申出ID
+    [<span class="hljs-number">1</span>] =&gt; 申出ID
+    ...
+]
+</div></code></pre>
+</li>
+<li>各種申出関連削除
+<ol>
+<li>登録者変更
+登録者変更(APPLY_REGIST)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>申出IDが申出ID配列と等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>種別変更
+種別変更(APPLY_TYPE_CHANGE)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>申出IDが申出ID配列と等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>口座変更
+口座変更(APPLY_ACCOUNT_CHANGE)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>申出IDが申出ID配列と等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>口座不備
+口座不備(APPLY_ACCOUNT_DEFICIENCY)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>申出IDが申出ID配列と等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>解約
+解約(APPLY_CANCELLATION)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>申出IDが申出ID配列と等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>各種申出一覧
+各種申出一覧(APPLY_LIST)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>申出IDが申出ID配列と等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p>セミナー関連削除処理
+Helper_MemberDelete::deleteSeminarProcess(array 対象者リスト)</p>
+<ol>
+<li>セミナーの抽出
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SEMINAR</td>
+<td>ID</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>セミナーIDが引数の対象者リストと等しい。</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>セミナーIDのみの配列作成処理
+抽出した各種申出一覧から申出IDのみの配列を生成する。<pre class="hljs"><code><div><span class="hljs-keyword">array</span>(N) [
+    [<span class="hljs-number">0</span>] =&gt; セミナーID
+    [<span class="hljs-number">1</span>] =&gt; セミナーID
+    ...
+]
+</div></code></pre>
+</li>
+<li>セミナー主催データ削除
+<ol>
+<li>セミナー参加
+セミナー参加(SEMINAR_JOIN)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>セミナーIDがセミナーID配列と等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>セミナー
+セミナー(SEMINAR)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>セミナーIDがセミナーID配列と等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>セミナー個人参加データ削除
+セミナー参加(SEMINAR_JOIN)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>申込代表者会員IDが対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p>会員情報関連削除処理
+Helper_MemberDelete::deleteRelationProcess(array 対象者リスト)</p>
+<ol>
+<li>調整金
+調整金(ADJUSTMENT)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>会員番号が対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>WS会議出席
+WS会議出席(ATTEND_WS)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>会員番号が対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>オートシップ
+オートシップ(AUTOSHIP)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>会員番号が対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>クレジットカード情報
+クレジットカード情報(CARD)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>会員番号が対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>本人確認証明書
+本人確認証明書(CERTIFICATE)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>会員番号が対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>コミッション結果
+コミッション結果(COMMISSION)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>主契約者IDが対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>コミッション明細
+コミッション明細(COMMISSION_DETAIL)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>会員番号が対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>問い合わせ
+問い合わせ(CONTACT)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>会員番号が対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>入金情報
+入金情報(DEPOSIT)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>会員番号が対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>マイページお知らせ会員
+マイページお知らせ会員(INFO_MEMBER)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>会員番号が対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>保険情報
+保険情報(INSURANCE)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>会員番号が対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>スピーカーマスタ
+スピーカーマスタ(M_SPEAKER)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>会員番号が対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>メール送信対象会員
+メール送信対象会員(MAIL_MEMBER)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>会員番号が対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>新規会員登録バックアップテーブル
+新規会員登録バックアップ(MEMBER_REGIST)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>会員番号が対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>パスワード通知
+パスワード通知(PASS_NOTICE)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>会員番号が対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>支払調書
+支払調書(PAYMENT_RECORD)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>主契約者IDが対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>WS支払設定
+WS支払設定(PAYMENT_WS)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>会員番号が対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>新規会員紹介・会員一時保持データ
+新規会員紹介・会員一時保持データ(PROCESS_MEMBER)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>会員番号が対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>会員検索履歴
+会員検索履歴(SEARCH_HISTORY)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>会員番号が対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>伝票情報
+伝票情報(SLIP)からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>主契約者IDが対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p>会員情報削除(物理削除)処理
+Dao_MEMBER::batchDeleteProcess()
+会員情報(MEMBER)からレコードを物理削除する。</p>
+<ol>
+<li>削除条件
+<ul>
+<li>会員番号が対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>会員情報削除(更新)処理
+Dao_MEMBER::batchUpdateProcess(array 対象者リスト)</p>
+<ol>
+<li>更新テーブル
+会員情報(MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER_NAME</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER_KANA</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>SEX_TYPE</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>BIRTHDAY</td>
+<td>Null</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>POSITION_NAME</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>POSITION_KANA</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>ZIP_CODE</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>PREF_CODE</td>
+<td>Null</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>PREF_NAME</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>CITY_NAME</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>ADDRESS_NAME</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>BUILD_NAME</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>PREF_KANA</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>CITY_KANA</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>ADDRESS_KANA</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>16</td>
+<td>TEL1</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td>TEL2</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>18</td>
+<td>FAX</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>19</td>
+<td>EMAIL</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>20</td>
+<td>EMAIL_MOBILE</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>21</td>
+<td>BANK_CODE</td>
+<td>****</td>
+<td></td>
+</tr>
+<tr>
+<td>22</td>
+<td>BANK_KANA</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>23</td>
+<td>BANK_NAME</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>24</td>
+<td>BRANCH_CODE</td>
+<td>*****</td>
+<td></td>
+</tr>
+<tr>
+<td>25</td>
+<td>BRANCH_KANA</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>26</td>
+<td>BRANCH_NAME</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>27</td>
+<td>ACCOUNT_NUMBER</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>28</td>
+<td>ACCOUNT_KANA</td>
+<td>********</td>
+<td></td>
+</tr>
+<tr>
+<td>29</td>
+<td>NOTES</td>
+<td>(空文字)</td>
+<td></td>
+</tr>
+<tr>
+<td>30</td>
+<td>REMARKS</td>
+<td>(空文字)</td>
+<td></td>
+</tr>
+<tr>
+<td>31</td>
+<td>INSURANCE_SOLE_REMARKS</td>
+<td>(空文字)</td>
+<td></td>
+</tr>
+<tr>
+<td>32</td>
+<td>INSURANCE_CARE_REMARKS</td>
+<td>(空文字)</td>
+<td></td>
+</tr>
+<tr>
+<td>33</td>
+<td>INSURANCE_TRAFFIC_REMARKS</td>
+<td>(空文字)</td>
+<td></td>
+</tr>
+<tr>
+<td>34</td>
+<td>INSURANCE_GOLF_REMARKS</td>
+<td>(空文字)</td>
+<td></td>
+</tr>
+<tr>
+<td>35</td>
+<td>INSURANCE_CONTACT_REMARKS</td>
+<td>(空文字)</td>
+<td></td>
+</tr>
+<tr>
+<td>36</td>
+<td>INSURANCE_CANCER_REMARKS</td>
+<td>(空文字)</td>
+<td></td>
+</tr>
+<tr>
+<td>37</td>
+<td>EDIT_DATE</td>
+<td>処理日時</td>
+<td></td>
+</tr>
+<tr>
+<td>38</td>
+<td>EDIT_STAFF_ID</td>
+<td>ユーザーID</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号が対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>変更履歴削除処理
+Dao_CHANGEHISTORY::batchDeleteProcess(array 対象者リスト)
+変更履歴(CHANGE_HISTORY)からレコードを物理削除する。</p>
+<ol>
+<li>削除条件
+<ul>
+<li>会員番号が対象者リストと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+
+</body>
+</html>

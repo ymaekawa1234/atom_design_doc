@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>08_00_各種申出共通.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BA%E5%85%B1%E9%80%9A-atomapplyabstract">各種申出共通 (ATOM_Apply_Abstract)</h1>
+<hr>
+<h2 id="construct-constractor">__construct() Constractor</h2>
+<ul>
+<li>Parameters
+<ul>
+<li>array $options パラメータ
+array(
+'daoApplyClassName' =&gt; 申出Daoクラス名, // 必須
+'member_id' =&gt; 会員番号,                // 新規申出なら必須
+'apply_id' =&gt; 申出ID                    // 任意
+)</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>Dao クラスのインスタンス
+<ul>
+<li>Dao_ApplyList</li>
+<li>申出Daoクラス</li>
+<li>Dao_Member</li>
+<li>Dao_ChangeHistory</li>
+</ul>
+</li>
+<li>Table クラスのインスタンス
+<ul>
+<li>Table_ApplyList</li>
+<li>Table_Member</li>
+</ul>
+</li>
+<li>申出IDがあれば変更
+パラメータに申出IDがあれば申出の変更のためプロパティを設定する。
+<ul>
+<li>各種申出一覧プロパティを設定</li>
+<li>申出プロパティを設定</li>
+<li>会員番号プロパティを設定</li>
+</ul>
+</li>
+<li>申出IDがなければ新規
+パラメータに申出IDがなければ新規申出のためプロパティを作成する。
+<ul>
+<li>会員番号プロパティを設定</li>
+<li>各種申出一覧プロパティを作成</li>
+<li>申出プロパティを作成</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="getactiveapplystatus-%E6%9C%89%E5%8A%B9%E3%81%AA%E7%94%B3%E5%87%BA%E3%81%AE%E7%8A%B6%E6%85%8B%E3%82%92%E9%85%8D%E5%88%97%E3%81%A7%E8%BF%94%E3%81%99">getActiveApplyStatus() 有効な申出の状態を配列で返す</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="getapplyid-%E7%94%B3%E5%87%BAid%E3%83%97%E3%83%AD%E3%83%91%E3%83%86%E3%82%A3%E3%82%92%E8%BF%94%E3%81%99">getApplyId() 申出IDプロパティを返す</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="setapplyid-%E7%94%B3%E5%87%BAid%E3%83%97%E3%83%AD%E3%83%91%E3%83%86%E3%82%A3%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B">setApplyId() 申出IDプロパティを設定する</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="getprimaryapplyid-%E4%B8%BB%E7%94%B3%E5%87%BAid%E3%83%97%E3%83%AD%E3%83%91%E3%83%86%E3%82%A3%E3%82%92%E8%BF%94%E3%81%99">getPrimaryApplyId() 主申出IDプロパティを返す</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="setprimaryapplyid-%E4%B8%BB%E7%94%B3%E5%87%BAid%E3%83%97%E3%83%AD%E3%83%91%E3%83%86%E3%82%A3%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B">setPrimaryApplyId() 主申出IDプロパティを設定する</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="getmemberid-%E4%BC%9A%E5%93%A1%E7%95%AA%E5%8F%B7%E3%83%97%E3%83%AD%E3%83%91%E3%83%86%E3%82%A3%E3%82%92%E8%BF%94%E3%81%99">getMemberId() 会員番号プロパティを返す</h2>
+<ol>
+<li>会員情報プロパティの会員番号を返す。</li>
+</ol>
+<hr>
+<h2 id="setmemberid-%E4%BC%9A%E5%93%A1%E7%95%AA%E5%8F%B7%E3%83%97%E3%83%AD%E3%83%91%E3%83%86%E3%82%A3%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B">_setMemberId() 会員番号プロパティを設定する</h2>
+<ul>
+<li>Paramegers:
+<ul>
+<li>string $memberId 会員番号</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>会員情報プロパティを設定する。</li>
+</ol>
+<hr>
+<h2 id="getapplytype-%E7%94%B3%E8%AB%8B%E5%8C%BA%E5%88%86%E3%83%97%E3%83%AD%E3%83%91%E3%83%86%E3%82%A3%E3%82%92%E8%BF%94%E3%81%99">getApplyType() 申請区分プロパティを返す</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="getchangetype">getChangeType()</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="setapplylistproperty-%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BA%E4%B8%80%E8%A6%A7%E3%83%97%E3%83%AD%E3%83%91%E3%83%86%E3%82%A3%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B">_setApplyListProperty() 各種申出一覧プロパティを設定する</h2>
+<ul>
+<li>Paramegers:
+<ul>
+<li>null|int $applyId ★申出ID</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>各種申出一覧の行クラスを取得する。
+★申出IDの指定がなければ新規、指定があれば変更。
+<ol>
+<li>新規
+<code>バッチ未使用</code></li>
+<li>変更
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>APPLY_LIST</td>
+<td>*</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>申出ID = ★申出ID</li>
+<li>申請区分 = 申請区分プロパティ</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>各種申出一覧プロパティに行クラスを設定する。</li>
+</ol>
+<hr>
+<h2 id="setapplyproperty-%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BA%E3%83%97%E3%83%AD%E3%83%91%E3%83%86%E3%82%A3%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B">_setApplyProperty() 各種申出プロパティを設定する</h2>
+<ol>
+<li>申出クラスのインスタンスを取得<pre class="hljs"><code><div><span class="hljs-keyword">$this</span>-&gt;_daoApply-&gt;getTable(<span class="hljs-string">'Table_'</span> . <span class="hljs-keyword">$this</span>-&gt;申出Daoクラス-&gt;getTableName());
+</div></code></pre>
+</li>
+<li>各種申出の行クラスを取得する。
+<ol>
+<li>新規
+<code>バッチ未使用</code></li>
+<li>変更
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>申出クラス</td>
+<td>*</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>申出ID = 各種申出一覧プロパティ.申出ID</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+<hr>
+<h2 id="createrowapplylist-%E6%96%B0%E8%A6%8F%E5%8F%97%E4%BB%98%E7%94%A8%E3%81%AE%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BA%E4%B8%80%E8%A6%A7%E3%81%AE%E8%A1%8C%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%82%92%E8%BF%94%E3%81%99">_createRowApplyList() 新規受付用の各種申出一覧の行オブジェクトを返す</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="createrowapply-%E6%96%B0%E8%A6%8F%E5%8F%97%E4%BB%98%E7%94%A8%E3%81%AE%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BA%E3%81%AE%E8%A1%8C%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%82%92%E8%BF%94%E3%81%99">_createRowApply() 新規受付用の各種申出の行オブジェクトを返す</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="getmemberarray-%E4%BC%9A%E5%93%A1%E6%83%85%E5%A0%B1%E3%82%92%E9%85%8D%E5%88%97%E3%81%A7%E8%BF%94%E3%81%99">getMemberArray() 会員情報を配列で返す</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="getapplylistarray-%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BA%E4%B8%80%E8%A6%A7applylist%E3%81%AEdb%E5%80%A4%E3%81%AB%E5%85%A5%E5%8A%9B%E5%80%A4%E3%82%92%E3%83%9E%E3%83%BC%E3%82%B8%E3%81%97%E3%81%9F%E9%85%8D%E5%88%97%E3%82%92%E8%BF%94%E3%81%99">getApplyListArray() 各種申出一覧(APPLY_LIST)のDB値に入力値をマージした配列を返す</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="getprimaryapplylistarray-%E4%B8%BB%E3%81%AE%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BA%E4%B8%80%E8%A6%A7%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E9%85%8D%E5%88%97%E3%81%A7%E8%BF%94%E3%81%99">getPrimaryApplyListArray() 主の各種申出一覧データを配列で返す</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="getapplyarray-%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BAapplyxxxx%E3%81%AE%E9%85%8D%E5%88%97%E3%82%92%E8%BF%94%E3%81%99">getApplyArray() 各種申出(APPLY_xxxx)の配列を返す</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="setapplylistfromarray-%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BA%E4%B8%80%E8%A6%A7applylist%E3%83%97%E3%83%AD%E3%83%91%E3%83%86%E3%82%A3%E3%81%AB%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E5%85%A5%E5%8A%9B%E5%80%A4%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B">setApplyListFromArray() 各種申出一覧(APPLY_LIST)プロパティにユーザー入力値を設定する</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="setapplyfromarray-%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BAapplyxxxx%E3%83%97%E3%83%AD%E3%83%91%E3%83%86%E3%82%A3%E3%81%AB%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E5%85%A5%E5%8A%9B%E5%80%A4%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B">setApplyFromArray() 各種申出(APPLY_XXXX)プロパティにユーザー入力値を設定する</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="savetemp-%E4%B8%80%E6%99%82%E4%BF%9D%E5%AD%98">saveTemp() 一時保存</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="save-%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BA%E4%B8%80%E8%A6%A7%E3%81%A8%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BA%E3%81%AE%E7%99%BB%E9%8C%B2%E3%83%BB%E6%9B%B4%E6%96%B0">save() 各種申出一覧と各種申出の登録・更新</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="save-%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BA%E4%B8%80%E8%A6%A7%E3%81%A8%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BA%E3%81%AE%E7%99%BB%E9%8C%B2%E3%83%BB%E6%9B%B4%E6%96%B0">_save() 各種申出一覧と各種申出の登録・更新</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="beforeinsert-%E6%8C%BF%E5%85%A5%E5%89%8D%E5%87%A6%E7%90%86">_beforeInsert() 挿入前処理</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="reserve-%E4%BA%88%E7%B4%84---%E4%BA%88%E7%B4%84">reserve() 予約 - 予約</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="printapply-%E5%8F%97%E4%BB%98---%E7%94%B3%E8%BE%BC%E6%9B%B8%E5%8D%B0%E5%88%B7">printApply() 受付 - 申込書印刷</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="stop-%E4%B8%AD%E6%AD%A2">stop() 中止</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="a-id%22updateapplystatus%22updateapplystatusa-%E7%8A%B6%E6%85%8Bapplylistapplystatus%E6%9B%B4%E6%96%B0"><a id="updateApplyStatus">updateApplyStatus()</a> 状態(APPLY_LIST.APPLY_STATUS)更新</h2>
+<ul>
+<li>Parameters:
+<ul>
+<li>int $applyStatus ★ステータス</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>各種申出一覧プロパティの状態に★ステータスを設定し保存する。</li>
+</ol>
+<hr>
+<h2 id="delete-%E5%89%8A%E9%99%A4">delete() 削除</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="deletelogical-%E7%94%B3%E5%87%BA%E3%82%92%E8%AB%96%E7%90%86%E5%89%8A%E9%99%A4%E3%81%99%E3%82%8B">_deleteLogical() 申出を論理削除する</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="deletephysical-%E7%94%B3%E5%87%BA%E3%82%92%E7%89%A9%E7%90%86%E5%89%8A%E9%99%A4%E3%81%99%E3%82%8B">_deletePhysical() 申出を物理削除する</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="release-%E4%BA%88%E7%B4%84---%E4%BA%88%E7%B4%84%E8%A7%A3%E9%99%A4">release() 予約 - 予約解除</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="getreleasedstatus-%E4%BA%88%E7%B4%84%E8%A7%A3%E9%99%A4%E6%99%82%E3%81%AE%E7%8A%B6%E6%85%8Bapplylistapplystatus%E3%82%92%E8%BF%94%E3%81%99">_getReleasedStatus() 予約解除時の状態(APPLY_LIST.APPLY_STATUS)を返す</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="insertapplylist-%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BA%E4%B8%80%E8%A6%A7%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B">_insertApplyList() 各種申出一覧を登録する</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="updateapplylist-%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BA%E4%B8%80%E8%A6%A7%E3%82%92%E6%9B%B4%E6%96%B0%E3%81%99%E3%82%8B">_updateApplyList() 各種申出一覧を更新する</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="insertapply-%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BA%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B">_insertApply() 各種申出を登録する</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="updateapply-%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BA%E3%82%92%E6%9B%B4%E6%96%B0%E3%81%99%E3%82%8B">_updateApply() 各種申出を更新する</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="applyexists-%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BA%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E5%AD%98%E5%9C%A8%E7%A2%BA%E8%AA%8D">_applyExists() 各種申出データの存在確認</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="premakesavedataapplylist-%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BA%E4%B8%80%E8%A6%A7applylist%E3%81%AEdb%E4%BF%9D%E5%AD%98%E5%80%A4%E3%82%92%E7%94%9F%E6%88%90%E3%81%97%E3%81%A6%E8%BF%94%E3%81%99">_preMakeSaveDataApplyList() 各種申出一覧(APPLY_LIST)のDB保存値を生成して返す</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="premakesavedataapply-%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BAapplyxxxx%E3%81%AEdb%E4%BF%9D%E5%AD%98%E5%80%A4%E3%82%92%E7%94%9F%E6%88%90%E3%81%97%E3%81%A6%E8%BF%94%E3%81%99">_preMakeSaveDataApply() 各種申出(APPLY_XXXX)のDB保存値を生成して返す</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="immediatereflection-%E4%BA%88%E7%B4%84---%E5%8D%B3%E6%99%82%E9%81%A9%E7%94%A8">immediateReflection() 予約 - 即時適用</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="possibleaction-%E7%8A%B6%E6%85%8B%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF">_possibleAction() 状態チェック</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="null2empty-%E5%A4%89%E6%95%B0%E3%81%AE%E5%80%A4%E3%82%92null%E3%81%8B%E3%82%89%E7%A9%BA%E6%96%87%E5%AD%97%E3%81%AB%E5%A4%89%E6%8F%9B%E3%81%99%E3%82%8B">_null2Empty() 変数の値をnullから空文字に変換する</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="empty2null-%E5%A4%89%E6%95%B0%E3%81%AE%E5%80%A4%E3%82%92null%E3%81%8B%E3%82%89%E7%A9%BA%E6%96%87%E5%AD%97%E3%81%AB%E5%A4%89%E6%8F%9B%E3%81%99%E3%82%8B">_empty2Null() 変数の値をnullから空文字に変換する</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="recordchangehistorytitle-%E5%A4%89%E6%9B%B4%E5%B1%A5%E6%AD%B4%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E8%A1%8C%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B">_recordChangeHistoryTitle() 変更履歴(タイトル行)を登録する</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="resultofmobileorinsurance-%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%83%BB%E4%BF%9D%E9%99%BA%E3%81%82%E3%82%8A">_resultOfMobileOrInsurance() モバイル・保険あり</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="getbuttons">getButtons()</h2>
+<p><code>バッチ未使用</code></p>
+<hr>
+<h2 id="abstract-protected-function-prereflect-%E4%BB%AE%E5%8F%8D%E6%98%A0%E5%87%A6%E7%90%86">abstract protected function _preReflect() (仮)反映処理</h2>
+<p>拡張クラスにメソッドの定義を強制</p>
+<hr>
+<h2 id="a-id%22reflect%22abstract-protected-function-reflecta-%E5%8F%8D%E6%98%A0%E5%87%A6%E7%90%86"><a id="_reflect">abstract protected function _reflect()</a> 反映処理</h2>
+<p>拡張クラスにメソッドの定義を強制</p>
+<hr>
+<h2 id="prereflect-%E4%BB%AE%E9%81%A9%E7%94%A8%E5%87%A6%E7%90%86">preReflect() (仮)適用処理</h2>
+<ol>
+<li>テーブルの向き先を変更
+<ul>
+<li>オートシップ(AUTOSHIP) ⇒ オートシップワーク(TEMP_MONTHLY_UPDATE_AUTOSHIP)</li>
+<li>会員情報(MEMBER) =&gt; 会員情報ワーク(TEMP_MONTHLY_UPDATE_MEMBER)</li>
+</ul>
+</li>
+<li>会員情報プロパティの再設定
+会員情報ワークから取得した行クラスをプロパティに設定する。
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TEMP_MONTHLY_UPDATE_MEMBER</td>
+<td>*</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>会員番号 = 会員番号プロパティ</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>各種申出の仮適用処理を実行<pre class="hljs"><code><div>各種申出クラス-&gt;_preReflect();
+</div></code></pre>
+</li>
+<li>状態の更新
+状態を「請求中」に<a href="#updateApplyStatus">更新</a><pre class="hljs"><code><div><span class="hljs-keyword">$this</span>-&gt;updateApplyStatus(<span class="hljs-number">6</span>:請求中);
+</div></code></pre>
+</li>
+</ol>
+<hr>
+<h2 id="reflect-%E9%81%A9%E7%94%A8%E5%87%A6%E7%90%86">reflect() 適用処理</h2>
+<ol>
+<li>オートシップの更新先を AUTOSHIP に設定</li>
+<li>各申出の反映処理を実行<pre class="hljs"><code><div><span class="hljs-keyword">$this</span>-&gt;_reflect();
+</div></code></pre>
+</li>
+<li>状態の更新
+状態を「反映済」に<a href="#updateApplyStatus">更新</a><pre class="hljs"><code><div><span class="hljs-keyword">$this</span>-&gt;updateApplyStatus(<span class="hljs-number">4</span>:反映済);
+</div></code></pre>
+</li>
+<li>備考メッセージの登録
+各種申出一覧の備考に反映した旨のメッセージを1行目に追加する。<pre class="hljs"><code><div>YYYY/MM/DD HH:MM:SS 各種申出適用処理により{申請区分名}を行いました。(改行)
+登録済み備考・・・
+</div></code></pre>
+</li>
+</ol>
+<hr>
+<h2 id="clearcard-%E3%82%AF%E3%83%AC%E3%82%B8%E3%83%83%E3%83%88%E3%82%AB%E3%83%BC%E3%83%89%E6%83%85%E5%A0%B1%E3%82%92%E5%89%8A%E9%99%A4%E3%81%99%E3%82%8B">_clearCard() クレジットカード情報を削除する</h2>
+<ol>
+<li>クレジットカード情報を物理削除する。
+<ul>
+<li>削除テーブル: クレジットカード情報(CARD)</li>
+<li>削除条件
+<ul>
+<li>会員番号 = 会員番号プロパティ</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="immediatereflect-%E5%8D%B3%E6%99%82%E9%81%A9%E7%94%A8%E5%87%A6%E7%90%86">_immediateReflect() 即時適用処理</h2>
+<ol>
+<li>オートシップの更新先を AUTOSHIP に設定</li>
+<li>即時適用フラグを立てて<a href="_reflect">各申出の反映処理</a>を実行</li>
+<li>状態の更新
+状態を「即時適用」に<a href="#updateApplyStatus">更新</a><pre class="hljs"><code><div><span class="hljs-keyword">$this</span>-&gt;updateApplyStatus(<span class="hljs-number">7</span>:即時適用);
+</div></code></pre>
+</li>
+<li>備考メッセージの登録
+各種申出一覧の備考に反映した旨のメッセージを1行目に追加する。<pre class="hljs"><code><div>YYYY/MM/DD HH:MM:SS 即時適用により{申請区分名}を行いました。(改行)
+登録済み備考・・・
+</div></code></pre>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22autocancellationubussinesssupport%22autocancellationubussinesssupporta-%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%81%AE%E8%87%AA%E5%8B%95%E8%A7%A3%E7%B4%84%E5%87%A6%E7%90%86"><a id="_autoCancellationuBussinessSupport">_autoCancellationuBussinessSupport()</a> ビジネスサポートの自動解約処理</h2>
+<p>種別変更「P→K」はモバイル、それ以外はモバイルと保険を解約する
+オートシップの状態区分を「2：ASしない」に更新するオートシップの状態区分を「2：ASしない」に更新する</p>
+<ul>
+<li>対象の抽出
+<ul>
+<li>ER図</li>
+</ul>
+<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    AUTOSHIP o|--|o ITEM : ""
+    AUTOSHIP {
+        verchar AUTOSHIP_ID PK
+        verchar ITEM_ID
+    }
+    ITEM {
+        verchar ITEM_ID PK
+    }
+</div></code></pre>
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th></th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>AUTOSHIP</td>
+<td>AUTOSHIP_ID</td>
+<td>★オートシップID</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>会員番号 = ★会員情報プロパティ.会員番号</li>
+<li>停止区分 = 0:停止しない</li>
+<li>状態区分 = 1:ASする</li>
+<li>品目区分 =「スマホ」または「タブレット」</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>更新処理
+抽出した対象をループ処理する。
+<ul>
+<li>更新テーブル: オートシップ (AUTOSHIP)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>AUTOSHIP_STATUS</td>
+<td>2:ASしない</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>オートシップID = ★オートシップID</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="reflecterror-%E9%81%A9%E7%94%A8%E3%82%A8%E3%83%A9%E3%83%BC%E3%81%AE%E6%9B%B4%E6%96%B0">reflectError() 適用エラーの更新</h2>
+<h2 id="a-id%22updatecertificate%22updatecertificatea-%E6%9C%AC%E4%BA%BA%E7%A2%BA%E8%AA%8D%E6%9B%B8%E9%A1%9E%E3%82%92%E6%9B%B4%E6%96%B0%E3%81%99%E3%82%8B"><a id="updateCertificate">updateCertificate()</a> 本人確認書類を更新する</h2>
+<ul>
+<li>処理対象
+<table>
+<thead>
+<tr>
+<th>申請区分</th>
+<th>変更内容</th>
+<th style="text-align:center">対象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>種別変更</td>
+<td>1.P→K</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>種別変更</td>
+<td>2.K→P</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>種別変更</td>
+<td>3.KS→P</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>種別変更</td>
+<td>4.KS→K</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>種別変更</td>
+<td>5.KS→PS</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>種別変更</td>
+<td>6.PS→P</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>種別変更</td>
+<td>7.PS→K</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>種別変更</td>
+<td>8.PS→KS</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>登録者変更</td>
+<td>1.個人→個人</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>登録者変更</td>
+<td>2.個人→法人</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>登録者変更</td>
+<td>3.個人→個人事業主（代表者変更なし）</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>登録者変更</td>
+<td>4.個人→個人事業主（代表者変更あり）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>登録者変更</td>
+<td>5.個人事業主→個人（代表者登録）</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>登録者変更</td>
+<td>6.個人事業主→個人（別人登録）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>登録者変更</td>
+<td>7.個人事業主→個人事業主（屋号変更）</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>登録者変更</td>
+<td>8.個人事業主→個人事業主（代表者変更）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>登録者変更</td>
+<td>9.個人事業主→法人</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>登録者変更</td>
+<td>10.法人→個人</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>登録者変更</td>
+<td>11.法人→個人事業主</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>登録者変更</td>
+<td>12.法人→法人（社名変更）</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>登録者変更</td>
+<td>13.法人→法人（代表者変更）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>登録者変更</td>
+<td>14.サービス受領者変更</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>登録者変更</td>
+<td>15.サービス受領者続柄変更</td>
+<td style="text-align:center">×</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+<ol>
+<li>処理対象の確認
+処理対象の申請区分、変更内容でない場合は処理を終了する。</li>
+<li>本人確認書類データを抽出
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CERTIFICATE</td>
+<td>*</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>会員番号 = 会員情報プロパティ.会員番号</li>
+<li>DELETE_FLG = 0</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>本人確認書類データが存在しない場合はレコードを作成
+<ul>
+<li>挿入テーブル: CERTIFICATE</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th style="text-align:center">No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td>MEMBER_ID</td>
+<td>会員情報プロパティ.会員番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>更新
+<ul>
+<li>更新テーブル: CERTIFICATE</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th style="text-align:center">No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td>CERTIFICATE_STATUS</td>
+<td>2:正常</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td>DEFICIENT_REASON</td>
+<td>1:なし</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td>CERTIFICATE_TYPE</td>
+<td>ID_VERIFY_DOC_TYPE</td>
+<td>※APPLY_ACCOUNT_CHANGE or APPLY_REGIST</td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td>EDIT_DATE</td>
+<td>CONFIRM_DATE</td>
+<td>※APPLY_ACCOUNT_CHANGE or APPLY_REGIST</td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td>EDIT_STAFF_ID</td>
+<td>CONFIRM_STAFF_ID</td>
+<td>※APPLY_ACCOUNT_CHANGE or APPLY_REGIST</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+</ol>
+
+</body>
+</html>

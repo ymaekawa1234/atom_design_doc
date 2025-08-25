@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>02_10_共通処理.html</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="%E5%85%B1%E9%80%9A%E5%87%A6%E7%90%86">共通処理</h1>
+<hr>
+<h2 id="a-id%22%22pb%E8%B3%87%E6%A0%BC%E5%88%A4%E5%AE%9Aa"><a id="">PB資格判定</a></h2>
+<hr>
+<h3 id="atomvalidatecommissioncommissionpayable">ATOM_Validate_Commission_CommissionPayable</h3>
+<hr>
+<ul>
+<li><a id="__construct">__construct()</a>
+コンストラクタ
+<ol>
+<li>コミッション計算月管理の抽出
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>ID</td>
+<td>★管理ID</td>
+<td>未使用</td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>ACTUAL_START_DATE</td>
+<td>★実績開始日</td>
+<td>未使用</td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>ACTUAL_END_DATE</td>
+<td>★実績終了日</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>ACTUAL_START_MONTH</td>
+<td>★実績開始</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>ACTUAL_END_MONTH</td>
+<td>★実績終了</td>
+<td>未使用</td>
+</tr>
+<tr>
+<td>6</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>COMMISSION_PAYMENT_DATE</td>
+<td>★コミッション支払日</td>
+<td>未使用</td>
+</tr>
+<tr>
+<td>7</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>COMMISSION_STATUS</td>
+<td>★ステータス</td>
+<td>未使用</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>管理ID = 1:今月</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>抽出したデータを計算月管理プロパティに設定する。</li>
+</ol>
+</li>
+</ul>
+<hr>
+<ul>
+<li>
+<p><a id="isValid">isValid()</a>
+会員情報プロパティの設定。</p>
+<ul>
+<li>Parameters
+<ul>
+<li>string $value ★会員番号</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>エラーメッセージプロパティを初期化</li>
+<li>コミッション会員情報データの取得
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_MEMBER ||--|| primary : ""
+    COMMISSION_BATCH_MEMBER {
+        varchar MEMBER_ID PK
+    }
+    primary["COMMISSION_BATCH_MEMBER(主)"] {
+        varchar MEMBER_ID PK
+        varchar PRIMARY_MEMBER_ID FK
+    }
+</div></code></pre>
+</li>
+<li>抽出データ
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MEMBER_TYPE</td>
+<td>★会員種別</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>START_DATE</td>
+<td>★責任開始日</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>PB_FLG</td>
+<td>★PB資格</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>PB_SEND_DATE</td>
+<td>★PB認定日</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>COMMISSION_BATCH_MEMBER(主)</td>
+<td>PB_FLG</td>
+<td>★PB資格(主)</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>COMMISSION_BATCH_MEMBER(主)</td>
+<td>PB_SEND_DATE</td>
+<td>★PB認定日(主)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>会員番号 = ★会員番号</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>会員情報プロパティ
+会員情報プロパティにコミッション会員情報データを保存する。</li>
+<li>プロパティチェック
+会員情報プロパティが空であればエラーメッセージ「会員が取得できません。」を設定して False を返す。</li>
+<li>返却
+True を返す。</li>
+</ol>
+</li>
+</ul>
+<hr>
+<ul>
+<li>
+<p><a id="_hasPbFlg">_hasPbFlg()</a>
+PB資格の確認
+PB資格の有無によらず支払うコミッションがあるためメソッド化(e.g. Round)
+※猶予期間の確認も行う</p>
+<ol>
+<li>
+<p>データ抽出</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_MEMBER ||--|| primary : ""
+    COMMISSION_BATCH_MEMBER {
+        varchar MEMBER_ID PK
+    }
+    primary["COMMISSION_BATCH_MEMBER(主)"] {
+        varchar MEMBER_ID PK
+        varchar PRIMARY_MEMBER_ID FK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MEMBER_TYPE</td>
+<td>☆会員種別</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>PB_FLG</td>
+<td>☆PB資格</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>PB_SEND_DATE</td>
+<td>☆PB認定日</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>COMMISSION_BATCH_MEMBER(主)</td>
+<td>PB_FLG</td>
+<td>☆PB資格(主)</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>COMMISSION_BATCH_MEMBER(主)</td>
+<td>PB_SEND_DATE</td>
+<td>☆PB認定日(主)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>会員番号 = ★会員番号</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>PB資格とPB認定日の決定
+◎PB資格 = ☆PB資格
+◎PB認定日 = ☆PB認定日</p>
+<p>※会員種別がPS会員の場合は主契約者のPB資格・PB認定日を使用する。
+条件: <code>☆会員種別 = 3:PS会員</code>
+◎PB資格 = ☆PB資格(主)
+◎PB認定日 = ☆PB認定日(主)</p>
+</li>
+<li>
+<p>判定処理
+PB資格があってPB認定日が実績終了日（実質）以前なら True を返す。
+<code>◎PB資格 = 1:あり &amp; ◎PB認定日 ≦ 実績終了年月日(1:今月)</code></p>
+</li>
+<li>
+<p>猶予対象か
+<a href="#_isGrace">猶予対象</a> の結果を返す。</p>
+</li>
+</ol>
+</li>
+</ul>
+<hr>
+<ul>
+<li>
+<p><a id="_isGrace">_isGrace()</a>
+猶予対象か返す。
+<strong>※2025年現在、猶予期間を経過しているため常に False を返します。</strong>
+2020.06.13 既存会員の猶予期間を1ヶ月延長(20200501-&gt;20200601)</p>
+<ol>
+<li>猶予期間(～2020/05)を過ぎたら False を返す
+<code>実績開始年月(1:今月) &gt; 20200601</code></li>
+<li>責任開始日が2020/04/01以降は False を返す
+<code>責任開始日 ≧ 2020/04/01</code></li>
+<li>猶予を除外する各種申出を行っていればNG (登録者変更)
+<a href="#_hasExcludeGraceApply">猶予除外申出</a>が True(申出あり)なら False を返す。</li>
+<li>猶予を除外する各種申出を行っていればNG (種別変更)
+<a href="#_hasExcludeGraceApply">猶予除外申出</a>が True(申出あり)なら False を返す。</li>
+<li>返却
+True を返す。</li>
+</ol>
+</li>
+</ul>
+<hr>
+<ul>
+<li>
+<p><a id="_hasExcludeGraceApply">_hasExcludeGraceApply()</a>
+猶予を除外する各種申出を行っているかを返す。
+P会員へ種別変更・契約者が変更となる登録者変更をしているか</p>
+<p>適用月2020年4月～対象となる申出が適用済または即時適用であれば猶予から除外する。
+ただし計算処理の月初の申出は除外する。</p>
+<ul>
+<li>Paramegers
+<ul>
+<li>integer $applyType ★申出区分</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>
+<p>対象の変更内容</p>
+<ul>
+<li>申出区分: 登録者変更
+<table>
+<thead>
+<tr>
+<th>変更内容</th>
+<th style="text-align:center">対象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1:個人→個人</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>2:個人→法人</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>3:個人→個人事業主（代表者変更なし）</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td>4:個人→個人事業主（代表者変更あり）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>5:個人事業主→個人（代表者登録）</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td>6:個人事業主→個人（別人登録）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>7:個人事業主→個人事業主（屋号変更）</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td>8:個人事業主→個人事業主（代表者変更）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>9:個人事業主→法人</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>10:法人→個人</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>11:法人→個人事業主</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>12:法人→法人（社名変更）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>13:法人→法人（代表者変更）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>14:サービス受領者変更</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td>15:サービス受領者続柄変更</td>
+<td style="text-align:center"></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>申出区分: 種別変更
+<table>
+<thead>
+<tr>
+<th>変更内容</th>
+<th style="text-align:center">対象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1:P→K</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td>2:K→P</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>3:KS→P</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>4:KS→K</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td>5:KS→PS</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td>6:PS→P</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>7:PS→K</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td>8:PS→KS</td>
+<td style="text-align:center"></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p>申出データの抽出</p>
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>APPLY_LIST</td>
+<td>APPLY_ID</td>
+<td>申出ID</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>会員番号
+<code>会員番号 = 会員情報プロパティ.会員番号</code></li>
+<li>適用月
+<code>適用月 ≧ 2020-04-01</code></li>
+<li>適用月
+今月月初の申出を除外する
+<code>適用月 &lt;&gt; 今月1日</code></li>
+<li>申請区分
+<code>申請区分 = ★申出区分</code></li>
+<li>状態
+<code>状態 = 4:適用済 or 7:即時適用</code></li>
+<li>変更内容
+<code>変更内容 = 対象の変更内容</code></li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>判定
+申出データが取得できれば True を、取得できなければ False を返す。</p>
+</li>
+</ol>
+</li>
+</ul>
+<hr>
+<ul>
+<li><a id="_file_put_contents">_file_put_contents()</a>
+ログを出力する</li>
+</ul>
+<hr>
+<h3 id="a-id%22atomvalidatecommissioncommissionpayableassistant%22atomvalidatecommissioncommissionpayableassistanta"><a id="ATOM_Validate_Commission_CommissionPayableAssistant">ATOM_Validate_Commission_CommissionPayableAssistant</a></h3>
+<p>紹介者としてアシスタントコミッションの支払が可能か確認する。</p>
+<ul>
+<li><a id="assistantIsValid">isValid()</a>
+<ol>
+<li><a href="#isValid">PB資格</a> = False なら False を返す。</li>
+<li><a href="#_hasPbFlg">PB資格の確認 &amp; 猶予確認</a> = False ならエラーメッセージ「PB資格がありません。」を設定し False を返す。</li>
+<li>True を返す</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h3 id="a-id%22atomvalidatecommissioncommissionpayabledirect%22atomvalidatecommissioncommissionpayabledirecta"><a id="ATOM_Validate_Commission_CommissionPayableDirect">ATOM_Validate_Commission_CommissionPayableDirect</a></h3>
+<p>紹介者としてダイレクトコミッションの支払が可能か確認する。</p>
+<hr>
+<ul>
+<li><a id="">setRecruitedMemberId()</a>
+紹介された会員番号を被紹介会員番号プロパティに設定する。</li>
+</ul>
+<hr>
+<ul>
+<li>
+<p><a id="directIsValid">isValid()</a></p>
+<ul>
+<li>Parameters
+<ul>
+<li>string $recruiterId   ★紹介者ID</li>
+<li>string $memberId      ★被紹介会員番号</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>
+<p><a href="#isValid">PB資格</a> = False なら False を返す。</p>
+</li>
+<li>
+<p>紹介者データの抽出</p>
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_MEMBER ||--|| primary : ""
+    COMMISSION_BATCH_MEMBER {
+        varchar MEMBER_ID PK
+    }
+    primary["COMMISSION_BATCH_MEMBER(主)"] {
+        varchar MEMBER_ID PK
+        varchar PRIMARY_MEMBER_ID FK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MEMBER_TYPE</td>
+<td>☆会員種別</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>会員番号 = ★紹介者ID</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>紹介者がK会員なら対象外
+<code>☆会員種別 = 2:K会員</code> ならエラーメッセージ「K会員のため対象外です。」を設定し False を返す。</p>
+</li>
+<li>
+<p>紹介者がKS会員なら対象外
+<code>☆会員種別 = 4:KS会員</code> ならエラーメッセージ「KS会員のため対象外です。」を設定し False を返す。</p>
+</li>
+<li>
+<p>PB資格の確認（猶予も考慮）
+<a href="#_hasPbFlg">PB資格の確認 &amp; 猶予確認</a> =  True なら True を返す。</p>
+</li>
+<li>
+<p>猶予除外チェック
+2020/05/20 以前に直紹介した会員のコミッションは受領可能、ただし古い紹介でも申出があったら発生しない</p>
+<ol>
+<li>登録者変更による猶予除外チェック
+<a href="#_hasExcludeGraceApply">猶予除外申請</a>が True(申請あり) ならエラーメッセージ「登録者変更・」を設定し False を返す。</li>
+<li>種別変更による猶予除外チェック
+<a href="#_hasExcludeGraceApply">猶予除外申請</a>が True(申請あり) ならエラーメッセージ「種別変更・」を設定し False を返す。</li>
+<li>被紹介会員番号チェック
+<ol>
+<li>データ抽出
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>START_DATE</td>
+<td>★責任開始日</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>会員番号 = ★被紹介会員番号</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>判定
+<code>★責任開始日 ≦ 2020/06/01</code> なら True を返す。</li>
+</ol>
+</li>
+<li>最終処理
+エラーメッセージ「PB資格がありません。」を設定し False を返す。</li>
+</ol>
+</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h3 id="a-id%22atomvalidatecommissioncommissionpayableexpand%22atomvalidatecommissioncommissionpayableexpanda"><a id="ATOM_Validate_Commission_CommissionPayableExpand">ATOM_Validate_Commission_CommissionPayableExpand</a></h3>
+<p>紹介者としてイクスパンドコミッションの支払が可能か確認する。</p>
+<ul>
+<li><a id="expandIsValid">isValid()</a>
+<ol>
+<li><a href="#isValid">PB資格</a> = False なら False を返す。</li>
+<li><a href="#_hasPbFlg">PB資格の確認 &amp; 猶予確認</a> = False ならエラーメッセージ「PB資格がありません。」を設定し False を返す。</li>
+<li>True を返す</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h3 id="a-id%22atomvalidatecommissioncommissionpayableexplanator%22atomvalidatecommissioncommissionpayableexplanatora"><a id="ATOM_Validate_Commission_CommissionPayableExplanator">ATOM_Validate_Commission_CommissionPayableExplanator</a></h3>
+<p>紹介者としてエクスプラネータコミッションの支払が可能か確認する。</p>
+<ul>
+<li><a id="explanatorIsValid">isValid()</a>
+<ol>
+<li><a href="#isValid">PB資格</a> = False なら False を返す。</li>
+<li><a href="#_hasPbFlg">PB資格の確認 &amp; 猶予確認</a> = False ならエラーメッセージ「PB資格がありません。」を設定し False を返す。</li>
+<li>True を返す</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h3 id="a-id%22atomvalidatecommissioncommissionpayableround%22atomvalidatecommissioncommissionpayablerounda"><a id="ATOM_Validate_Commission_CommissionPayableRound">ATOM_Validate_Commission_CommissionPayableRound</a></h3>
+<p>ラウンドコミッションの支払が可能か確認する。</p>
+<ul>
+<li><a id="roundIsValid">isValid()</a>
+<ol>
+<li><a href="#isValid">PB資格</a> = False なら False を返す。</li>
+<li><a href="#_hasPbFlg">PB資格の確認 &amp; 猶予確認</a> = False ならエラーメッセージ「PB資格がありません。」を設定し False を返す。</li>
+<li>True を返す</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h3 id="a-id%22atomvalidatecommissioncommissionpayablewinners%22atomvalidatecommissioncommissionpayablewinnersa"><a id="ATOM_Validate_Commission_CommissionPayableWinners">ATOM_Validate_Commission_CommissionPayableWinners</a></h3>
+<p>紹介者としてウィナーズコミッションの支払が可能か確認する。</p>
+<ul>
+<li><a id="winnersIsValid">isValid()</a>
+<ol>
+<li><a href="#isValid">PB資格</a> = False なら False を返す。</li>
+<li><a href="#_hasPbFlg">PB資格の確認 &amp; 猶予確認</a> = False ならエラーメッセージ「PB資格がありません。」を設定し False を返す。</li>
+<li>True を返す</li>
+</ol>
+</li>
+</ul>
+
+</body>
+</html>

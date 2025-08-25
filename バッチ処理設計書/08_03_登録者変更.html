@@ -1,0 +1,2561 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>08_03_登録者変更.html</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="%E7%99%BB%E9%8C%B2%E8%80%85%E5%A4%89%E6%9B%B4">登録者変更</h1>
+<ol>
+<li>
+<p><a id="_preReflect">_preReflect() (仮)反映処理</a>
+バッチ「次月請求伝票作成処理」の処理</p>
+<ol>
+<li>会員情報テーブルの更新</li>
+<li>まごころ募金の停止</li>
+<li>オートシップ更新</li>
+</ol>
+</li>
+<li>
+<p><a id="_reflect">_reflect() 反映処理</a>
+バッチ「各種申出適用処理」の処理</p>
+<ol>
+<li>会員情報テーブルの更新</li>
+<li>まごころ募金の停止</li>
+<li>伝票作成
+<ol>
+<li>オートシップからの入金充当
+<ol>
+<li>入金充当</li>
+<li>伝票登録</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>コンプライアンス研修対応</li>
+<li>口座不備（受付済・送付済）の中止</li>
+<li>本人確認書類</li>
+</ol>
+</li>
+<li>
+<p>_reflectMember() 会員情報テーブルの更新</p>
+<ol>
+<li>
+<p>登録区分を決定
+変更内容(APPLY_LIST.CHANGE_TYPE)により★登録区分を決定する。</p>
+<table>
+<thead>
+<tr>
+<th>変更内容</th>
+<th>★登録区分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1:個人→個人</td>
+<td>1:個人</td>
+</tr>
+<tr>
+<td>2.個人→法人</td>
+<td>2:法人</td>
+</tr>
+<tr>
+<td>3.個人→個人事業主（代表者変更なし）</td>
+<td>3:個人事業主</td>
+</tr>
+<tr>
+<td>4.個人→個人事業主（代表者変更あり）</td>
+<td>3:個人事業主</td>
+</tr>
+<tr>
+<td>5.個人事業主→個人（代表者登録）</td>
+<td>1:個人</td>
+</tr>
+<tr>
+<td>6.個人事業主→個人（別人登録）</td>
+<td>1:個人</td>
+</tr>
+<tr>
+<td>7.個人事業主→個人事業主（屋号変更）</td>
+<td>3:個人事業主</td>
+</tr>
+<tr>
+<td>8.個人事業主→個人事業主（代表者変更）</td>
+<td>3:個人事業主</td>
+</tr>
+<tr>
+<td>9.個人事業主→法人</td>
+<td>2:法人</td>
+</tr>
+<tr>
+<td>10.法人→個人</td>
+<td>2:法人</td>
+</tr>
+<tr>
+<td>11.法人→個人事業主</td>
+<td>3:個人事業主</td>
+</tr>
+<tr>
+<td>12.法人→法人（社名変更）</td>
+<td>2:法人</td>
+</tr>
+<tr>
+<td>13.法人→法人（代表者変更）</td>
+<td>2:法人</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>変更内容(APPLY_LIST.CHANGE_TYPE)により★登録データを生成する。</p>
+<ul>
+<li>1.個人→個人</li>
+<li>5.個人事業主→個人（代表者登録）</li>
+<li>6.個人事業主→個人（別人登録）</li>
+<li>10.法人→個人
+<table>
+<thead>
+<tr>
+<th>Column name</th>
+<th></th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>REGIST_TYPE</td>
+<td></td>
+<td>★登録区分</td>
+<td></td>
+</tr>
+<tr>
+<td>MEMBER_KANA</td>
+<td>フリガナ(氏名)</td>
+<td>APPLY_REGIST.MEMBER_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>MEMBER_NAME</td>
+<td>氏名</td>
+<td>APPLY_REGIST.MEMBER_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>ZIP_CODE</td>
+<td>郵便番号</td>
+<td>APPLY_REGIST.ZIP_CODE</td>
+<td></td>
+</tr>
+<tr>
+<td>PREF_CODE</td>
+<td>都道府県コード</td>
+<td>APPLY_REGIST.PREF_CODE</td>
+<td></td>
+</tr>
+<tr>
+<td>PREF_NAME</td>
+<td>都道府県</td>
+<td>APPLY_REGIST.PREF_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>PREF_KANA</td>
+<td>フリガナ(都道府県)</td>
+<td>APPLY_REGIST.PREF_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>CITY_NAME</td>
+<td>市区町村</td>
+<td>APPLY_REGIST.CITY_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>CITY_KANA</td>
+<td>フリガナ(市区町村名)</td>
+<td>APPLY_REGIST.CITY_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>ADDRESS_KANA</td>
+<td>フリガナ(住所)</td>
+<td>APPLY_REGIST.ADDRESS_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>ADDRESS_NAME</td>
+<td>住所</td>
+<td>APPLY_REGIST.ADDRESS_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>BUILD_NAME</td>
+<td>建物名</td>
+<td>APPLY_REGIST.BUILD_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>TEL1</td>
+<td>TEL</td>
+<td>APPLY_REGIST.TEL1</td>
+<td></td>
+</tr>
+<tr>
+<td>TEL2</td>
+<td>携帯電話</td>
+<td>APPLY_REGIST.TEL2</td>
+<td></td>
+</tr>
+<tr>
+<td>FAX</td>
+<td>FAX</td>
+<td>APPLY_REGIST.FAX</td>
+<td></td>
+</tr>
+<tr>
+<td>EMAIL_MOBILE</td>
+<td>メール</td>
+<td>APPLY_REGIST.EMAIL_MOBILE</td>
+<td></td>
+</tr>
+<tr>
+<td>SEX_TYPE</td>
+<td>性別</td>
+<td>APPLY_REGIST.SEX_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>BIRTHDAY</td>
+<td>生年月日</td>
+<td>APPLY_REGIST.BIRTHDAY</td>
+<td></td>
+</tr>
+<tr>
+<td>PAYEE_TYPE</td>
+<td>振込先区分</td>
+<td>APPLY_REGIST.PAYEE_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>DIRECT_DEBIT_TYPE</td>
+<td>支払日区分</td>
+<td>APPLY_REGIST.DIRECT_DEBIT_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>BANK_CODE</td>
+<td>銀行コード</td>
+<td>APPLY_REGIST.BANK_CODE</td>
+<td></td>
+</tr>
+<tr>
+<td>BANK_NAME</td>
+<td></td>
+<td>APPLY_REGIST.BANK_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>BANK_KANA</td>
+<td></td>
+<td>APPLY_REGIST.BANK_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>BRANCH_CODE</td>
+<td>支店コード</td>
+<td>APPLY_REGIST.BRANCH_CODE</td>
+<td></td>
+</tr>
+<tr>
+<td>BRANCH_NAME</td>
+<td></td>
+<td>APPLY_REGIST.BRANCH_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>BRANCH_KANA</td>
+<td></td>
+<td>APPLY_REGIST.BRANCH_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>ACCOUNT_TYPE</td>
+<td>口座区分</td>
+<td>APPLY_REGIST.ACCOUNT_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>ACCOUNT_NUMBER</td>
+<td>口座番号</td>
+<td>APPLY_REGIST.ACCOUNT_NUMBER</td>
+<td></td>
+</tr>
+<tr>
+<td>ACCOUNT_KANA</td>
+<td>口座名義</td>
+<td>APPLY_REGIST.ACCOUNT_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>ACCOUNT_STATUS</td>
+<td>口座状態</td>
+<td>0:正常</td>
+<td></td>
+</tr>
+<tr>
+<td>ACCOUNT_INADEQUATE_REASON</td>
+<td>口座不備理由</td>
+<td>0:なし</td>
+<td></td>
+</tr>
+<tr>
+<td>PAYMENT_TYPE</td>
+<td>支払区分</td>
+<td>APPLY_REGIST.PAYMENT_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>POSITION_KANA</td>
+<td>フリガナ(代表者名)</td>
+<td>NULL</td>
+<td></td>
+</tr>
+<tr>
+<td>POSITION_NAME</td>
+<td>代表者名</td>
+<td>NULL</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>2.個人→法人</li>
+<li>3.個人→個人事業主（代表者変更なし）</li>
+<li>4.個人→個人事業主（代表者変更あり）</li>
+<li>7.個人事業主→個人事業主（屋号変更）</li>
+<li>8.個人事業主→個人事業主（代表者変更）</li>
+<li>9.個人事業主→法人</li>
+<li>11.法人→個人事業主</li>
+<li>12.法人→法人（社名変更）</li>
+<li>13.法人→法人（代表者変更）
+<table>
+<thead>
+<tr>
+<th>Column name</th>
+<th></th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>REGIST_TYPE</td>
+<td></td>
+<td>★登録区分</td>
+<td></td>
+</tr>
+<tr>
+<td>MEMBER_KANA</td>
+<td>フリガナ(氏名)</td>
+<td>APPLY_REGIST.MEMBER_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>MEMBER_NAME</td>
+<td>氏名</td>
+<td>APPLY_REGIST.MEMBER_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>ZIP_CODE</td>
+<td>郵便番号</td>
+<td>APPLY_REGIST.ZIP_CODE</td>
+<td></td>
+</tr>
+<tr>
+<td>PREF_CODE</td>
+<td>都道府県コード</td>
+<td>APPLY_REGIST.PREF_CODE</td>
+<td></td>
+</tr>
+<tr>
+<td>PREF_NAME</td>
+<td>都道府県</td>
+<td>APPLY_REGIST.PREF_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>PREF_KANA</td>
+<td>フリガナ(都道府県)</td>
+<td>APPLY_REGIST.PREF_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>CITY_NAME</td>
+<td>市区町村</td>
+<td>APPLY_REGIST.CITY_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>CITY_KANA</td>
+<td>フリガナ(市区町村名)</td>
+<td>APPLY_REGIST.CITY_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>ADDRESS_KANA</td>
+<td>フリガナ(住所)</td>
+<td>APPLY_REGIST.ADDRESS_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>ADDRESS_NAME</td>
+<td>住所</td>
+<td>APPLY_REGIST.ADDRESS_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>BUILD_NAME</td>
+<td>建物名</td>
+<td>APPLY_REGIST.BUILD_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>TEL1</td>
+<td>TEL</td>
+<td>APPLY_REGIST.TEL1</td>
+<td></td>
+</tr>
+<tr>
+<td>TEL2</td>
+<td>携帯電話</td>
+<td>APPLY_REGIST.TEL2</td>
+<td></td>
+</tr>
+<tr>
+<td>FAX</td>
+<td>FAX</td>
+<td>APPLY_REGIST.FAX</td>
+<td></td>
+</tr>
+<tr>
+<td>EMAIL_MOBILE</td>
+<td>メール</td>
+<td>APPLY_REGIST.EMAIL_MOBILE</td>
+<td></td>
+</tr>
+<tr>
+<td>SEX_TYPE</td>
+<td>性別</td>
+<td>APPLY_REGIST.SEX_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>BIRTHDAY</td>
+<td>生年月日</td>
+<td>APPLY_REGIST.BIRTHDAY</td>
+<td></td>
+</tr>
+<tr>
+<td>PAYEE_TYPE</td>
+<td>振込先区分</td>
+<td>APPLY_REGIST.PAYEE_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>DIRECT_DEBIT_TYPE</td>
+<td>支払日区分</td>
+<td>APPLY_REGIST.DIRECT_DEBIT_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>BANK_CODE</td>
+<td>銀行コード</td>
+<td>APPLY_REGIST.BANK_CODE</td>
+<td></td>
+</tr>
+<tr>
+<td>BANK_NAME</td>
+<td></td>
+<td>APPLY_REGIST.BANK_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>BANK_KANA</td>
+<td></td>
+<td>APPLY_REGIST.BANK_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>BRANCH_CODE</td>
+<td>支店コード</td>
+<td>APPLY_REGIST.BRANCH_CODE</td>
+<td></td>
+</tr>
+<tr>
+<td>BRANCH_NAME</td>
+<td></td>
+<td>APPLY_REGIST.BRANCH_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>BRANCH_KANA</td>
+<td></td>
+<td>APPLY_REGIST.BRANCH_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>ACCOUNT_TYPE</td>
+<td>口座区分</td>
+<td>APPLY_REGIST.ACCOUNT_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>ACCOUNT_NUMBER</td>
+<td>口座番号</td>
+<td>APPLY_REGIST.ACCOUNT_NUMBER</td>
+<td></td>
+</tr>
+<tr>
+<td>ACCOUNT_KANA</td>
+<td>口座名義</td>
+<td>APPLY_REGIST.ACCOUNT_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>ACCOUNT_STATUS</td>
+<td>口座状態</td>
+<td>0:正常</td>
+<td></td>
+</tr>
+<tr>
+<td>ACCOUNT_INADEQUATE_REASON</td>
+<td>口座不備理由</td>
+<td>0:なし</td>
+<td></td>
+</tr>
+<tr>
+<td>PAYMENT_TYPE</td>
+<td>支払区分</td>
+<td>APPLY_REGIST.PAYMENT_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>POSITION_KANA</td>
+<td>フリガナ(代表者名)</td>
+<td>APPLY_REGIST.POSITION_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>POSITION_NAME</td>
+<td>代表者名</td>
+<td>APPLY_REGIST.POSITION_NAME</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>14.サービス受領者変更
+<table>
+<thead>
+<tr>
+<th>Column name</th>
+<th></th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MEMBER_KANA</td>
+<td>氏名</td>
+<td>APPLY_REGIST.MEMBER_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>MEMBER_NAME</td>
+<td>フリガナ(氏名)</td>
+<td>APPLY_REGIST.MEMBER_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>ZIP_CODE</td>
+<td>郵便番号</td>
+<td>APPLY_REGIST.ZIP_CODE</td>
+<td></td>
+</tr>
+<tr>
+<td>PREF_CODE</td>
+<td>都道府県コード</td>
+<td>APPLY_REGIST.PREF_CODE</td>
+<td></td>
+</tr>
+<tr>
+<td>PREF_NAME</td>
+<td>都道府県</td>
+<td>APPLY_REGIST.PREF_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>PREF_KANA</td>
+<td>フリガナ(都道府県)</td>
+<td>APPLY_REGIST.PREF_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>CITY_NAME</td>
+<td>市区町村</td>
+<td>APPLY_REGIST.CITY_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>CITY_KANA</td>
+<td>フリガナ(市区町村名)</td>
+<td>APPLY_REGIST.CITY_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>ADDRESS_KANA</td>
+<td>フリガナ(住所)</td>
+<td>APPLY_REGIST.ADDRESS_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>ADDRESS_NAME</td>
+<td>住所</td>
+<td>APPLY_REGIST.ADDRESS_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>BUILD_NAME</td>
+<td>建物名</td>
+<td>APPLY_REGIST.BUILD_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>EMAIL_MOBILE</td>
+<td>メール</td>
+<td>APPLY_REGIST.EMAIL_MOBILE</td>
+<td></td>
+</tr>
+<tr>
+<td>SEX_TYPE</td>
+<td>性別</td>
+<td>APPLY_REGIST.SEX_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>BIRTHDAY</td>
+<td>生年月日</td>
+<td>APPLY_REGIST.BIRTHDAY</td>
+<td></td>
+</tr>
+<tr>
+<td>SERVICE_RELATION</td>
+<td>続柄</td>
+<td>APPLY_REGIST.SERVICE_RELATION</td>
+<td></td>
+</tr>
+<tr>
+<td>MEMBER_TYPE</td>
+<td>会員種別区分</td>
+<td>4:KS会員</td>
+<td>主申出が種別変更で種別内容変更「P→K」のとき</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>15.サービス受領者続柄変更
+<table>
+<thead>
+<tr>
+<th>Column name</th>
+<th></th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SERVICE_RELATION</td>
+<td>続柄（サービス受領者）</td>
+<td>APPLY_REGIST.SERVICE_RELATION</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p>郵便物発送区分のリセット
+以下条件をすべて満たす場合は★登録データに郵便物発送区分を設定する。</p>
+<ul>
+<li>条件
+<ul>
+<li>変更内容が 15.サービス受領者続柄変更でない</li>
+<li>★登録データの PREF_NAME、CITY_NAME、ADDRESS_NAME、BUILD_NAME のいずれか変更されている</li>
+</ul>
+</li>
+<li>★登録データ
+<table>
+<thead>
+<tr>
+<th>Column name</th>
+<th></th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAIL_DELIVERED_TYPE</td>
+<td>郵便物発送区分</td>
+<td>0:可</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p>AD/EP資格情報・クリアー
+変更内容が対象のいずれかであれば★登録データに設定する。</p>
+<ul>
+<li>対象
+<ul>
+<li>1.個人→個人</li>
+<li>4.個人→個人事業主（代表者変更あり）</li>
+<li>6.個人事業主→個人（別人登録）</li>
+<li>8.個人事業主→個人事業主（代表者変更）</li>
+<li>13.法人→法人（代表者変更）</li>
+</ul>
+</li>
+<li>★登録データ
+<table>
+<thead>
+<tr>
+<th>Column name</th>
+<th></th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AD_FLG</td>
+<td>アシスタントディレクター登録フラグ</td>
+<td>0:なし</td>
+<td></td>
+</tr>
+<tr>
+<td>EP_FLG</td>
+<td>エクスプラネーター登録フラグ</td>
+<td>0:なし</td>
+<td></td>
+</tr>
+<tr>
+<td>AD_REGIST_DATE</td>
+<td>登録日（AD）</td>
+<td>NULL</td>
+<td></td>
+</tr>
+<tr>
+<td>EP_CERTIFY_DATE</td>
+<td>認定日（EP）</td>
+<td>NULL</td>
+<td></td>
+</tr>
+<tr>
+<td>AD_SEND_DATE</td>
+<td>認定書送付日（AD）</td>
+<td>NULL</td>
+<td></td>
+</tr>
+<tr>
+<td>AD_ATTEND_DATE</td>
+<td>受講日（AD）</td>
+<td>NULL</td>
+<td></td>
+</tr>
+<tr>
+<td>AD_ATTEND_NUMBER</td>
+<td>認定番号</td>
+<td>NULL</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p>WEBパスワード(初回)、WEBパスワード(変更後)のリセット
+変更内容が対象のいずれかであれば★登録データに設定する。</p>
+<ul>
+<li>対象
+<ul>
+<li>1.個人→個人</li>
+<li>4.個人→個人事業主（代表者変更あり）</li>
+<li>6.個人事業主→個人（別人登録）</li>
+<li>8.個人事業主→個人事業主（代表者変更）</li>
+<li>13.法人→法人（代表者変更）</li>
+<li>14.サービス受領者変更</li>
+</ul>
+</li>
+<li>★登録データ
+<table>
+<thead>
+<tr>
+<th>Column name</th>
+<th></th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEFAULT_PW</td>
+<td>WEBパスワード(初回)</td>
+<td>APPLY_REGIST.DEFAULT_PW</td>
+<td></td>
+</tr>
+<tr>
+<td>CHANGE_PW</td>
+<td>WEBパスワード(変更後)</td>
+<td>NULL</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p>郵送なしフラグ（オンライン明細）
+「コミッション明細」なら「適用月（オンライン明細）」を更新する
+「WEBのみ」なら「キャンセル月（オンライン明細）」を更新する</p>
+<ul>
+<li>対象
+<ul>
+<li>1.個人→個人</li>
+<li>2.個人→法人</li>
+<li>3.個人→個人事業主（代表者変更なし）</li>
+<li>4.個人→個人事業主（代表者変更あり）</li>
+<li>5.個人事業主→個人（代表者登録）</li>
+<li>6.個人事業主→個人（別人登録）</li>
+<li>7.個人事業主→個人事業主（屋号変更）</li>
+<li>8.個人事業主→個人事業主（代表者変更）</li>
+<li>9.個人事業主→法人</li>
+<li>10.法人→個人</li>
+<li>11.法人→個人事業主</li>
+<li>12.法人→法人（社名変更）</li>
+<li>13.法人→法人（代表者変更）</li>
+</ul>
+</li>
+<li>日付<pre class="hljs"><code><div>$month = Atom_Date::getMonthly();
+$month-&gt;add(<span class="hljs-number">1</span>, Zend_Date::MONTH);   <span class="hljs-comment">// 翌月度</span>
+$month-&gt;set(ATOM_Const::ONLINE_SLIP_DAY, Zend_Date::DAY);   <span class="hljs-comment">// 25日</span>
+★日付 = $month-&gt;get(Atom_Date::DB_TIMESTAMP);   <span class="hljs-comment">// DB2フォーマット</span>
+</div></code></pre>
+</li>
+<li>コミッション明細(なし→あり)の場合
+<table>
+<thead>
+<tr>
+<th>Column name</th>
+<th></th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ONLINE_APPLIED_MONTH</td>
+<td>適用月(オンライン明細)</td>
+<td>★日付</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>WEBのみ(あり→なし)の場合
+<table>
+<thead>
+<tr>
+<th>Column name</th>
+<th></th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ONLINE_CANCEL_MONTH</td>
+<td>キャンセル月(オンライン明細)</td>
+<td>★日付</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p>PB認定されていて、リセット対象の変更内容ならリセットする
+本適用(バッチ「各種申出適用処理」)の場合のみ処理する。
+変更内容が対象に該当し、★登録データのPB資格が 1:あり の場合はリセットする。</p>
+<ul>
+<li>対象
+<table>
+<thead>
+<tr>
+<th>変更内容</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.個人→個人</td>
+<td>○</td>
+</tr>
+<tr>
+<td>2.個人→法人</td>
+<td>○</td>
+</tr>
+<tr>
+<td>3.個人→個人事業主（代表者変更なし）</td>
+<td>×</td>
+</tr>
+<tr>
+<td>4.個人→個人事業主（代表者変更あり）</td>
+<td>○</td>
+</tr>
+<tr>
+<td>5.個人事業主→個人（代表者登録）</td>
+<td>×</td>
+</tr>
+<tr>
+<td>6.個人事業主→個人（別人登録）</td>
+<td>○</td>
+</tr>
+<tr>
+<td>7.個人事業主→個人事業主（屋号変更）</td>
+<td>×</td>
+</tr>
+<tr>
+<td>8.個人事業主→個人事業主（代表者変更）</td>
+<td>○</td>
+</tr>
+<tr>
+<td>9.個人事業主→法人</td>
+<td>○</td>
+</tr>
+<tr>
+<td>10.法人→個人</td>
+<td>○</td>
+</tr>
+<tr>
+<td>11.法人→個人事業主</td>
+<td>○</td>
+</tr>
+<tr>
+<td>12.法人→法人（社名変更）</td>
+<td>×</td>
+</tr>
+<tr>
+<td>13.法人→法人（代表者変更）</td>
+<td>○</td>
+</tr>
+<tr>
+<td>14.サービス受領者変更</td>
+<td>×</td>
+</tr>
+<tr>
+<td>15.サービス受領者続柄変更</td>
+<td>×</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>登録データ
+<table>
+<thead>
+<tr>
+<th>Column name</th>
+<th></th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PB_FLG</td>
+<td>PB資格</td>
+<td>0:なし</td>
+<td></td>
+</tr>
+<tr>
+<td>PB_SEND_DATE</td>
+<td>PB認定日</td>
+<td>NULL</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p>インボイス制度対応
+契約者変更が適用された場合、内容をクリアする(法人→法人以外)</p>
+<ul>
+<li>対象
+<table>
+<thead>
+<tr>
+<th>変更内容</th>
+<th style="text-align:center">対象</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.個人→個人</td>
+<td style="text-align:center">○</td>
+<td></td>
+</tr>
+<tr>
+<td>2.個人→法人</td>
+<td style="text-align:center">○</td>
+<td></td>
+</tr>
+<tr>
+<td>3.個人→個人事業主（代表者変更なし）</td>
+<td style="text-align:center">×</td>
+<td></td>
+</tr>
+<tr>
+<td>4.個人→個人事業主（代表者変更あり）</td>
+<td style="text-align:center">○</td>
+<td></td>
+</tr>
+<tr>
+<td>5.個人事業主→個人（代表者登録）</td>
+<td style="text-align:center">×</td>
+<td></td>
+</tr>
+<tr>
+<td>6.個人事業主→個人（別人登録）</td>
+<td style="text-align:center">○</td>
+<td></td>
+</tr>
+<tr>
+<td>7.個人事業主→個人事業主（屋号変更）</td>
+<td style="text-align:center">×</td>
+<td></td>
+</tr>
+<tr>
+<td>8.個人事業主→個人事業主（代表者変更）</td>
+<td style="text-align:center">○</td>
+<td></td>
+</tr>
+<tr>
+<td>9.個人事業主→法人</td>
+<td style="text-align:center">○</td>
+<td></td>
+</tr>
+<tr>
+<td>10.法人→個人</td>
+<td style="text-align:center">○</td>
+<td></td>
+</tr>
+<tr>
+<td>11.法人→個人事業主</td>
+<td style="text-align:center">○</td>
+<td></td>
+</tr>
+<tr>
+<td>12.法人→法人（社名変更）</td>
+<td style="text-align:center">○</td>
+<td>※1</td>
+</tr>
+<tr>
+<td>13.法人→法人（代表者変更）</td>
+<td style="text-align:center">○</td>
+<td>※1</td>
+</tr>
+<tr>
+<td>14.サービス受領者変更</td>
+<td style="text-align:center">×</td>
+<td></td>
+</tr>
+<tr>
+<td>15.サービス受領者続柄変更</td>
+<td style="text-align:center">×</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+※1 適格請求書発行事業者番号が「削除する」場合のみ設定する。</li>
+</ul>
+</li>
+<li>
+<p>登録データの保存</p>
+<ul>
+<li>更新テーブル
+会員情報 (MEMBER)</li>
+<li>更新カラム
+★登録データ</li>
+</ul>
+</li>
+<li>
+<p>ビジネスサポートの自動解約処理
+対象の場合に<a href="/08_00_%E5%90%84%E7%A8%AE%E7%94%B3%E5%87%BA%E5%85%B1%E9%80%9A.html#_autoCancellationuBussinessSupport">ビジネスサポートの自動解約処理</a>を行う。</p>
+<ul>
+<li>対象
+<table>
+<thead>
+<tr>
+<th>変更内容</th>
+<th style="text-align:center">対象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.個人→個人</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>2.個人→法人</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>3.個人→個人事業主（代表者変更なし）</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>4.個人→個人事業主（代表者変更あり）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>5.個人事業主→個人（代表者登録）</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>6.個人事業主→個人（別人登録）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>7.個人事業主→個人事業主（屋号変更）</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>8.個人事業主→個人事業主（代表者変更）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>9.個人事業主→法人</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>10.法人→個人</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>11.法人→個人事業主</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>12.法人→法人（社名変更）</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>13.法人→法人（代表者変更）</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>14.サービス受領者変更</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>15.サービス受領者続柄変更</td>
+<td style="text-align:center">×</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>_complianceTrainingSupport() コンプライアンス研修対応</p>
+<ol>
+<li>
+<p>機能が無効なら終了
+機能有効プロパティ &lt;&gt; TRUE なら処理を終了する。</p>
+</li>
+<li>
+<p>対象の変更内容でなければ終了する。</p>
+<table>
+<thead>
+<tr>
+<th>変更内容</th>
+<th style="text-align:center">対象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.個人→個人</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>2.個人→法人</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>3.個人→個人事業主（代表者変更なし）</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>4.個人→個人事業主（代表者変更あり）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>5.個人事業主→個人（代表者登録）</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>6.個人事業主→個人（別人登録）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>7.個人事業主→個人事業主（屋号変更）</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>8.個人事業主→個人事業主（代表者変更）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>9.個人事業主→法人</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>10.法人→個人</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>11.法人→個人事業主</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>12.法人→法人（社名変更）</td>
+<td style="text-align:center">×</td>
+</tr>
+<tr>
+<td>13.法人→法人（代表者変更）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>14.サービス受領者変更</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>15.サービス受領者続柄変更</td>
+<td style="text-align:center">×</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>対象の抽出</p>
+<ul>
+<li>ER図</li>
+</ul>
+<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    SEMINAR o|--|o SEMINAR_JOIN : ""
+    SEMINAR {
+        integer ID PK
+    }
+    SEMINAR_JOIN {
+        integer ID PK
+        integer SEMINAR_ID FK
+    }
+</div></code></pre>
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SEMINAR</td>
+<td>ID</td>
+<td>★入力番号(セミナーID)</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>SEMINAR_JOIN</td>
+<td>ID</td>
+<td>★入力番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>日程</li>
+<li>日程</li>
+<li>中止フラグ</li>
+<li>削除フラグ</li>
+<li>セミナー種別</li>
+<li>受講者会員ID</li>
+<li>取消フラグ</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>セミナー::申込数の更新（MAX_COUNT）</p>
+<ul>
+<li>更新テーブル: セミナー (SEMINAR)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MAX_COUNT</td>
+<td>MAX_COUNT - 1</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>UPDATE_FLAG</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>UPDATEAT</td>
+<td>処理日時</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>入力番号 = ★入力番号(セミナーID)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>セミナー参加::取消フラグ、取消日の更新（STOPAT、STOP_FLAG）</p>
+<ul>
+<li>更新テーブル: セミナー参加 (SEMINAR_JOIN)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>STOPAT</td>
+<td>処理日時</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>STOP_FLAG</td>
+<td>1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>入力番号 = ★入力番号</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>_disableHeartDonation() まごころ募金の停止</p>
+<ul>
+<li>停止対象
+<table>
+<thead>
+<tr>
+<th>変更内容</th>
+<th style="text-align:center">対象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.個人→個人</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>2.個人→法人</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>3.個人→個人事業主（代表者変更なし）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>4.個人→個人事業主（代表者変更あり）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>5.個人事業主→個人（代表者登録）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>6.個人事業主→個人（別人登録）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>7.個人事業主→個人事業主（屋号変更）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>8.個人事業主→個人事業主（代表者変更）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>9.個人事業主→法人</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>10.法人→個人</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>11.法人→個人事業主</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>12.法人→法人（社名変更）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>13.法人→法人（代表者変更）</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>14.サービス受領者変更</td>
+<td style="text-align:center">○</td>
+</tr>
+<tr>
+<td>15.サービス受領者続柄変更</td>
+<td style="text-align:center">○</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+<ol>
+<li>停止対象でなければ終了</li>
+<li>まごころ募金のオートシップを取得</li>
+<li>オートシップが未設定ならスキップ</li>
+<li>オートシップ状態をASしないに設定して保存
+<ul>
+<li>更新テーブル: オートシップ (AUTOSHIP)</li>
+<li>更新カラム<br>
+Update COMMISSION
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>AUTOSHIP_STATUS</td>
+<td>2:ASしない</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号 = ★会員情報プロパティ.会員番号</li>
+<li>商品コード = 5001</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>_reflectAutoship() オートシップ更新</p>
+<ol>
+<li>会員情報プロパティ.会員種別区分が P・K会員でなければ終了</li>
+<li>対象を抽出
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>AUTOSHIP</td>
+<td>AUTOSHIP_ID</td>
+<td>★伝票番号(AS)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>親会員番号 = ★会員情報プロパティ.会員番号</li>
+<li>状態区分 = 1:ASする</li>
+<li>停止区分 = 0:停止しない</li>
+<li>親会員番号 &lt;&gt; ''</li>
+<li>親会員番号が NULL でない</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>更新処理
+取得した対象をループ処理する。
+<ul>
+<li>更新テーブル: オートシップ (AUTOSHIP)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>AUTOSHIP_STATUS</td>
+<td>2:ASしない</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>伝票番号(AS) = ★伝票番号(AS)</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>_reflectDeposit() 入金充当処理</p>
+<ul>
+<li>挿入テーブル: 入金情報(DEPOSIT)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th style="text-align:center">No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td>DEPOSIT_DATE</td>
+<td>変更手数料着金日</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td>MEMBER_ID</td>
+<td>会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td>DEPOSIT_TYPE</td>
+<td>3:銀行振込</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td>DEPOSIT_AMOUNT</td>
+<td>入金額(支払金)</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td>SUM_ASSIGN_AMOUNT</td>
+<td>割当金額</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">6</td>
+<td>ASSIGN_REMAINING</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">7</td>
+<td>TRANSFER_FEE</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">8</td>
+<td>REMARKS</td>
+<td>登録者変更手数料</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p>_reflectSlip() 伝票登録処理</p>
+<ul>
+<li>引数
+<ul>
+<li>string $depositId ★入金番号</li>
+<li>array $autoship ★オートシップ</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>主契約者の会員情報を取得
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th style="text-align:center">No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td>★会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td>MEMBER</td>
+<td>DIRECT_DEBIT_TYPE</td>
+<td>★支払日区分</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td>MEMBER</td>
+<td>PAYMENT_TYPE</td>
+<td>★支払方法</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td>MEMBER</td>
+<td>ACCOUNT_STATUS</td>
+<td>★口座状態</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td>MEMBER</td>
+<td>ACCOUNT_INADEQUATE_REASON</td>
+<td>★口座不備理由</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">6</td>
+<td>MEMBER</td>
+<td>PAYEE_TYPE</td>
+<td>★振込区分</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">7</td>
+<td>MEMBER</td>
+<td>BANK_CODE</td>
+<td>★銀行コード</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">8</td>
+<td>MEMBER</td>
+<td>BANK_KANA</td>
+<td>★銀行名フリガナ</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">9</td>
+<td>MEMBER</td>
+<td>BANK_NAME</td>
+<td>★銀行名</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">10</td>
+<td>MEMBER</td>
+<td>BRANCH_CODE</td>
+<td>★支店コード</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">11</td>
+<td>MEMBER</td>
+<td>BRANCH_KANA</td>
+<td>★支店名フリガナ</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">12</td>
+<td>MEMBER</td>
+<td>BRANCH_NAME</td>
+<td>★支店名</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">13</td>
+<td>MEMBER</td>
+<td>ACCOUNT_TYPE</td>
+<td>★口座区分</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">14</td>
+<td>MEMBER</td>
+<td>ACCOUNT_NUMBER</td>
+<td>★口座番号</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">15</td>
+<td>MEMBER</td>
+<td>ACCOUNT_KANA</td>
+<td>★口座名義フリガナ</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>会員番号 = ★オートシップ.親会員番号</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>クレジットカード情報を取得
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th style="text-align:center">No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td>CARD</td>
+<td>CARD_TYPE</td>
+<td>★クレジット会社</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td>CARD</td>
+<td>CARD_LIMIT_DATE</td>
+<td>★有効期限</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td>CARD</td>
+<td>CARD_NUMBER</td>
+<td>★カード番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>会員番号 = ★会員番号</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>入金情報を取得
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th style="text-align:center">No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td>DEPOSIT</td>
+<td>DEPOSIT_TYPE</td>
+<td>★入金区分</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>入金番号 = ★入金番号</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>伝票月度の計算
+※処理月度に対して手数料は前月度、月掛金は今月度で作成する
+★伝票月度 = ★オートシップ.商品コード = 8010 なら前月、異なれば今月</li>
+<li>伝票IDを取得（テーブルの連番取得）<pre class="hljs"><code><div>$daoAutoid = <span class="hljs-keyword">new</span> Dao_Autoid();
+★伝票ID = $daoAutoid-&gt;getID($daoAutoid::AUTOID_ORDER, <span class="hljs-keyword">true</span>);
+</div></code></pre>
+</li>
+<li>登録
+<ul>
+<li>挿入テーブル: 伝票情報(SLIP)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th style="text-align:center">No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td>ORDER_ID</td>
+<td>★伝票ID</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td>DEPOSIT_ID</td>
+<td>★入金番号</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td>MEMBER_ID</td>
+<td>★オートシップ.会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td>PRIMARY_MEMBER_ID</td>
+<td>★オートシップ.親会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td>SLIP_MONTH</td>
+<td>★伝票月度</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">6</td>
+<td>SCHEDULED_PROCESSING_DATE</td>
+<td>処理日時</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">7</td>
+<td>BILLING_PROCESSING_DATE</td>
+<td>処理日時</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">8</td>
+<td>SLIP_STATUS</td>
+<td>1:充当済</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">9</td>
+<td>ITEM_ID</td>
+<td>★オートシップ.商品コード</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">10</td>
+<td>QUANTITY</td>
+<td>★オートシップ.口数</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">11</td>
+<td>AMOUNT</td>
+<td>★オートシップ.単価</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">12</td>
+<td>SUM_AMOUNT</td>
+<td>★オートシップ.オートシップ金額</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">13</td>
+<td>TAX_RATE_TYPE</td>
+<td>★オートシップ.税率区分</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">14</td>
+<td>PRICE_INCLUDING_TAX</td>
+<td>★オートシップ.税込金額</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">15</td>
+<td>TAX</td>
+<td>★オートシップ.消費税</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">16</td>
+<td>APPROPRIATION_MONTH</td>
+<td>処理日時</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">17</td>
+<td>FIRST_DIRECT_DEBIT_DATE</td>
+<td>APPLY_REGIST.CHANGE_FEE_DATE</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">18</td>
+<td>FIRST_AUTOSHIP_RESULT_DATE</td>
+<td>処理日時</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">19</td>
+<td>FIRST_AUTOSHIP_RESULT</td>
+<td>0:振込済</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">20</td>
+<td>DEPOSIT_TYPE</td>
+<td>★入金区分</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">21</td>
+<td>ASSIGN_AMOUNT</td>
+<td>★オートシップ.税込金額</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">22</td>
+<td>ASSIGN_DATE</td>
+<td>処理日時</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">23</td>
+<td>REMAINING_AMOUNT</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">24</td>
+<td>COMPARE_DATE</td>
+<td>処理日時</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">25</td>
+<td>COMPARE_STAFF_ID</td>
+<td>system</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">26</td>
+<td>DIRECT_DEBIT_TYPE</td>
+<td>★支払日区分</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">27</td>
+<td>PAYMENT_TYPE</td>
+<td>★支払方法</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">28</td>
+<td>ACCOUNT_STATUS</td>
+<td>★口座状態</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">29</td>
+<td>ACCOUNT_INADEQUATE_REASON</td>
+<td>★口座不備理由</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">30</td>
+<td>PAYEE_TYPE</td>
+<td>★振込区分</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">31</td>
+<td>BANK_CODE</td>
+<td>★銀行コード</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">32</td>
+<td>BANK_KANA</td>
+<td>★銀行名フリガナ</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">33</td>
+<td>BANK_NAME</td>
+<td>★銀行名</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">34</td>
+<td>BRANCH_CODE</td>
+<td>★支店コード</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">35</td>
+<td>BRANCH_KANA</td>
+<td>★支店名フリガナ</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">36</td>
+<td>BRANCH_NAME</td>
+<td>★支店名</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">37</td>
+<td>ACCOUNT_TYPE</td>
+<td>★口座区分</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">38</td>
+<td>ACCOUNT_NUMBER</td>
+<td>★口座番号</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">39</td>
+<td>ACCOUNT_KANA</td>
+<td>★口座名義フリガナ</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">40</td>
+<td>CLAIM_SUM_FLG</td>
+<td>0:なし</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center">41</td>
+<td>CARD_TYPE</td>
+<td>★クレジット会社</td>
+<td>※クレジットカード情報にレコードが存在する場合</td>
+</tr>
+<tr>
+<td style="text-align:center">42</td>
+<td>CARD_LIMIT_DATE</td>
+<td>★有効期限</td>
+<td>※クレジットカード情報にレコードが存在する場合</td>
+</tr>
+<tr>
+<td style="text-align:center">43</td>
+<td>CARD_NUMBER</td>
+<td>★カード番号</td>
+<td>※クレジットカード情報にレコードが存在する場合</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>reflectError() 適用エラーの更新</p>
+</li>
+</ol>
+
+</body>
+</html>

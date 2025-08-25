@@ -1,0 +1,2614 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>02_11_Helper_PrepareCommission.html</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="helperpreparecommission">Helper_PrepareCommission</h1>
+<hr>
+<h2 id="a-id%22init%22init-%E3%83%98%E3%83%AB%E3%83%91%E3%83%BC%E5%88%9D%E6%9C%9F%E5%8C%96a"><a id="init">init() ヘルパー初期化</a></h2>
+<hr>
+<h2 id="a-id%22correctbusinessnumber%22correctbusinessnumber-%E9%81%A9%E6%A0%BC%E8%AB%8B%E6%B1%82%E6%9B%B8%E7%99%BA%E8%A1%8C%E4%BA%8B%E6%A5%AD%E8%80%85%E7%95%AA%E5%8F%B7%E3%81%AE%E8%A3%9C%E6%AD%A3a"><a id="correctBusinessNumber">correctBusinessNumber() 適格請求書発行事業者番号の補正</a></h2>
+<p>コミッション計算ワークテーブル作成処理によりコミッション会員情報の作成後に<br>
+会員情報の適格請求書発行事業者番号が更新された場合は最新の適格請求書発行事業者番号を使用する。<br>
+但し、一部登録者変更により更新された場合はコミッションワークの適格請求書発行事業者番号を使用する。</p>
+<ol>
+<li>適用月の算出
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>TRUNC_TIMESTAMP(ACTUAL_END_DATE, 'MONTH')</td>
+<td>適用月</td>
+<td>2024-07-20 → 2024-07-01</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>管理IDが 2 と等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>補正候補会員の抽出
+<ol>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_MEMBER ||--|| MEMBER : ""
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MEMBER_ID</td>
+<td>会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>BUSINESS_NUMBER</td>
+<td>旧事業者番号</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>MEMBER</td>
+<td>BUSINESS_NUMBER</td>
+<td>新事業者番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件 下記いずれかの条件を満たす。
+<ul>
+<li>コミッション会員情報の適格請求書発行事業者番号と会員情報の適格請求書発行事業者番号が異なる。</li>
+<li>コミッション会員情報の適格請求書発行事業者番号が Null で、且つ会員情報の適格請求書発行事業者番号が Null でない。</li>
+<li>コミッション会員情報の適格請求書発行事業者番号が Null でない、且つ会員情報の適格請求書発行事業者番号が Null である。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>判定処理
+補正候補会員毎の登録者変更の申出を抽出し、レコードが存在しなければコミッション会員情報を更新する。
+<ol>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    APPLY_LIST ||--|| APPLY_REGIST : ""
+    APPLY_LIST ||--|| MEMBER : ""
+    APPLY_LIST {
+        integer APPLY_ID PK
+    }
+    APPLY_REGIST {
+        integer APPLY_ID
+    }
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>各種申出一覧の抽出
+<ol>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>APPLY_LIST</td>
+<td>APPLY_ID</td>
+<td>申出ID</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>APPLY_LIST</td>
+<td>CHANGE_TYPE</td>
+<td>変更内容</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>APPLY_REGIST</td>
+<td>ERASE_BUSINESS_NUMBER</td>
+<td>適格請求書発行事業者番号削除フラグ</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>申請区分が登録者変更と等しい。</li>
+<li>適用月が適用月と等しい。</li>
+<li>状態が反映済または即時適用と等しい。</li>
+<li>変更内容が下表の除外する登録者変更と等しい。
+<table>
+<thead>
+<tr>
+<th>変更内容</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>個人→個人</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>個人→法人</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>個人→個人事業主（代表者変更あり）</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>個人事業主→個人（別人登録）</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>個人事業主→個人事業主（代表者変更）</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>個人事業主→法人</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>法人→個人</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>法人→個人事業主</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>法人→法人（社名変更）</td>
+<td>適格請求書発行事業者番号削除フラグが 1 のみ</td>
+</tr>
+<tr>
+<td>13</td>
+<td>法人→法人（代表者変更）</td>
+<td>適格請求書発行事業者番号削除フラグが 1 のみ</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>会員種別区分がP会員である。</li>
+<li>会員番号が会員番号と等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>更新<br>
+コミッション会員情報(COMMISSION_BATCH_MEMBER)を更新する。
+<ol>
+<li>更新テーブル
+コミッション会員情報(COMMISSION_BATCH_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>BUSINESS_NUMBER</td>
+<td>新事業者番号</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号が会員番号と等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22preparation%22preparation-%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E5%88%9D%E6%9C%9F%E5%8C%96%E5%87%A6%E7%90%86a"><a id="preparation">preparation() テーブルの初期化処理</a></h2>
+<ol>
+<li>
+<p>Workテーブルの初期化</p>
+<ul>
+<li>会員毎の振込手数料情報ワークテーブル(WK_DPFEE)の全レコードを削除する。</li>
+<li>ラウンド原資ワークテーブル(WK_COMMISSION_ROUNDADD)の全レコードを削除する。</li>
+</ul>
+</li>
+<li>
+<p>一時コミッション管理テーブルの初期化<br>
+会員情報に存在する会員で、一時コミッションのレコードが存在しない場合はレコードを挿入する。</p>
+<ol>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">---
+title: 処理前
+---
+erDiagram
+    MEMBER ||--|o COMMISSION_ONCE : ""
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_ONCE {
+        verchar TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>挿入テーブル
+一時コミッション(COMMISSION_ONCE)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER_ID</td>
+<td>MEMBER.MEMBER_ID</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>INPUT_DATE</td>
+<td>Now()</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>挿入条件
+<ul>
+<li>一時コミッションの会員番号が Null である。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>ラウンドコミッション超過額管理テーブル<br>
+コミッション実績月のレコードを物理削除する。</p>
+<ol>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_ROUND_EXCEED }|--|{ COMMISSION_BATCH_TARGET : ""
+    COMMISSION_ROUND_EXCEED {
+        verchar TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_TARGET {
+        integer ID PK
+    }
+</div></code></pre>
+</li>
+<li>削除テーブル
+ラウンドコミッション超過額管理(COMMISSION_ROUND_EXCEED)</li>
+<li>削除条件
+<ul>
+<li>管理IDが 1 である。</li>
+<li>対象開始月が実績開始(月単位)と等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>ウィナーズコミッション超過額管理<br>
+コミッション実績月のレコードを物理削除する。</p>
+<ol>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_WINNERS_EXCEED }|--|{ COMMISSION_BATCH_TARGET : ""
+    COMMISSION_WINNERS_EXCEED {
+        verchar TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_TARGET {
+        integer ID PK
+    }
+</div></code></pre>
+</li>
+<li>削除テーブル
+ウイナーズコミッション超過額管理(COMMISSION_WINNERS_EXCEED)</li>
+<li>削除条件
+<ul>
+<li>管理IDが 1 である。</li>
+<li>対象開始月が実績開始(月単位)と等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>コミッション会員情報<br>
+コミッション会員情報(COMMISSION_BATCH_MEMBER)を更新する。</p>
+<ol>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_MEMBER }|--|{ COMMISSION_BATCH_TARGET : ""
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_TARGET {
+        integer ID PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル
+コミッション会員情報(COMMISSION_BATCH_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WITHDRAWAL_DATE</td>
+<td>Null</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER_STATUS</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>退会日 ＞ 実績開始日(実質)である。</li>
+<li>管理IDが 1 である。</li>
+<li>登録状態区分が解約である。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>ラウンド原資テーブル<br>
+ラウンド原資ワークテーブル(WK_COMMISSION_ROUNDADD)の全レコードを物理削除する。</p>
+</li>
+<li>
+<p>原資繰越管理テーブル<br>
+原資繰越管理(COMMISSION_BATCH_CARRYOVER)からレコードを物理削除する。</p>
+<ol>
+<li>
+<p>ER図</p>
+<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_CARRYOVER }|--|{ COMMISSION_BATCH_TARGET : ""
+    COMMISSION_BATCH_CARRYOVER {
+        integer CALC_START_DATE PK
+        verchar MEMBER_ID PK
+        integer TARGET_MONTH
+    }
+    COMMISSION_BATCH_TARGET {
+        integer ID PK
+    }
+</div></code></pre>
+</li>
+<li>
+<p>更新処理</p>
+<ol>
+<li>更新テーブル
+原資繰越管理(COMMISSION_BATCH_CARRYOVER)</li>
+<li>更新カラム
+| No  | Column name  | Value | Remarks |
+| --- | ------------ | ----- | ------- |
+| 1   | CHEKCED_FLG  | 0     |         |
+| 2   | TARGET_MONTH | Null  |         |</li>
+<li>更新条件
+<ul>
+<li>元の計算月が実績開始(月単位)と等しい。</li>
+<li>計上済みフラグが 1 である。</li>
+<li>管理IDが 1 である。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>削除処理</p>
+<ol>
+<li>削除テーブル
+原資繰越管理(COMMISSION_BATCH_CARRYOVER)</li>
+<li>削除条件
+<ul>
+<li>計算開始日が実績開始(月単位)と等しい。</li>
+<li>管理IDが 1 である。</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p>ボーナス消滅者テーブル<br>
+ボーナス消滅者明細(COMMISSION_EXTINCT)からレコードを物理削除する。</p>
+<ol>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_EXTINCT }|--|{ COMMISSION_BATCH_TARGET : ""
+    COMMISSION_EXTINCT {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_TARGET {
+        integer ID PK
+    }
+</div></code></pre>
+</li>
+<li>削除テーブル
+ボーナス消滅者明細(COMMISSION_EXTINCT)</li>
+<li>削除条件
+<ul>
+<li>対象開始月が実績開始(月単位)と等しい。</li>
+<li>管理IDが 1 である。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>一時コミッション管理テーブル(EX)<br>
+一時コミッション(COMMISSION_ONCE)を更新する。</p>
+<ol>
+<li>
+<p>ER図</p>
+<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_ONCE }|--|{ COMMISSION_BATCH_TARGET : ""
+    COMMISSION_ONCE {
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_TARGET {
+        integer ID PK
+    }
+</div></code></pre>
+</li>
+<li>
+<p>イクスパンド</p>
+<ol>
+<li>更新テーブル
+一時コミッション(COMMISSION_ONCE)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>EXPAND_MONTH</td>
+<td>Null</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>EXPAND_AMOUNT</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>EXPAND_RECRUITER_ID</td>
+<td>Null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>イクスパンド支払月が実績開始(月単位)と等しい。</li>
+<li>管理IDが 1 である。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>アシスタント1</p>
+<ol>
+<li>更新テーブル
+一時コミッション(COMMISSION_ONCE)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>AD1_MONTH</td>
+<td>Null</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>AD1_AMOUNT</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>AD1_RECRUITER_ID</td>
+<td>Null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>AD1コミッション支払月が実績開始(月単位)と等しい。</li>
+<li>管理IDが 1 である。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>アシスタント2</p>
+<ol>
+<li>更新テーブル
+一時コミッション(COMMISSION_ONCE)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>AD2_MONTH</td>
+<td>Null</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>AD2_AMOUNT</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>AD2_RECRUITER_ID</td>
+<td>Null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>AD2コミッション支払月が実績開始(月単位)と等しい。</li>
+<li>管理IDが 1 である。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>アシスタント1(種別変更等)</p>
+<ol>
+<li>更新テーブル
+一時コミッション(COMMISSION_ONCE)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHANGE_AD1_MONTH</td>
+<td>Null</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>CHANGE_AD1_AMOUNT</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>CHANGE_AD1_RECRUITER_ID</td>
+<td>Null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>AD1コミッション支払月_種別変更等が実績開始(月単位)と等しい。</li>
+<li>管理IDが 1 である。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>アシスタント2(種別変更等)</p>
+<ol>
+<li>更新テーブル
+一時コミッション(COMMISSION_ONCE)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHANGE_AD2_MONTH</td>
+<td>Null</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>CHANGE_AD2_AMOUNT</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>CHANGE_AD2_RECRUITER_ID</td>
+<td>Null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>AD2コミッション支払月_種別変更等が実績開始(月単位)と等しい。</li>
+<li>管理IDが 1 である。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>エクスプラネータ1</p>
+<ol>
+<li>更新テーブル
+一時コミッション(COMMISSION_ONCE)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>EP1_MONTH</td>
+<td>Null</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>EP1_AMOUNT</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>EP1_RECRUITER_ID</td>
+<td>Null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>EP1コミッション支払月が実績開始(月単位)と等しい。</li>
+<li>管理IDが 1 である。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>エクスプラネータ2</p>
+<ol>
+<li>更新テーブル
+一時コミッション(COMMISSION_ONCE)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>EP2_MONTH</td>
+<td>Null</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>EP2_AMOUNT</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>EP2_RECRUITER_ID</td>
+<td>Null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>EP2コミッション支払月が実績開始(月単位)と等しい。</li>
+<li>管理IDが 1 である。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>エクスプラネータ1(種別変更等)</p>
+<ol>
+<li>更新テーブル
+一時コミッション(COMMISSION_ONCE)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHANGE_EP1_MONTH</td>
+<td>Null</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>CHANGE_EP1_AMOUNT</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>CHANGE_EP1_RECRUITER_ID</td>
+<td>Null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>EP1コミッション支払月_種別変更等が実績開始(月単位)と等しい。</li>
+<li>管理IDが 1 である。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>エクスプラネータ2(種別変更等)</p>
+<ol>
+<li>更新テーブル
+一時コミッション(COMMISSION_ONCE)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHANGE_EP2_MONTH</td>
+<td>Null</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>CHANGE_EP2_AMOUNT</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>CHANGE_EP2_RECRUITER_ID</td>
+<td>Null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>EP2コミッション支払月_種別変更等が実績開始(月単位)と等しい。</li>
+<li>管理IDが 1 である。</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p>売上情報(キャンセル)の更新<br>
+売上基礎情報(COMMISSION_BATCH_SALES)を更新する。</p>
+<ol>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_SALES }|--|{ can : ""
+    COMMISSION_BATCH_SALES {
+        verchar ORDER_ID PK
+    }
+    can["COMMISSION_BATCH_SALES(キャンセル)"] {
+        verchar ORDER_ID PK
+        verchar REFUND_ORDER_ID
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル
+売上基礎情報(COMMISSION_BATCH_SALES)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SLIP_STATUS</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>キャンセル日が Null でない。</li>
+<li>キャンセル区分が 1 である。</li>
+<li>売上基礎情報(キャンセル)キャンセルIDと売上基礎情報の受注番号が等しい。</li>
+<li>商品コード ≧ 0004 である。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>売上情報(キャンセル元)の更新<br>
+売上基礎情報(COMMISSION_BATCH_SALES)を更新する。</p>
+<ol>
+<li>更新テーブル
+売上基礎情報(COMMISSION_BATCH_SALES)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SLIP_STATUS</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>キャンセル日が Null でない。</li>
+<li>キャンセル区分が 1 である。</li>
+<li>商品コード ≧ 0004 である。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>売上情報(登録料)の削除<br>
+売上基礎情報(COMMISSION_BATCH_SALES)からレコードを物理削除する。</p>
+<ol>
+<li>削除テーブル
+売上基礎情報(COMMISSION_BATCH_SALES)</li>
+<li>削除条件
+<ul>
+<li>商品コードが 0001、0002 または 0011 である。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>コミッション明細情報
+コミッション明細(COMMISSION_DETAIL)からレコードを物理削除する。</p>
+<ol>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_DETAIL }|--|{ COMMISSION_BATCH_TARGET : ""
+    COMMISSION_DETAIL {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_TARGET {
+        integer ID PK
+    }
+</div></code></pre>
+</li>
+<li>削除テーブル
+コミッション明細(COMMISSION_DETAIL)</li>
+<li>削除条件
+<ul>
+<li>対象開始月が実績開始(月単位)と等しい。</li>
+<li>管理IDが 1 である。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>保留金情報初期化<br>
+AD・EPコミッション保留金(COMMISSION_PENDING)を更新する。</p>
+<ol>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_PENDING }|--|{ COMMISSION_BATCH_TARGET : ""
+    COMMISSION_PENDING {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_TARGET {
+        verchar ID PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル
+AD・EPコミッション保留金(COMMISSION_PENDING)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>PENDING_STATUS</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>対象開始月が実績開始(月単位)と等しい。</li>
+<li>管理IDが 0 である。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>保留金情報の初期化<br>
+AD・EPコミッション保留金(COMMISSION_PENDING)からレコードを物理削除する。</p>
+<ol>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_PENDING }|--|{ COMMISSION_BATCH_TARGET : ""
+    COMMISSION_PENDING {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_TARGET {
+        verchar ID PK
+    }
+</div></code></pre>
+</li>
+<li>削除テーブル
+AD・EPコミッション保留金(COMMISSION_PENDING)</li>
+<li>削除条件
+<ul>
+<li>対象開始月が実績開始(月単位)と等しい。</li>
+<li>管理IDが 1 である。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>会員種別設定
+種別変更(K→P、KS→PS)があった場合は変更後の会員種別区分を設定する。<br>
+種別変更(P→K)の即時適用があった場合は変更後の会員種別区分を設定する。<br>
+種別変更の有無の判定は変更履歴から行う。<br>
+変更後の会員種別区分は変更履歴の変更後の値を使用する。</p>
+<ol>
+<li>
+<p>ER図</p>
+<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_MEMBER ||--|O V_CHANGE_MEMBER_TYPE_DOWN : ""
+    V_CHANGE_MEMBER_TYPE_DOWN }|--|{ COMMISSION_BATCH_TARGET : ""
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+    V_CHANGE_MEMBER_TYPE_DOWN {
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_TARGET {
+        integer ID PK
+    }
+</div></code></pre>
+</li>
+<li>
+<p>更新テーブル
+コミッション会員情報(COMMISSION_BATCH_MEMBE)</p>
+</li>
+<li>
+<p>更新カラム</p>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER_TYPE</td>
+<td>*1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>*1 下表の設定値を使用する。</p>
+<table>
+<thead>
+<tr>
+<th>種別変更</th>
+<th style="text-align:center">設定値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P→K</td>
+<td style="text-align:center">P</td>
+</tr>
+<tr>
+<td>P→K即時適用</td>
+<td style="text-align:center"><font color="Red">K</font></td>
+</tr>
+<tr>
+<td>K→P</td>
+<td style="text-align:center"><font color="Red">K</font></td>
+</tr>
+<tr>
+<td>K→P即時適用</td>
+<td style="text-align:center"><font color="Red">P</font></td>
+</tr>
+<tr>
+<td>KS→P</td>
+<td style="text-align:center">KS</td>
+</tr>
+<tr>
+<td>KS→K</td>
+<td style="text-align:center">KS</td>
+</tr>
+<tr>
+<td>KS→PS</td>
+<td style="text-align:center"><font color="Red">PS</font></td>
+</tr>
+<tr>
+<td>PS→P</td>
+<td style="text-align:center">PS</td>
+</tr>
+<tr>
+<td>PS→K</td>
+<td style="text-align:center">PS</td>
+</tr>
+<tr>
+<td>PS→KS</td>
+<td style="text-align:center">PS</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>更新条件</p>
+<ul>
+<li>V_CHANGE_MEMBER_TYPE_DOWNの会員番号とコミッション会員情報の怪異番号が等しい。</li>
+<li>V_CHANGE_MEMBER_TYPE_DOWNの入力日 ＞ 実績終了日(実質)の日を1日に変換した値。</li>
+<li>管理IDが 2 である。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>振込先区分設定
+種別変更(K→P、KS→PS)があった会員は現在の振込先区分を設定する。<br>
+種別変更の有無の判定は変更履歴から行う。<br>
+現在の会員種別区分は会員情報の値を使用する。<br>
+※各会員毎にログ出力するため一括UPDATEせずfetchにて実装</p>
+<ol>
+<li>
+<p>対象会員の抽出</p>
+<ol>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_MEMBER ||--|o V_CHANGE_MEMBER_TYPE_DOWN : ""
+    COMMISSION_BATCH_MEMBER ||--|| MEMBER : ""
+    COMMISSION_BATCH_MEMBER }|--|{ COMMISSION_BATCH_TARGET : ""
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+    V_CHANGE_MEMBER_TYPE_DOWN {
+        verchar MEMBER_ID PK
+    }
+    MEMBER {
+        varchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_TARGET {
+        integer ID PK
+    }
+</div></code></pre>
+</li>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table Name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>MEMBER_ID</td>
+<td>会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION_BATCH_MEMBER</td>
+<td>PAYEE_TYPE</td>
+<td>金融機関区分</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>MEMBER</td>
+<td>PAYEE_TYPE</td>
+<td>振込先区分</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>管理IDが 2 である。</li>
+<li>VCMTD.INPUT_DATE &gt; TRUNC_TIMESTAMP(COMMISSION_BATCH_TARGET.ACTUAL_END_DATE, 'MONTH')</li>
+<li>(VCMTD.MEMBER_TYPE_OLD = 2 AND VCMTD.MEMBER_TYPE = 1)  OR (VCMTD.MEMBER_TYPE_OLD = 4 AND VCMTD.MEMBER_TYPE = 3)</li>
+<li>CBM.PAYEE_TYPE &lt;&gt; MEMBER.PAYEE_TYPE OR (CBM.PAYEE_TYPE IS NULL AND MEMBER.PAYEE_TYPE IS NOT NULL) OR (CBM.PAYEE_TYPE IS NOT NULL AND MEMBER.PAYEE_TYPE IS NULL)</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>会員番号 昇順</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>設定処理</p>
+<ol>
+<li>更新テーブル
+コミッション会員情報(COMMISSION_BATCH_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>PAYEE_TYPE</td>
+<td>振込先区分</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員番号が会員情報の会員番号と等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p>登録区分設定</p>
+<ol>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_MEMBER ||--|| WK_TREE_PREV : ""
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+    WK_TREE_PREV {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル
+コミッション会員情報(COMMISSION_BATCH_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>REGIST_TYPE</td>
+<td>WK_TREE_PREV.REGIST_TYPE</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>組織図ワークテーブルの登録区分とコミッション会員情報の登録区分が異なる。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>登録日の修正</p>
+<ol>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_MEMBER ||--|| MEMBER : ""
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル
+コミッション会員情報(COMMISSION_BATCH_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>REGIST_DATE</td>
+<td>MEMBER.POSTMARK_DATE</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員情報の申込書消印日とコミッション会員情報の登録日が異なる。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>登録日の修正<br>
+登録日 ＞ 実績終了日（実質）または登録日 ＜ 実績開始日（実質）<br>
+且つ責任開始日の年月が実績終了日（実質）の翌月の年月と同じなら実績終了日（実質）を設定する。</p>
+<p>e.g. 2020/05計算時 実績開始日2020/03/21, 実績終了日2020/04/20<br>
+登録日 2020/03/01、責任開始日 2020/05/01→登録日 2020/04/20</p>
+<ol>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_MEMBER }|--|{ COMMISSION_BATCH_TARGET : ""
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_TARGET {
+        integer ID PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル
+コミッション会員情報(COMMISSION_BATCH_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>REGIST_DATE</td>
+<td>COMMISSION_BATCH_TARGET.ACTUAL_END_DATE</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>COMMISSION_BATCH_TARGET.ID = 1</li>
+<li>登録日 ＞ 実績終了日(実質)である、または登録日 ＜ 実績終了日(実質)である。</li>
+<li>責任開始日の年月が実績終了日(実質)の翌月の年月が等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>登録状態区分の修正</p>
+<ol>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_MEMBER ||--|| MEMBER : ""
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル
+コミッション会員情報(COMMISSION_BATCH_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER_STATUS</td>
+<td>MEMBER.MEMBER_STATUS</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>会員情報の登録状態区分がコミッション会員情報の登録状態区分と異なる。</li>
+<li>会員情報の登録状態区分がクーリングオフまたは取消と等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>登録区分設定(サービス受領者)</p>
+<ol>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_MEMBER ||--|| primary : ""
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+        verchar PRIMARY_MEMBER_ID
+    }
+    primary["COMMISSION_BATCH_MEMBER(主契約者)"] {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル
+コミッション会員情報(COMMISSION_BATCH_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>REGIST_TYPE</td>
+<td>REGIST_TYPE</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>登録区分が主契約者の登録区分と異なる。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>組織図(前月)テーブル =&gt; コミッション計算用ワークテーブルにデータコピー
+Method: createWorkTreePrevious()</p>
+<ol>
+<li>
+<p>組織図ワークテーブルのレコードを削除</p>
+</li>
+<li>
+<p>組織図ワークテーブルの作成</p>
+<ol>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    TREE_PREVIOUS ||--|o MEMBER : ""
+    TREE_PREVIOUS ||--|o V_LEFT_RECRUITE_NEW_NUM : ""
+    TREE_PREVIOUS ||--|o V_RIGHT_RECRUITE_NEW_NUM : ""
+    TREE_PREVIOUS {
+        verchar MEMBER_ID PK
+    }
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+    V_LEFT_RECRUITE_NEW_NUM {
+        verchar MEMBER_ID PK
+    }
+    V_RIGHT_RECRUITE_NEW_NUM {
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>挿入テーブル
+組織図ワークテーブル(WK_TREE_PREV)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TREE_INDEX</td>
+<td>TREE_PREVIOUS.TREE_INDEX</td>
+<td>ソート条件 昇順</td>
+</tr>
+<tr>
+<td>2</td>
+<td>TARGET_DATE</td>
+<td>TREE_PREVIOUS.TARGET_DATE</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>MEMBER_ID</td>
+<td>TREE_PREVIOUS.MEMBER_ID</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>MEMBER_NAME</td>
+<td>MEMBER.MEMBER_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>MEMBER_TYPE</td>
+<td>CASE WHEN TREE_PREVIOUS.MEMBER_TYPE IS NOT NULL THEN TREE_PREVIOUS.MEMBER_TYPE ELSE MEMBER.MEMBER_TYPE END MEMBER_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>MEMBER_STATUS</td>
+<td>MEMBER.MEMBER_STATUS</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>MEMBER_COUNT</td>
+<td>TREE_PREVIOUS.MEMBER_COUNT</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>LEFT_ACTIVE_PT_P</td>
+<td>TREE_PREVIOUS.LEFT_ACTIVE_PT_P</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>RIGHT_ACTIVE_PT_P</td>
+<td>TREE_PREVIOUS.RIGHT_ACTIVE_PT_P</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>LEFT_ACTIVE_PT_K</td>
+<td>TREE_PREVIOUS.LEFT_ACTIVE_PT_K</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>RIGHT_ACTIVE_PT_K</td>
+<td>TREE_PREVIOUS.RIGHT_ACTIVE_PT_K</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>LEFT_REAL_PT_P</td>
+<td>TREE_PREVIOUS.LEFT_REAL_PT_P</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>RIGHT_REAL_PT_P</td>
+<td>TREE_PREVIOUS.RIGHT_REAL_PT_P</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>LEFT_REAL_PT_K</td>
+<td>TREE_PREVIOUS.LEFT_REAL_PT_K</td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>RIGHT_REAL_PT_K</td>
+<td>TREE_PREVIOUS.RIGHT_REAL_PT_K</td>
+<td></td>
+</tr>
+<tr>
+<td>16</td>
+<td>LEFT_REAL_NUM_P</td>
+<td>TREE_PREVIOUS.LEFT_REAL_NUM_P</td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td>RIGHT_REAL_NUM_P</td>
+<td>TREE_PREVIOUS.RIGHT_REAL_NUM_P</td>
+<td></td>
+</tr>
+<tr>
+<td>18</td>
+<td>LEFT_REAL_NUM_K</td>
+<td>TREE_PREVIOUS.LEFT_REAL_NUM_K</td>
+<td></td>
+</tr>
+<tr>
+<td>19</td>
+<td>RIGHT_REAL_NUM_K</td>
+<td>TREE_PREVIOUS.RIGHT_REAL_NUM_K</td>
+<td></td>
+</tr>
+<tr>
+<td>20</td>
+<td>LEFT_NEW_PT_P</td>
+<td>TREE_PREVIOUS.LEFT_NEW_PT_P</td>
+<td></td>
+</tr>
+<tr>
+<td>21</td>
+<td>RIGHT_NEW_PT_P</td>
+<td>TREE_PREVIOUS.RIGHT_NEW_PT_P</td>
+<td></td>
+</tr>
+<tr>
+<td>22</td>
+<td>LEFT_NEW_PT_K</td>
+<td>TREE_PREVIOUS.LEFT_NEW_PT_K</td>
+<td></td>
+</tr>
+<tr>
+<td>23</td>
+<td>RIGHT_NEW_PT_K</td>
+<td>TREE_PREVIOUS.RIGHT_NEW_PT_K</td>
+<td></td>
+</tr>
+<tr>
+<td>24</td>
+<td>LEFT_NEW_NUM_P</td>
+<td>TREE_PREVIOUS.LEFT_NEW_NUM_P</td>
+<td></td>
+</tr>
+<tr>
+<td>25</td>
+<td>RIGHT_NEW_NUM_P</td>
+<td>TREE_PREVIOUS.RIGHT_NEW_NUM_P</td>
+<td></td>
+</tr>
+<tr>
+<td>26</td>
+<td>LEFT_NEW_NUM_K</td>
+<td>TREE_PREVIOUS.LEFT_NEW_NUM_K</td>
+<td></td>
+</tr>
+<tr>
+<td>27</td>
+<td>RIGHT_NEW_NUM_K</td>
+<td>TREE_PREVIOUS.RIGHT_NEW_NUM_K</td>
+<td></td>
+</tr>
+<tr>
+<td>28</td>
+<td>LEFT_RECRUITE_ACTIVE_NUM</td>
+<td>TREE_PREVIOUS.LEFT_RECRUITE_ACTIVE_NUM</td>
+<td></td>
+</tr>
+<tr>
+<td>29</td>
+<td>RIGHT_RECRUITE_ACTIVE_NUM</td>
+<td>TREE_PREVIOUS.RIGHT_RECRUITE_ACTIVE_NUM</td>
+<td></td>
+</tr>
+<tr>
+<td>30</td>
+<td>LEFT_RECRUITE_REAL_NUM</td>
+<td>TREE_PREVIOUS.LEFT_RECRUITE_REAL_NUM</td>
+<td></td>
+</tr>
+<tr>
+<td>31</td>
+<td>RIGHT_RECRUITE_REAL_NUM</td>
+<td>TREE_PREVIOUS.RIGHT_RECRUITE_REAL_NUM</td>
+<td></td>
+</tr>
+<tr>
+<td>32</td>
+<td>LEFT_RECRUITE_NEW_NUM</td>
+<td>IFNULL(V_LEFT_RECRUITE_NEW_NUM.LEFT_RECRUITE_NEW_NUM,0) AS LEFT_RECRUITE_NEW_NUM</td>
+<td></td>
+</tr>
+<tr>
+<td>33</td>
+<td>RIGHT_RECRUITE_NEW_NUM</td>
+<td>IFNULL(V_RIGHT_RECRUITE_NEW_NUM.RIGHT_RECRUITE_NEW_NUM,0) AS RIGHT_RECRUITE_NEW_NUM</td>
+<td></td>
+</tr>
+<tr>
+<td>34</td>
+<td>COMMISSION_POINT</td>
+<td>TREE_PREVIOUS.COMMISSION_POINT</td>
+<td></td>
+</tr>
+<tr>
+<td>35</td>
+<td>BANK_CODE</td>
+<td>MEMBER.BANK_CODE</td>
+<td></td>
+</tr>
+<tr>
+<td>36</td>
+<td>BANK_KANA</td>
+<td>MEMBER.BANK_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>37</td>
+<td>BANK_NAME</td>
+<td>MEMBER.BANK_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>38</td>
+<td>BRANCH_CODE</td>
+<td>MEMBER.BRANCH_CODE</td>
+<td></td>
+</tr>
+<tr>
+<td>39</td>
+<td>BRANCH_KANA</td>
+<td>MEMBER.BRANCH_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>40</td>
+<td>BRANCH_NAME</td>
+<td>MEMBER.BRANCH_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>41</td>
+<td>ACCOUNT_TYPE</td>
+<td>MEMBER.ACCOUNT_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>42</td>
+<td>ACCOUNT_NUMBER</td>
+<td>MEMBER.ACCOUNT_NUMBER</td>
+<td></td>
+</tr>
+<tr>
+<td>43</td>
+<td>ACCOUNT_KANA</td>
+<td>MEMBER.ACCOUNT_KANA</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</li>
+<li>
+<p>掛金支払の遅れている会員をアクティブ会員に追加</p>
+<ol>
+<li>
+<p>ER図</p>
+<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    MEMBER ||--|{ SLIP : ""
+    SLIP ||--|o slip_refund : ""
+    SLIP ||--|| COMMISSION_BATCH_SALES : ""
+    SLIP }|--|{ COMMISSION_BATCH_TARGET : ""
+    MEMBER {
+        verchar MEMBER_ID PK
+    }
+    SLIP {
+        verchar ORDER_ID PK
+    }
+    slip_refund["SLIP(返金)"] {
+        verchar ORDER_ID PK
+        verchar REFUND_ORDER_ID
+    }
+    COMMISSION_BATCH_SALES {
+        verchar ORDER_ID PK
+    }
+    COMMISSION_BATCH_TARGET {
+        integer ID PK
+    }
+</div></code></pre>
+</li>
+<li>
+<p>抽出カラム</p>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SLIP</td>
+<td>SUM_AMOUNT</td>
+<td>伝票金額</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td>会員番号</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>MEMBER</td>
+<td>CHAIN_ID</td>
+<td>直上者ID</td>
+<td>未使用のため削除予定</td>
+</tr>
+<tr>
+<td>4</td>
+<td>MEMBER</td>
+<td>CHAIN_LINE</td>
+<td>ライン区分</td>
+<td>未使用のため削除予定</td>
+</tr>
+<tr>
+<td>5</td>
+<td>MEMBER</td>
+<td>RECRUITER_ID</td>
+<td>紹介者ID</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>MEMBER</td>
+<td>RECRUITER_LINE</td>
+<td>紹介ライン区分</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>抽出条件</p>
+<ul>
+<li>伝票情報(返金)の返金時元伝票が伝票情報の伝票IDと等しい。</li>
+<li>管理IDが 1 である。</li>
+<li>伝票情報(返金)の伝票IDが Null である。</li>
+<li>伝票情報の請求コードが 0004 または 0005 である。</li>
+<li>伝票情報の伝票月度が実績開始日(実質)と実績終了日(実質)の範囲内である。</li>
+<li>伝票情報の割当日 ≧ 実績終了日(実質)、または伝票情報の引落日(実入金日) ≧ 実績終了日(実質)である。</li>
+<li>売上基礎情報の受注番号が Null である。</li>
+</ul>
+</li>
+<li>
+<p>更新テーブル
+組織図ワークテーブル(WK_TREE_PREV)</p>
+</li>
+<li>
+<p>更新カラム</p>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>LEFT_RECRUITE_ACTIVE_NUM</td>
+<td>LEFT_RECRUITE_ACTIVE_NUM + 1</td>
+<td>紹介ライン区分が 1 の場合</td>
+</tr>
+<tr>
+<td>1</td>
+<td>RIGHT_RECRUITE_ACTIVE_NUM</td>
+<td>RIGHT_RECRUITE_ACTIVE_NUM + 1</td>
+<td>紹介ライン区分が 1 でない場合</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>更新条件</p>
+<ul>
+<li>会員番号が紹介者IDと等しい。</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22setcountquery%22setcountquery-%E3%83%9C%E3%83%BC%E3%83%8A%E3%82%B9%E5%8F%96%E5%BE%97%E5%88%A4%E5%AE%9Aa"><a id="setCount_Query">setCount_Query() ボーナス取得判定</a></h2>
+<ol>
+<li>
+<p>ボーナス取得判定(退会者)</p>
+<ol>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_MEMBER }|--|{ COMMISSION_BATCH_TARGET : ""
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_TARGET {
+        verchar ID PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル
+コミッション会員情報(COMMISSION_BATCH_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WITHDRAWAL_DATE</td>
+<td>Null</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER_STATUS</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>退会日が ＞ 実績終了日(実質)の日を 10 に変換した日、または退会日が Null である。</li>
+<li>登録状態区分が解約である。</li>
+<li>登録日 ≦ 実績終了日(実質)である。</li>
+<li>管理IDが 1 である。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>ボーナス取得判定(売上なし)</p>
+<ol>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_MEMBER }|--|{ COMMISSION_BATCH_TARGET : ""
+    COMMISSION_BATCH_MEMBER ||--|| COMMISSION_BATCH_SALES : ""
+    COMMISSION_BATCH_MEMBER {
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_SALES {
+        verchar ORDER_ID PK
+        verchar MEMBER_ID
+    }
+    COMMISSION_BATCH_TARGET {
+        verchar ID PK
+    }
+</div></code></pre>
+</li>
+<li>更新テーブル
+コミッション会員情報(COMMISSION_BATCH_MEMBER)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER_STATUS</td>
+<td>1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>処理月が &gt;= (ACTUAL_END_DATE - (DAY (ACTUAL_END_DATE) - 1) day)</li>
+<li>処理月が &lt;= (ACTUAL_END_DATE - (DAY (ACTUAL_END_DATE) - 1) day + 1 month - 1 day)</li>
+<li>入金日 ≦ 実績終了日(実質)である。</li>
+<li>売上基礎情報の会員番号がコミッション会員情報の会員番号と等しい。</li>
+<li>販売価格合計が 0 である。</li>
+<li>伝票区分が 0 でない。</li>
+<li>キャンセル日が Null である。</li>
+<li>管理IDが 1 である。</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22getoveralltransfer%22getoveralltransfer-dat%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E7%94%A8%E3%83%87%E3%83%BC%E3%82%BF%E6%8A%BD%E5%87%BAa"><a id="getOverallTransfer">getOverallTransfer() datファイル用データ抽出</a></h2>
+<ol>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    main ||--|| main_c : ""
+    main_c ||--|| COMMISSION_BATCH_TARGET : ""
+    main ||--|| COMMISSION : ""
+    COMMISSION ||--|| COMMISSION_BATCH_MEMBER : ""
+    main["main(主契約K者)"] {
+        verchar PRIMARY_MEMBER_ID PK
+        integer MAX(TARGET_MONTH)
+        integer SUM(TRANSFER_AMOUNT)
+    }
+    main_c["COMMISSION(主契約者)"] {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+        verchar PRIMARY_MEMBER_ID
+    }
+    COMMISSION_BATCH_TARGET {
+        integer ID PK
+        integer ACTUAL_START_MONTH
+    }
+    COMMISSION {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_MEMBER {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>データ抽出
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION(主契約者)</td>
+<td>PRIMARY_MEMBER_ID</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION</td>
+<td>BANK_CODE</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION</td>
+<td>BANK_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>COMMISSION</td>
+<td>BRANCH_CODE</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>COMMISSION</td>
+<td>BRANCH_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>COMMISSION</td>
+<td>ACCOUNT_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>COMMISSION</td>
+<td>ACCOUNT_NUMBER</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>COMMISSION</td>
+<td>ACCOUNT_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>COMMISSION</td>
+<td>SUM(TRANSFER_AMOUNT)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>管理IDが 1 である。</li>
+<li>実績開始(月単位)が対象月と等しい。</li>
+<li>振込額が 0 でない。</li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION</td>
+<td>PRIMARY_MEMBER_ID</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+<hr>
+<h2 id="a-id%22createworktreeprevious%22createworktreepreviousa"><a id="createWorkTreePrevious">createWorkTreePrevious()</a></h2>
+<hr>
+<h2 id="a-id%22fileputcontents%22fileputcontentsa"><a id="_file_put_contents">_file_put_contents()</a></h2>
+
+</body>
+</html>

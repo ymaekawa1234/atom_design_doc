@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>04_コミッション計算ワークテーブル作成処理.html</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="%E8%A9%B3%E7%B4%B0%E8%A8%AD%E8%A8%88%E6%9B%B8%E3%82%B3%E3%83%9F%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%AE%97%E3%83%AF%E3%83%BC%E3%82%AF%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E4%BD%9C%E6%88%90%E5%87%A6%E7%90%86">【詳細設計書】コミッション計算ワークテーブル作成処理</h1>
+<ol>
+<li><a id="createCommissionBatchTarget">コミッション計算月管理の更新</a>
+<ul>
+<li>更新前
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>ACTUAL_START_DATE</th>
+<th>ACTUAL_END_DATE</th>
+<th>ACTUAL_START_MONTH</th>
+<th>ACTUAL_END_MONTH</th>
+<th>COMMISSION_PAYMENT_DATE</th>
+<th>COMMISSION_STATUS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>2024-11-21</td>
+<td>2024-12-20</td>
+<td>20241201</td>
+<td>20241231</td>
+<td>2025-01-24</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2024-12-21</td>
+<td>2025-01-20</td>
+<td>20250101</td>
+<td>20250131</td>
+<td>2025-02-25</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2025-01-21</td>
+<td>2025-02-20</td>
+<td>20250201</td>
+<td>20250228</td>
+<td>2025-03-25</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新後
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>ACTUAL_START_DATE</th>
+<th>ACTUAL_END_DATE</th>
+<th>ACTUAL_START_MONTH</th>
+<th>ACTUAL_END_MONTH</th>
+<th>COMMISSION_PAYMENT_DATE</th>
+<th>COMMISSION_STATUS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>2024-12-21</td>
+<td>2025-01-20</td>
+<td>20250101</td>
+<td>20250131</td>
+<td>2025-02-25</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2025-01-21</td>
+<td>2025-02-20</td>
+<td>20250201</td>
+<td>20250228</td>
+<td>2025-03-25</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2025-02-21</td>
+<td>2025-03-20</td>
+<td>20250301</td>
+<td>20250331</td>
+<td>2025-04-25</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>コミッション支払日の設定ファイル
+設定ファイル「\application\configs\COMMISSION_BATCH_TARGET.ini」の「COMMISSION_PAYMENT_DATE」セクションに支払日の日を設定する。
+プロパティ名はコミッション計算月管理の実績開始(月単位)に紐付けられる。
+基本翌月25日を設定するが、25日が土日祝の場合は前倒しする。
+ACTUAL_START_MONTH が 2050/01/01 の場合 2050/02/25 となる。
+<code>e.g. 20500101 = 25</code></li>
+</ul>
+<ol>
+<li>先月レコードの削除
+コミッション計算月管理からレコードを物理削除する。
+<ol>
+<li>削除条件
+<ul>
+<li>管理ID = 0:先月</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>レコード更新
+管理IDをデクリメントして月を前倒し更新する。
+<ul>
+<li>更新テーブル: コミッション計算月管理(COMMISSION_BATCH_TARGET)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ID</td>
+<td>ID - 1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>翌月レコードの生成
+<ol>
+<li>今月レコードの抽出
+今月レコードに1か月加算したデータを抽出する。
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>ACTUAL_START_DATE + 1 MONTH</td>
+<td>★実績開始日</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>ACTUAL_END_DATE + 1 MONTH</td>
+<td>★実績終了日</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>ACTUAL_END_DATE の翌月の年月 + 01</td>
+<td>★実績開始</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>ACTUAL_END_DATE の翌月の年月 + ACTUAL_END_DATE の翌々月から20日を減算</td>
+<td>★実績終了</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>COMMISSION_PAYMENT_DATE + 1 MONTH</td>
+<td>★コミッション支払日</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>管理ID = 1:今月</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>翌月レコードの挿入
+<ul>
+<li>挿入テーブル: コミッション計算月管理(COMMISSION_BATCH_TARGET)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ID</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>ACTUAL_START_DATE</td>
+<td>★実績開始日</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>ACTUAL_END_DATE</td>
+<td>★実績終了日</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>ACTUAL_START_MONTH</td>
+<td>★実績開始</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>ACTUAL_END_MONTH</td>
+<td>★実績終了</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>COMMISSION_PAYMENT_DATE</td>
+<td>★コミッション支払日</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>COMMISSION_STATUS</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>翌月コミッション支払日の更新
+<ol>
+<li>来月レコードを取得する。
+<ul>
+<li>抽出カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>論理名</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_BATCH_TARGET</td>
+<td>ACTUAL_START_MONTH</td>
+<td>★実績開始</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>抽出条件
+<ul>
+<li>管理ID = 2:来月</li>
+</ul>
+</li>
+<li>ソート条件
+<ul>
+<li>(なし)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>設定ファイルからコミッション支払日の日を取得する。
+ファイル名: \application\configs\COMMISSION_BATCH_TARGET.ini
+セクション名: COMMISSION_PAYMENT_DATE
+プロパティ名: ★実績開始<pre class="hljs"><code><div>COMMISSION_BATCH_TARGET.ini 抜粋
+20240101 = 22
+20240201 = 25
+20240301 = 25
+20240401 = 24
+20240501 = 25
+20240601 = 25
+20240701 = 23
+20240801 = 25
+20240901 = 25
+20241001 = 25
+20241101 = 25
+20241201 = 24
+</div></code></pre>
+</li>
+<li>データ更新
+<ol>
+<li>支払日の計算
+実績開始日の翌月の最終日に上記の日を加算する。
+e.g. 実績開始日が 2024/12/21 の場合、翌月末の 2024/01/31 に 25 日を加算した 2021/02/25</li>
+<li>更新処理
+<ul>
+<li>更新テーブル: コミッション計算月管理(COMMISSION_BATCH_TARGET)</li>
+<li>更新カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>COMMISSION_PAYMENT_DATE</td>
+<td>支払日</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>更新条件
+<ul>
+<li>管理ID = 2:翌月</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+<hr>
+<ol>
+<li><a id="createCommissionBatchMember">コミッション会員情報の作成</a>
+<ol>
+<li>コミッション会員情報の初期化
+コミッション会員情報(COMMISSION_BATCH_MEMBER) の全レコードを物理削除する。</li>
+<li>会員情報からデータをインポート
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_MEMBER ||--|| MEMBER : ""
+    MEMBER }|--|{ COMMISSION_BATCH_TARGET : ""
+    COMMISSION_BATCH_MEMBER {
+        integer TARGET_MONTH PK
+        verchar MEMBER_ID PK
+    }
+    COMMISSION_BATCH_TARGET {
+        integer ID PK
+        integer ACTUAL_START_MONTH
+    }
+    MEMBER {
+        varchar MEMBER_ID PK
+    }
+</div></code></pre>
+</li>
+<li>挿入テーブル: コミッション会員情報(COMMISSION_BATCH_MEMBER)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TARGET_MONTH</td>
+<td>COMMISSION_BATCH_TARGET.ACTUAL_START_MONTH</td>
+<td>1:今月</td>
+</tr>
+<tr>
+<td>2</td>
+<td>MEMBER_ID</td>
+<td>MEMBER.MEMBER_ID</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>INPUT_DATE</td>
+<td>処理日時 (CURRENT_TIMESTAMP)</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>MEMBER_NAME</td>
+<td>MEMBER.MEMBER_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>MEMBER_KANA</td>
+<td>MEMBER.MEMBER_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>REGIST_DATE</td>
+<td>MEMBER.REGIST_DATE</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>REGIST_MONTH</td>
+<td>MEMBER.REGIST_MONTH</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>REGIST_TYPE</td>
+<td>MEMBER.REGIST_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>CHAIN_ID</td>
+<td>MEMBER.CHAIN_ID</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>CHAIN_LINE</td>
+<td>MEMBER.CHAIN_LINE</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>RECRUITER_ID</td>
+<td>MEMBER.RECRUITER_ID</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>PRIMARY_MEMBER_ID</td>
+<td>MEMBER.PRIMARY_MEMBER_ID</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>TITLE_LV</td>
+<td>MEMBER.TITLE_LV</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>WITHDRAWAL_DATE</td>
+<td>MEMBER.WITHDRAWAL_DATE</td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>MEMBER_TYPE</td>
+<td>MEMBER.MEMBER_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>16</td>
+<td>MAX_LV</td>
+<td>MEMBER.MAX_LV</td>
+<td></td>
+</tr>
+<tr>
+<td>18</td>
+<td>PAYEE_TYPE</td>
+<td>MEMBER.PAYEE_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>19</td>
+<td>BANK_CODE</td>
+<td>MEMBER.BANK_CODE</td>
+<td></td>
+</tr>
+<tr>
+<td>20</td>
+<td>BANK_KANA</td>
+<td>MEMBER.BANK_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>21</td>
+<td>BANK_NAME</td>
+<td>MEMBER.BANK_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>22</td>
+<td>BRANCH_CODE</td>
+<td>MEMBER.BRANCH_CODE</td>
+<td></td>
+</tr>
+<tr>
+<td>23</td>
+<td>BRANCH_KANA</td>
+<td>MEMBER.BRANCH_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>24</td>
+<td>BRANCH_NAME</td>
+<td>MEMBER.BRANCH_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>25</td>
+<td>ACCOUNT_TYPE</td>
+<td>MEMBER.ACCOUNT_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>26</td>
+<td>ACCOUNT_NUMBER</td>
+<td>MEMBER.ACCOUNT_NUMBER</td>
+<td></td>
+</tr>
+<tr>
+<td>27</td>
+<td>ACCOUNT_KANA</td>
+<td>MEMBER.ACCOUNT_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>28</td>
+<td>AD_ID1</td>
+<td>MEMBER.AD_ID1</td>
+<td></td>
+</tr>
+<tr>
+<td>29</td>
+<td>AD_ID2</td>
+<td>MEMBER.AD_ID2</td>
+<td></td>
+</tr>
+<tr>
+<td>30</td>
+<td>EP_ID1</td>
+<td>MEMBER.EP_ID1</td>
+<td></td>
+</tr>
+<tr>
+<td>31</td>
+<td>EP_ID2</td>
+<td>MEMBER.EP_ID2</td>
+<td></td>
+</tr>
+<tr>
+<td>32</td>
+<td>MEMBER_STATUS</td>
+<td>MEMBER.MEMBER_STATUS</td>
+<td></td>
+</tr>
+<tr>
+<td>33</td>
+<td>DEFICIENT_REASON</td>
+<td>MEMBER.DEFICIENT_REASON</td>
+<td></td>
+</tr>
+<tr>
+<td>34</td>
+<td>CM_NOPAYMENT_FLG</td>
+<td>MEMBER.CM_NOPAYMENT_FLG</td>
+<td></td>
+</tr>
+<tr>
+<td>35</td>
+<td>WCM_NOPAYMENT_FLG</td>
+<td>MEMBER.WCM_NOPAYMENT_FLG</td>
+<td></td>
+</tr>
+<tr>
+<td>36</td>
+<td>START_DATE</td>
+<td>MEMBER.START_DATE</td>
+<td></td>
+</tr>
+<tr>
+<td>37</td>
+<td>ARCHIVAL_NUMBER</td>
+<td>MEMBER.ARCHIVAL_NUMBER</td>
+<td></td>
+</tr>
+<tr>
+<td>38</td>
+<td>POSITION_NAME</td>
+<td>MEMBER.POSITION_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>39</td>
+<td>POSITION_KANA</td>
+<td>MEMBER.POSITION_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>40</td>
+<td>ZIP_CODE</td>
+<td>MEMBER.ZIP_CODE</td>
+<td></td>
+</tr>
+<tr>
+<td>41</td>
+<td>PREF_CODE</td>
+<td>MEMBER.PREF_CODE</td>
+<td></td>
+</tr>
+<tr>
+<td>42</td>
+<td>PREF_NAME</td>
+<td>MEMBER.PREF_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>43</td>
+<td>PREF_KANA</td>
+<td>MEMBER.PREF_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>44</td>
+<td>CITY_NAME</td>
+<td>MEMBER.CITY_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>45</td>
+<td>CITY_KANA</td>
+<td>MEMBER.CITY_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>46</td>
+<td>ADDRESS_NAME</td>
+<td>MEMBER.ADDRESS_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>47</td>
+<td>ADDRESS_KANA</td>
+<td>MEMBER.ADDRESS_KANA</td>
+<td></td>
+</tr>
+<tr>
+<td>48</td>
+<td>BUILD_NAME</td>
+<td>MEMBER.BUILD_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>49</td>
+<td>PB_FLG</td>
+<td>MEMBER.PB_FLG</td>
+<td></td>
+</tr>
+<tr>
+<td>50</td>
+<td>PB_SEND_DATE</td>
+<td>MEMBER.PB_SEND_DATE</td>
+<td></td>
+</tr>
+<tr>
+<td>51</td>
+<td>BUSINESS_NUMBER</td>
+<td>MEMBER.BUSINESS_NUMBER</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>挿入条件
+<ul>
+<li>管理ID = 1:今月</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+<hr>
+<ol>
+<li><a id="createCommissionBatchSales">売上基礎情報の作成</a>
+<ol>
+<li>売上基礎情報の初期化
+売上基礎情報(COMMISSION_BATCH_SALES) の全レコードを削除する。</li>
+<li>伝票情報からデータをインポート
+<ul>
+<li>ER図<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+    COMMISSION_BATCH_SALES ||--|| SLIP : ""
+    MEMBER ||--|{ SLIP : ""
+    SLIP ||--|o refund : ""
+    COMMISSION_BATCH_SALES {
+        varchar ORDER_ID PK
+    }
+    MEMBER {
+        varchar MEMBER_ID PK
+    }
+    SLIP {
+        varchar ORDER_ID PK
+        varchar MEMBER_ID
+    }
+    refund["SLIP(返金伝票情報)"] {
+        verchar REFUND_ORDER_ID FK
+    }
+</div></code></pre>
+</li>
+<li>挿入テーブル: 売上基礎情報(COMMISSION_BATCH_SALES)</li>
+<li>挿入カラム
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Column name</th>
+<th>Value</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ORDER_ID</td>
+<td>SLIP.ORDER_ID</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>SLIP_MONTH</td>
+<td>SLIP.SLIP_MONTH</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>MEMBER_ID</td>
+<td>MEMBER.MEMBER_ID</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>MEMBER_NAME</td>
+<td>MEMBER.MEMBER_NAME</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>ITEM_ID</td>
+<td>SLIP.ITEM_ID</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>AMOUNT</td>
+<td>SLIP.AMOUNT</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>QUANTITY</td>
+<td>SLIP.QUANTITY</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>SUM_AMOUNT</td>
+<td>SLIP.SUM_AMOUNT</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>RETURN_PROCESSING_DATE</td>
+<td>SLIP.RETURN_PROCESSING_DATE</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>REFUND_TYPE</td>
+<td>SLIP.REFUND_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>REFUND_ORDER_ID</td>
+<td>SLIP.REFUND_ORDER_ID</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>SLIP_STATUS</td>
+<td>SLIP.SLIP_STATUS</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>DIRECT_DEBIT_DATE</td>
+<td>SLIP.*1</td>
+<td>*1 初回引落結果が 0 なら初回引落日、引落結果が 0 なら引落日、それ以外は割当日</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>挿入条件
+<ul>
+<li>伝票が充当済である。
+<code>伝票情報.伝票状態 = 1:充当済</code></li>
+<li>以下いずれかを満たす。
+<ul>
+<li>初回引落結果が実績終了日以前に振込済みである。
+<code>伝票情報.初回引落結果 = 0:振込済 &amp; 伝票情報.初回引落日 ≦ 実績終了年月日(1:今月)</code></li>
+<li>引落日が実績終了日以前に振込済みである。
+<code>伝票情報.引落結果 = 0:振込済 &amp; 伝票情報.引落日 ≦ 実績終了年月日(1:今月)</code></li>
+</ul>
+</li>
+<li>返金処理をしていない。
+<code>返金伝票情報.伝票ID = Null</code></li>
+<li>伝票情報.請求コードが月会費または初回月会費のいずれか。
+<code>伝票情報.請求コード = 0004:PC月会費 or 0005:共済会月会費 or 0009:PC初回月会費 or 0010:共済会初回月会費</code></li>
+</ul>
+</li>
+<li>ソート条件
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Table name</th>
+<th>Column name</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MEMBER</td>
+<td>MEMBER_ID</td>
+<td>昇順</td>
+</tr>
+<tr>
+<td>2</td>
+<td>SLIP</td>
+<td>ORDER_ID</td>
+<td>昇順</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>組織図作成処理バッチの起動
+<ol>
+<li>バッチID (CreateTree) を取得し、アクションパラメータ (batch_id) に設定する。</li>
+<li>即時実行のタスク登録を行う。</li>
+</ol>
+</li>
+</ol>
+
+</body>
+</html>
